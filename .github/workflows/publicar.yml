@@ -1,4 +1,4 @@
-name: Publicar El Presupuesto de tu Colonia v1.9
+name: Publicar El Presupuesto de tu Colonia v1.9.1
 
 on:
   push:
@@ -49,13 +49,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.9
+      - name: Publicar APK Android v1.9.1
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.9
-          name: El Presupuesto de tu Colonia v1.9
+          tag_name: v1.9.1
+          name: El Presupuesto de tu Colonia v1.9.1
           body: |
-            Descarga para Android de El Presupuesto de tu Colonia v1.9 ÉPICA.
+            Descarga para Android de El Presupuesto de tu Colonia v1.9.1 ÉPICA. Nuevo: navegación clara con cuadrito verde grande ‹ Volver fijo arriba en toda pantalla, 🏠 Inicio y Estás en: Categoría › Sección; el botón atrás del celular regresa paso a paso.
             El dinero público de tu municipio explicado fácil, para todo México: 59 pantallas en 7 categorías con botones grandes (Dinero y presupuesto, Obras y contratos, Trámites y servicios, Reportar y denunciar, Mi colonia y satélite, Aprender y jugar, Mi cuenta y dueño), piloto real Tampico/Madero/Altamira con fuentes oficiales verificadas, arranque en 60 segundos, reunión de comité, evidencia antes/durante/después y revisa un mensaje. Solo datos públicos con fuente, fecha y nivel; lo no confirmado va «por confirmar». Sin colonia de demostración ni datos ficticios.
             El APK trae la app adentro y funciona sin internet; enlaces oficiales y satélite legal con retraso necesitan conexión. Google Maps solo como enlace externo.
             Dueño 👑: Héctor crea su PIN al abrir la app; en esta versión el PIN vive en cada celular hasta que haya servidor. Todo gratis en prueba; precios accesibles solo del dueño.
