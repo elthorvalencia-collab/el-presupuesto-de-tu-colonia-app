@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Colonia">
-<title>El Presupuesto de tu Colonia v1.9 ÉPICA</title>
+<title>El Presupuesto de tu Colonia v1.9.1 ÉPICA</title>
 <meta name="description" content="El dinero público de tu municipio explicado fácil. Solo datos públicos con fuente; lo no confirmado va por confirmar. © 2026 Héctor Valencia">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -445,7 +445,7 @@ function render(){aplicarAjustes();$("#navinf").style.display=DB.actual?"flex":"
 const v={entrada:vEntrada,inicio:vInicio,mapa:vMapa,peso:vPeso,datos:vDatos,obras:vObras,pregunta:vPregunta,voto:vVoto,verificar:vVerificar,escuela:vEscuela,reportes:vReportes,fuentes:vFuentes,planes:vPlanes,privacidad:vPrivacidad,dueno:vDueno,legal:vLegal,mas:vMas,ajustes:vAjustes,aprender:vAprender,denuncia:vDenuncia,seguridad:vSeguridad,colonia:vColonia,satelite:vSatelite,senales:vSenales,historia:vHistoria,tramites:vTramites,servicios:vServicios,servidores:vServidores,cine:vCine,maqueta:vMaqueta,guia:vGuia,contratos:vContratos,calendario:vCalendario,archivo:vArchivo,muro:vMuro,bienvenida:vBienvenida,centro:vCentro,presentacion:vPresentacion,galeria:vGaleria,alcalde:vAlcalde,claridad:vClaridad,radar:vRadar,lector:vLector,facil:vFacil,gemelo:vGemelo,comparador:vComparador,rutaobra:vRutaObra,retos:vRetos,lanzamiento:vLanzamiento,verificacion:vVerificacion,categoria:vCategoria,confianza:vConfianza};
 $("#app").innerHTML=(v[pantalla]||vInicio)()+pie();asociarEtiquetas();try{const _an=$("#anunciador");if(_an&&pantalla!=="entrada")_an.textContent="Pantalla: "+(typeof nombrePantalla==="function"?nombrePantalla(pantalla):pantalla)}catch(e){}const _app=$("#app");_app.classList.remove("entra");void _app.offsetWidth;_app.classList.add("entra");guardar()}
 function asociarEtiquetas(){document.querySelectorAll("#app label:not([for])").forEach((l,i)=>{const f=l.nextElementSibling;if(f&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){if(!f.id)f.id="campo-"+pantalla+"-"+i;l.htmlFor=f.id}});document.querySelectorAll("#app button").forEach(b=>{if(!b.getAttribute("aria-label")&&b.innerText.trim().length<=2)b.setAttribute("aria-label","Escuchar en voz alta")})}
-function pie(){return '<div class="pie">El Presupuesto de tu Colonia v1.9 ÉPICA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
+function pie(){return '<div class="pie">El Presupuesto de tu Colonia v1.9.1 ÉPICA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
 function avisoDatos(){return '<div class="aviso">📌 <b>Honesto desde el inicio:</b> esta versión todavía no trae presupuestos reales precargados. Nada aquí es una cifra oficial hasta que se conecte una fuente pública verificada o tú importes un archivo con su fuente. Lo no confirmado se marca <b>«por confirmar»</b>.</div>'}
 /* ---------- ENTRADA ---------- */
 function vEntrada(){const usuarios=Object.entries(DB.perfiles).filter(([id,p])=>p.tipo==="pin");
@@ -529,7 +529,7 @@ return `<section class="mando" aria-label="Centro de mando de tu colonia"><h3>�
 <button type="button" class="kpi" onclick="ir('guia')"><b>🧭 Guía</b><small>paso a paso completo</small></button>
 <button type="button" class="kpi" onclick="ir('cine')"><b>🎬 Cine</b><small>cápsulas con voz</small></button>
 </div><small>Todo calculado solo de lo que tú guardas en este celular. Nada es cifra oficial sin fuente.</small></section>`}
-function heroEpica(d){return `<section class="hero-epica"><span class="badge">v1.9 ÉPICA ✨</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
+function heroEpica(d){return `<section class="hero-epica"><span class="badge">v1.9.1 ÉPICA ✨</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
 <h2>${esc(d.colonia||"Tu colonia")} es la protagonista 🏘️</h2>
 <p>El dinero público de <b>${esc(d.municipio||"tu municipio")}, ${esc(d.entidad||"México")}</b> explicado fácil: federal, estatal y municipal, con fuente o «por confirmar».</p>
 ${escenaColonia()}</section>`}
@@ -997,7 +997,7 @@ function vAjustes(){const a=DB.ajustes;return `<div class="card"><h3>⚙️ Ajus
 <button class="btn" onclick="leerPantalla()">🔊 Escuchar esta pantalla</button>
 <button class="btn azul" onclick="dictar()">🎤 Probar dictado por voz</button>
 <h4>🔄 Actualización de la app</h4>
-<p>Versión actual: <b>v1.9 ÉPICA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
+<p>Versión actual: <b>v1.9.1 ÉPICA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
 <button class="btn amarillo" onclick="revisarActualizacion()">🔄 Revisar actualización</button>
 <label class="check"><input type="checkbox" ${a.facil?"checked":""} onchange="DB.ajustes.facil=this.checked;if(this.checked)DB.ajustes.grande=true;accion();aplicarAjustes();render()"><span>🧩 Lectura fácil (pictogramas, frases cortas y letra grande)</span></label>
 <button class="btn gris" onclick="ir('bienvenida')">🌟 Cómo se usa y te beneficia</button>
@@ -2928,7 +2928,7 @@ GUIA_COMPLETA.push({id:"muro",icono:"🧱",titulo:"Muro, denuncia anónima y con
 
 
 /* ---------- 🔄 Actualización: honesta en local, automática al publicar ---------- */
-const VERSION_APP="1.9";
+const VERSION_APP="1.9.1";
 function revisarActualizacion(){
   if(location.protocol==="file:"){
     toast("🔄 Estás en archivo local v"+VERSION_APP+": aquí no se actualiza solo de verdad. Al publicar con link, la app revisará si hay versión nueva y recargará sin perder tus datos.");
@@ -4023,5 +4023,112 @@ ${GALERIA.map((g,i)=>`<div class="card">${figReal(i)}</div>`).join("")}
 <p>El retraso es tu escudo: sirve para ver <b>obras y cambios</b>, no para seguir personas, carros ni patrullas. Cada imagen lleva fecha y fuente, o va «por confirmar». Al publicar, las capas en línea se conectarán con crédito, caché y fecha de corte, sin fingir en vivo en el archivo local.</p>
 <button class="btn amarillo" onclick="ir('historia')">📜 Conectar con mi historia por año</button>
 <button class="btn gris" onclick="ir('obras')">🏗️ Conectar con mis obras</button></div>`}
+
+/* ================= v1.9.1 NAVEGACIÓN CLARA =================
+   Reporte de Héctor en su celular: al meterse a un segmento solo se
+   deslizaba arriba/abajo y no se veía cómo regresar. La migaja anterior
+   era estática y se perdía al bajar. Ahora TODA pantalla lleva barra
+   superior fija con cuadrito grande «‹ Volver» (historial real),
+   «🏠 Inicio» y «Estás en: Categoría › Sección», visible siempre. */
+(function(){
+ const css=document.createElement("style");
+ css.textContent=`
+ .barranav{position:sticky;top:calc(var(--altoHeader,76px) + var(--altoCat,0px));z-index:28;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--carta);border-bottom:3px solid var(--amarillo,#ffc61a);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+ .barranav button{flex:0 0 auto;min-height:52px;min-width:52px;border-radius:14px;padding:10px 16px;font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;border:3px solid var(--verde,#0a7a5c)}
+ .barranav .btnvolver{background:var(--verde,#0a7a5c);color:#fff;box-shadow:0 4px 12px rgba(10,122,92,.4)}
+ .barranav .btnvolver:active{transform:scale(.96)}
+ .barranav .btnvolver[disabled]{background:var(--borde,#ccc);border-color:var(--borde,#ccc);color:var(--suave,#666);box-shadow:none;cursor:default}
+ .barranav .btninicio{background:var(--fondo,#fff);color:var(--texto,#123528)}
+ .barranav .donde{flex:1 1 auto;min-width:0;color:var(--suave,#456);font-weight:700;font-size:.92rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .barranav .donde b{color:var(--texto,#123528)}
+ body.contraste .barranav{border-bottom:4px solid #000}
+ body.contraste .barranav button{border-color:#000}
+ body.contraste .barranav .btnvolver{background:#000;color:#fff}
+ body.grande .barranav button{font-size:1.2rem;min-height:60px}
+ body.grande .barranav .donde{font-size:1.05rem}
+ @media(max-width:430px){.barranav{gap:6px;padding:7px 8px}.barranav button{padding:10px 12px;font-size:1rem}}
+ .migaja button{min-height:52px;font-size:1rem}
+ .indicepantalla .chip{min-height:48px}
+ @media print{.barranav{display:none!important}}`;
+ document.head.appendChild(css);
+
+ let pilaNav=[];
+ const irAntes191=ir;
+ ir=function(s,sinHistorial){
+   if(s==="inicio")pilaNav=[];else if(s!==pantalla&&!sinHistorial){pilaNav.push(pantalla);if(pilaNav.length>60)pilaNav.shift()}
+   irAntes191(s,sinHistorial);
+ };
+ window.volverNav=function(){
+   if(pilaNav.length){history.back();return}
+   const c=(typeof categoriaDe==="function")?categoriaDe(pantalla):null;
+   if(pantalla!=="menuCat"&&c){irCat(c.id);return}
+   ir(DB.actual?"inicio":"entrada");
+ };
+ window.addEventListener("popstate",e=>{
+   const s=(e.state&&e.state.s)||(DB.actual?"inicio":"entrada");
+   const i=pilaNav.lastIndexOf(s);
+   pilaNav=(i>=0)?pilaNav.slice(0,i):[];
+   window.scrollTo(0,0);
+ });
+
+ function dondeHTML(){
+   if(pantalla==="inicio")return `Estás en: <b>🏠 Inicio</b>`;
+   if(pantalla==="entrada")return `Estás en: <b>👋 Entrada</b>`;
+   if(pantalla==="menuCat"){const c=CATEGORIAS.find(x=>x.id===catActual)||CATEGORIAS[0];
+     return `Estás en: <b>${c.ic} ${esc(c.nombre)}</b>`}
+   const c=categoriaDe(pantalla);const i=infoPantalla18(pantalla);
+   return `Estás en: ${c?esc(c.nombre)+" › ":""}<b>${i[0]} ${esc(i[1])}</b>`;
+ }
+ function montarBarraNav(){
+   let bar=document.getElementById("barranav");
+   if(!bar){
+     bar=document.createElement("nav");bar.id="barranav";bar.className="barranav";
+     bar.setAttribute("aria-label","Volver e Inicio");
+     const cat=document.getElementById("barracat");
+     const header=document.querySelector("header");
+     if(cat)cat.after(bar);else if(header)header.after(bar);else document.body.prepend(bar);
+   }
+   const header=document.querySelector("header");
+   const cat=document.getElementById("barracat");
+   if(header)document.documentElement.style.setProperty("--altoHeader",header.offsetHeight+"px");
+   document.documentElement.style.setProperty("--altoCat",
+     (cat&&cat.style.display!=="none")?cat.offsetHeight+"px":"0px");
+   const puede=pilaNav.length>0||pantalla!=="inicio";
+   bar.innerHTML=
+     `<button type="button" class="btnvolver" onclick="volverNav()" ${puede?"":"disabled"} aria-label="Volver a la pantalla anterior">‹ Volver</button>`
+     +`<button type="button" class="btninicio" onclick="ir('inicio')" aria-label="Ir a Inicio">🏠 Inicio</button>`
+     +`<span class="donde">${dondeHTML()}</span>`;
+   bar.style.display=(DB.actual&&pantalla!=="inicio")?"flex":"none";
+ }
+ function indiceExtra191(){
+   if(pantalla==="entrada"||pantalla==="inicio"||pantalla==="menuCat")return;
+   const app=document.getElementById("app");if(!app||app.querySelector(".indicepantalla"))return;
+   if(document.documentElement.scrollHeight<2600)return;
+   const titulos=[...app.querySelectorAll("h2,h3,summary")]
+     .filter(h=>h.textContent.trim().length>3&&!h.closest(".migaja"));
+   if(titulos.length<3)return;
+   const div=document.createElement("div");div.className="indicepantalla";
+   div.innerHTML="<b>🧭 En esta pantalla, toca y saltas directo:</b>"
+     +titulos.slice(0,12).map((h,i)=>{h.id=h.id||("sec191-"+i);
+       return `<button class="chip" onclick="document.getElementById('${h.id}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(h.textContent.trim().slice(0,42))}</button>`}).join(" ");
+   const mig=app.querySelector(".migaja");if(mig)mig.after(div);else app.prepend(div);
+ }
+ const renderAntes191=render;
+ render=function(){
+   renderAntes191();
+   /* la migaja de adentro también regresa de verdad, no solo a la categoría */
+   const mig=document.querySelector("#app .migaja button");
+   if(mig){mig.textContent="‹ Volver";mig.setAttribute("onclick","volverNav()")}
+   indiceExtra191();
+   montarBarraNav();
+ };
+ window.addEventListener("resize",montarBarraNav);
+ try{GUIA_COMPLETA.push({id:"v191",icono:"‹",titulo:"Novedades v1.9.1: botón Volver siempre visible",perfiles:["vecino","abuelo","comite","escuela","negocio"],ir:"inicio",
+ pasos:["Arriba de toda pantalla hay un cuadrito verde grande «‹ Volver»: tócalo y regresas a la pantalla anterior, aunque hayas bajado mucho.",
+ "Junto a él está «🏠 Inicio» para ir directo al principio y «Estás en…» para saber en qué categoría y sección andas.",
+ "El botón atrás de tu celular también regresa paso a paso, sin salirte de la app hasta llegar a Inicio.",
+ "Todo sigue acomodado en las 7 categorías con botones grandes: máximo 3 toques para llegar a cualquier sección."]})}catch(e){}
+ try{const h=document.querySelector("header .sub");if(h)h.textContent=h.textContent.replace("v1.9 ÉPICA","v1.9.1 ÉPICA")}catch(e){}
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('../sw.js').catch(function(){})}</script></body></html>
