@@ -8,11 +8,11 @@ ni datos ficticios.
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
-## Enlaces v1.9
+## Enlaces v1.9.2
 
 - App: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/
 - Descarga: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/descarga.html
-- Android (APK v1.9): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9/el-presupuesto-de-tu-colonia.apk
+- Android (APK v1.9.2): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9.1/el-presupuesto-de-tu-colonia.apk
 - iPhone: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/app/
   (en Safari: Compartir > Agregar a pantalla de inicio)
 
@@ -35,3 +35,5 @@ Héctor crea su PIN de dueño 👑 al abrir la app, sin compartirlo. En esta
 versión el PIN y los datos viven en cada celular; el panel compartido
 entre dispositivos, el muro público y los datos en vivo llegan con el
 servidor, cuando el dueño lo apruebe.
+
+v1.9.2: intro oficial Héctor Valencia v22.3 al abrir (9.8 s, un solo ovni, «Brisa del Golfo», sin saludo, final suave, orientación automática, sonido al primer toque, botón Saltar). © 2026 Héctor Valencia.
