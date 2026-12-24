@@ -1,0 +1,66 @@
+name: Publicar El Presupuesto de tu Colonia v1.9
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar sitio y restaurar iconos/APK firmados
+        run: |
+          mkdir -p _site
+          for item in index.html app descarga.html privacidad.html terminos.html \
+                      legal.html eliminacion-datos.html manifest.webmanifest sw.js \
+                      version.json LICENSE AUTORIA.md README.md; do
+            cp -r "$item" _site/
+          done
+          python3 scripts/decode-assets.py _site
+          sha256sum el-presupuesto-de-tu-colonia.apk | tee apk-sha256.txt
+          ls -lh el-presupuesto-de-tu-colonia.apk
+
+      - name: Activar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publicar APK Android v1.9
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.9
+          name: El Presupuesto de tu Colonia v1.9
+          body: |
+            Descarga para Android de El Presupuesto de tu Colonia v1.9 ÉPICA.
+            El dinero público de tu municipio explicado fácil, para todo México: 59 pantallas en 7 categorías con botones grandes (Dinero y presupuesto, Obras y contratos, Trámites y servicios, Reportar y denunciar, Mi colonia y satélite, Aprender y jugar, Mi cuenta y dueño), piloto real Tampico/Madero/Altamira con fuentes oficiales verificadas, arranque en 60 segundos, reunión de comité, evidencia antes/durante/después y revisa un mensaje. Solo datos públicos con fuente, fecha y nivel; lo no confirmado va «por confirmar». Sin colonia de demostración ni datos ficticios.
+            El APK trae la app adentro y funciona sin internet; enlaces oficiales y satélite legal con retraso necesitan conexión. Google Maps solo como enlace externo.
+            Dueño 👑: Héctor crea su PIN al abrir la app; en esta versión el PIN vive en cada celular hasta que haya servidor. Todo gratis en prueba; precios accesibles solo del dueño.
+            App original © 2026 Héctor Valencia. Todos los derechos reservados. Datos e imágenes de terceros con licencia y crédito.
+            SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
+          files: |
+            el-presupuesto-de-tu-colonia.apk
+            apk-sha256.txt
