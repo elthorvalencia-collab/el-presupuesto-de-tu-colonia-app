@@ -12,7 +12,7 @@ ni datos ficticios.
 
 - App: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/
 - Descarga: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/descarga.html
-- Android (APK v2.0): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9.3/el-presupuesto-de-tu-colonia.apk
+- Android (APK v2.0): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9.1/el-presupuesto-de-tu-colonia.apk
 - iPhone: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/app/
   (en Safari: Compartir > Agregar a pantalla de inicio)
 
