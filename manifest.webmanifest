@@ -3,7 +3,7 @@
  "short_name": "Mi Colonia",
  "description": "El dinero público de tu municipio explicado fácil. Solo datos públicos con fuente; lo no confirmado va por confirmar. © 2026 Héctor Valencia",
  "lang": "es-MX",
- "version": "1.9.3",
+ "version": "2.0",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",

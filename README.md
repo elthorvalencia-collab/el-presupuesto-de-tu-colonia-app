@@ -8,11 +8,11 @@ ni datos ficticios.
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
 
-## Enlaces v1.9.3
+## Enlaces v2.0 MEGA
 
 - App: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/
 - Descarga: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/descarga.html
-- Android (APK v1.9.3): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9.1/el-presupuesto-de-tu-colonia.apk
+- Android (APK v2.0): https://github.com/elthorvalencia-collab/el-presupuesto-de-tu-colonia-app/releases/download/v1.9.3/el-presupuesto-de-tu-colonia.apk
 - iPhone: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/app/
   (en Safari: Compartir > Agregar a pantalla de inicio)
 
@@ -33,10 +33,10 @@ INEGI, OpenStreetMap). Google Maps solo como enlace externo.
 
 Héctor crea su PIN de dueño 👑 al abrir la app, sin compartirlo. En esta
 versión el PIN y los datos viven en cada celular; el panel compartido
-entre dispositivos, el muro público y los datos en vivo llegan con el
-servidor, cuando el dueño lo apruebe.
+entre dispositivos, el muro público y los datos en vivo llegan cuando el servidor se
+active (hoy: activación pendiente).
 
-v1.9.3: intro oficial Héctor Valencia v22.4 al abrir (fluida, vertical
+v2.0 MEGA: datos reales piloto con fuente, cliente de servidor con estado honesto «activación pendiente» (las tablas presupuesto_* aún no existen; todo sigue local) e intro oficial Héctor Valencia v22.4 al abrir (fluida, vertical
 completa, audio limpio, un solo ovni, «Brisa del Golfo», sin saludo,
 final suave, orientación automática, sonido al primer toque, botón
 Saltar). © 2026 Héctor Valencia.

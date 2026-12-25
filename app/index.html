@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Colonia">
-<title>El Presupuesto de tu Colonia v1.9.3 ÉPICA</title>
+<title>El Presupuesto de tu Colonia v2.0 MEGA</title>
 <meta name="description" content="El dinero público de tu municipio explicado fácil. Solo datos públicos con fuente; lo no confirmado va por confirmar. © 2026 Héctor Valencia">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -310,10 +310,10 @@ body.sinmov .picto{transition:none}
 .catcab h2{margin:.1em 0;font-size:1.4rem}
 .catcab p{margin:.3em 0;opacity:.96}
 .foto19{width:100%;max-height:320px;object-fit:cover;border-radius:14px;margin:6px 0}
-</style><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"></head><body>
+</style></head><body>
 <header>
 <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffc61a"/><path d="M22 68 L38 42 L52 56 L70 30 L80 38 L56 72 L40 58 Z" fill="#075e46"/><circle cx="70" cy="30" r="7" fill="#0b5fa5"/><path d="M20 80 Q50 70 80 80" stroke="#075e46" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-<div><h1>El Presupuesto<br>de tu Colonia</h1><div class="sub">Tu colonia, tu dinero, tu ojo ciudadano · v1.9.3 ÉPICA ✨</div></div>
+<div><h1>El Presupuesto<br>de tu Colonia</h1><div class="sub">Tu colonia, tu dinero, tu ojo ciudadano · v2.0 MEGA 🚀</div></div>
 <div class="herr">
 <button class="hbtn" onclick="leerPantalla()" aria-label="Escuchar esta pantalla">🔊</button>
 <button class="hbtn" onclick="dictar()" aria-label="Dictar por voz">🎤</button>
@@ -445,11 +445,11 @@ function render(){aplicarAjustes();$("#navinf").style.display=DB.actual?"flex":"
 const v={entrada:vEntrada,inicio:vInicio,mapa:vMapa,peso:vPeso,datos:vDatos,obras:vObras,pregunta:vPregunta,voto:vVoto,verificar:vVerificar,escuela:vEscuela,reportes:vReportes,fuentes:vFuentes,planes:vPlanes,privacidad:vPrivacidad,dueno:vDueno,legal:vLegal,mas:vMas,ajustes:vAjustes,aprender:vAprender,denuncia:vDenuncia,seguridad:vSeguridad,colonia:vColonia,satelite:vSatelite,senales:vSenales,historia:vHistoria,tramites:vTramites,servicios:vServicios,servidores:vServidores,cine:vCine,maqueta:vMaqueta,guia:vGuia,contratos:vContratos,calendario:vCalendario,archivo:vArchivo,muro:vMuro,bienvenida:vBienvenida,centro:vCentro,presentacion:vPresentacion,galeria:vGaleria,alcalde:vAlcalde,claridad:vClaridad,radar:vRadar,lector:vLector,facil:vFacil,gemelo:vGemelo,comparador:vComparador,rutaobra:vRutaObra,retos:vRetos,lanzamiento:vLanzamiento,verificacion:vVerificacion,categoria:vCategoria,confianza:vConfianza};
 $("#app").innerHTML=(v[pantalla]||vInicio)()+pie();asociarEtiquetas();try{const _an=$("#anunciador");if(_an&&pantalla!=="entrada")_an.textContent="Pantalla: "+(typeof nombrePantalla==="function"?nombrePantalla(pantalla):pantalla)}catch(e){}const _app=$("#app");_app.classList.remove("entra");void _app.offsetWidth;_app.classList.add("entra");guardar()}
 function asociarEtiquetas(){document.querySelectorAll("#app label:not([for])").forEach((l,i)=>{const f=l.nextElementSibling;if(f&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){if(!f.id)f.id="campo-"+pantalla+"-"+i;l.htmlFor=f.id}});document.querySelectorAll("#app button").forEach(b=>{if(!b.getAttribute("aria-label")&&b.innerText.trim().length<=2)b.setAttribute("aria-label","Escuchar en voz alta")})}
-function pie(){return '<div class="pie">El Presupuesto de tu Colonia v1.9.3 ÉPICA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
-function avisoDatos(){return '<div class="aviso">📌 <b>Honesto desde el inicio:</b> esta versión todavía no trae presupuestos reales precargados. Nada aquí es una cifra oficial hasta que se conecte una fuente pública verificada o tú importes un archivo con su fuente. Lo no confirmado se marca <b>«por confirmar»</b>.</div>'}
+function pie(){return '<div class="pie">El Presupuesto de tu Colonia v2.0 MEGA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
+function avisoDatos(){return '<div class="aviso">📌 <b>Honesto desde el inicio:</b> el Piloto trae datos reales verificados de Tampico, Ciudad Madero, Altamira y Tamaulipas con fuente y fecha; lo demás va <b>«por confirmar»</b> hasta tener documento oficial.</div>'}
 /* ---------- ENTRADA ---------- */
 function vEntrada(){const usuarios=Object.entries(DB.perfiles).filter(([id,p])=>p.tipo==="pin");
-return `<section class="hero-epica"><span class="badge">v1.9.3 ÉPICA ✨ · PRUEBA LOCAL</span><h2>¿En qué se gasta el dinero de tu colonia? 🏘️</h2>
+return `<section class="hero-epica"><span class="badge">v2.0 MEGA 🚀</span><h2>¿En qué se gasta el dinero de tu colonia? 🏘️</h2>
 <p>Para <b>todo México</b> 🇲🇽: cuánto hay, en qué se gasta, qué obra toca a tu colonia y qué falta, en nivel federal, estatal y municipal. Explicado fácil, sin partidismo y sin inventar cifras.</p>
 <p>🔒 Tus datos se quedan en este celular. Nada se vende ni se espía.</p>${escenaColonia()}</section>
 ${avisoDatos()}
@@ -529,7 +529,7 @@ return `<section class="mando" aria-label="Centro de mando de tu colonia"><h3>�
 <button type="button" class="kpi" onclick="ir('guia')"><b>🧭 Guía</b><small>paso a paso completo</small></button>
 <button type="button" class="kpi" onclick="ir('cine')"><b>🎬 Cine</b><small>cápsulas con voz</small></button>
 </div><small>Todo calculado solo de lo que tú guardas en este celular. Nada es cifra oficial sin fuente.</small></section>`}
-function heroEpica(d){return `<section class="hero-epica"><span class="badge">v1.9.3 ÉPICA ✨</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
+function heroEpica(d){return `<section class="hero-epica"><span class="badge">v2.0 MEGA 🚀</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
 <h2>${esc(d.colonia||"Tu colonia")} es la protagonista 🏘️</h2>
 <p>El dinero público de <b>${esc(d.municipio||"tu municipio")}, ${esc(d.entidad||"México")}</b> explicado fácil: federal, estatal y municipal, con fuente o «por confirmar».</p>
 ${escenaColonia()}</section>`}
@@ -997,7 +997,7 @@ function vAjustes(){const a=DB.ajustes;return `<div class="card"><h3>⚙️ Ajus
 <button class="btn" onclick="leerPantalla()">🔊 Escuchar esta pantalla</button>
 <button class="btn azul" onclick="dictar()">🎤 Probar dictado por voz</button>
 <h4>🔄 Actualización de la app</h4>
-<p>Versión actual: <b>v1.9.3 ÉPICA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
+<p>Versión actual: <b>v2.0 MEGA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
 <button class="btn amarillo" onclick="revisarActualizacion()">🔄 Revisar actualización</button>
 <label class="check"><input type="checkbox" ${a.facil?"checked":""} onchange="DB.ajustes.facil=this.checked;if(this.checked)DB.ajustes.grande=true;accion();aplicarAjustes();render()"><span>🧩 Lectura fácil (pictogramas, frases cortas y letra grande)</span></label>
 <button class="btn gris" onclick="ir('bienvenida')">🌟 Cómo se usa y te beneficia</button>
@@ -1015,7 +1015,7 @@ casas.forEach((cs,i)=>{const bx=cs[0],by=1010-(i%2)*36;x.fillStyle=cs[1];x.fillR
 x.fillStyle="#57b878";x.fillRect(0,1148,1080,52);x.fillStyle="#6b7280";x.fillRect(0,1200,1080,54);
 x.strokeStyle="#f5c542";x.lineWidth=8;x.setLineDash([42,30]);x.beginPath();x.moveTo(0,1227);x.lineTo(1080,1227);x.stroke();x.setLineDash([]);
 x.fillStyle="#fff";x.textAlign="center";x.font="bold 76px sans-serif";x.fillText("El Presupuesto",540,330);x.fillText("de tu Colonia",540,418);
-x.font="bold 40px sans-serif";x.fillStyle="#ffc61a";x.fillText("v1.9.3 ÉPICA ✨ · "+nivelVecino(d)[0],540,482);
+x.font="bold 40px sans-serif";x.fillStyle="#ffc61a";x.fillText("v2.0 MEGA 🚀 · "+nivelVecino(d)[0],540,482);
 x.fillStyle="#fff";x.font="42px sans-serif";x.fillText((d.colonia||"Mi colonia")+" · "+(d.municipio||"mi municipio")+" · "+(d.entidad||"México"),540,548);
 x.font="bold 46px sans-serif";x.fillText("🗳️ Mis prioridades",540,632);x.font="44px sans-serif";
 orden.forEach((p,i)=>x.fillText(p+"  ·  "+(d.votos[p]||0)+" voto(s)",540,700+i*64));
@@ -2928,7 +2928,7 @@ GUIA_COMPLETA.push({id:"muro",icono:"🧱",titulo:"Muro, denuncia anónima y con
 
 
 /* ---------- 🔄 Actualización: honesta en local, automática al publicar ---------- */
-const VERSION_APP="1.9.3";
+const VERSION_APP="2.0";
 function revisarActualizacion(){
   if(location.protocol==="file:"){
     toast("🔄 Estás en archivo local v"+VERSION_APP+": aquí no se actualiza solo de verdad. Al publicar con link, la app revisará si hay versión nueva y recargará sin perder tus datos.");
@@ -3516,6 +3516,8 @@ function vConfianza(){const d=D();return '<section class="hero-epica"><span clas
 +'<div class="card"><h3>👥 Empieza según quién eres</h3>'
 +'<button class="chip" onclick="ir(\'facil\')">👴 Abuelo: lectura fácil</button> <button class="chip" onclick="ir(\'escuela\')">🎒 Escuela</button> <button class="chip" onclick="ir(\'voto\')">🤝 Comité: prioridades</button> <button class="chip" onclick="ir(\'planes\')">🏪 Negocio transparente</button> <button class="chip" onclick="ir(\'bienvenida\')">🏘️ Vecino nuevo</button></div>'
 +'<div class="card"><h3>🕘 Historial de cambios</h3>'
++'<p><b>v2.0 MEGA</b> — Portada de cine premium, asistente local paso a paso (bache, luz, agua, predial, obra parada, promesa, coyote, beca, acta, CURP, denuncia y reunión) con redacción editable y bloqueo de datos sensibles, capas en mapa y maqueta, satélite con licencias visibles, kit WhatsApp de comité con cartel PNG, dueño 👑 visible en Inicio y Mi cuenta y respaldo claro. Sin perder pantallas ni datos.</p>'
++'<p><b>v1.9.3 ÉPICA</b> — Intro oficial Héctor Valencia v22.4 y navegación «‹ Volver» siempre visible.</p>'
 +'<p><b>v1.9 ÉPICA</b> — Piloto real Tampico/Madero/Altamira con fuentes verificadas, arranque en 60 segundos, reunión de comité, frescura de datos, evidencia antes/durante/después, anti-rumor de WhatsApp y mi semana. Todo dentro de las 7 categorías, sin complicar.</p>'
 +'<p><b>v1.8 ÉPICA</b> — Categorías claras y menos scroll: Inicio corto «¿Qué quieres hacer?», barra de categorías fija, menú grande por categoría, «Estás en…» con botón Volver e índice en pantallas largas. Ninguna pantalla se perdió.</p>'
 +'<p><b>v1.7 ÉPICA</b> — Verificación del dueño, comparativa de categoría y confianza y fuentes.</p>'
@@ -3649,7 +3651,7 @@ pasos:["Inicio corto: ¿Qué quieres hacer? Elige una de las 7 categorías grand
    y mi semana. Todo dentro de las 7 categorías, máximo 3 toques.
    Sin datos inventados: fuente/fecha/nivel o «por confirmar». */
 const INFO19={
- piloto:["🧪","Piloto Tampico · Madero · Altamira","Fuentes oficiales, documentos y solicitudes con folio"],
+ piloto:["🧪","Piloto Tampico · Madero · Altamira","Datos reales verificados con fuente, fecha y solicitudes con folio"],
  frescura:["🟢","Calidad y frescura de datos","Semáforo por registro: fuente, fecha, nivel y documento"],
  arranque:["⚡","Arranque en 60 segundos","3 preguntas grandes y la app se ordena para ti"],
  reunion:["🤝","Reunión de comité","Orden del día, acuerdos, acta y seguimiento"],
@@ -3693,33 +3695,72 @@ const DOCS19=[
  ["nomina","Tabulador y plantilla agregada por área y nivel (sin datos personales)"],
  ["deuda","Deuda, ADEFAS y pasivos: saldo, acreedor, plazo y tasa, en agregado"],
  ["fondos","Participaciones y aportaciones recibidas por mes y fondo"]];
+/* ---------- DATOS REALES VERIFICADOS v2.0 (fuentes-v20.md, investigación 2026-12-25) ----------
+   Solo cifras con fuente+fecha+nivel copiadas exactas del archivo de fuentes.
+   Estimado en Ley de Ingresos ≠ asignado en distribución oficial ≠ ejercido/pagado (por pedir).
+   Lo no confirmado va «por verificar». Sin colonia demostración. */
+const DATOS20={"Tampico": [["Ley de Ingresos 2025 · total estimado (Decreto No. 66-222)", "1,462,672,000 pesos", "Ley de Ingresos del Municipio de Tampico para el Ejercicio Fiscal 2025 (sitio oficial municipal)", "Periódico Oficial 28-dic-2024 · Ejercicio 2025 · Investigación 2026-12-25", "Municipal", "https://tampico.gob.mx/Descargar/143/primer-trimestre/9934/ley-de-ingresos-del-municipio-de-tampico-tamaulipas-para-el-ejercicio-fiscal-del-2025.pdf", "Estimado en Ley de Ingresos, no ejercido. En esa Ley: FAIS estimado 60,305,889 y Fortamun-DF estimado 282,619,241."], ["FAISMUN 2026 · asignado", "58,659,103 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial. Calendarización FAISMUN: ministraciones mensuales en los primeros diez meses. Ejercido/pagado: por pedir."], ["FORTAMUN 2026 · asignado", "310,910,926 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial. Calendarización FORTAMUN: ministraciones mensuales enero-diciembre. Ejercido/pagado: por pedir."]], "Ciudad Madero": [["Ley de Ingresos 2026 · total estimado (Decreto No. 66-929)", "$942,247,000.00", "Ley de Ingresos del Municipio de Ciudad Madero para el Ejercicio Fiscal 2026", "Periódico Oficial 26-dic-2025 · Ejercicio 2026 · Investigación 2026-12-25", "Municipal", "https://ciudadmadero.gob.mx/wp-content/uploads/2026/05/35.-LEY-DE-INGRESOS-CD-MADERO-2026.pdf", "Estimado en Ley de Ingresos, no ejercido. En esa Ley: FORTAMUN-DF estimado 201,000,000.00 y FISM-DF estimado 54,600,000.00."], ["FAISMUN 2026 · asignado", "55,892,792 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial, distinto del estimado en Ley de Ingresos: son dos documentos en dos fechas, no automáticamente un error. Ejercido/pagado: por pedir."], ["FORTAMUN 2026 · asignado", "215,171,361 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial, distinto del FORTAMUN-DF estimado 201,000,000.00 en su Ley 2026: dos documentos, dos fechas. Ejercido/pagado: por pedir."], ["Presupuesto de Egresos 2026 · total", "$942,247,000.00", "Presupuesto de Egresos para el Municipio de Ciudad Madero, Ejercicio Fiscal 2026", "Aprobado en Cabildo 28-nov-2025 · Periódico Oficial 29-dic-2025 · Investigación 2026-12-25", "Municipal", "https://ciudadmadero.gob.mx/uploads/2026/03/12/PRESUPUESTO-EGRESOS-CD-MADERO-2026_69b336bc2bf49.pdf", "Total aprobado. Modificaciones 2026 y ejercido por fuente: por pedir."], ["Inversión pública prevista 2026", "220,000,000.00 pesos", "Difusión ciudadana oficial de la Ley de Ingresos y del Presupuesto de Egresos 2026", "Ejercicio 2026 · Investigación 2026-12-25", "Municipal", "https://ciudadmadero.gob.mx/wp-content/uploads/2026/05/16.-DIFUSION-CIUDADANIA-EJERCICIO-2026.pdf", "Previsto en difusión ciudadana oficial; obra por obra: por pedir en tabla abierta."], ["Obra pública 2025 · monto total reportado", "217 millones 208 mil 716 pesos", "Nota oficial del Ayuntamiento: «Madero consolida inversión histórica en obra pública del 2025»", "Cierre del ejercicio 2025 (nota oficial) · Investigación 2026-12-25", "Municipal", "https://ciudadmadero.gob.mx/madero-consolida-inversion-historica-en-obra-publica-del-2025-con-mas-de-217-millones-de-pesos/", "Reportado por el Ayuntamiento en nota oficial; la página no trae la tabla obra por obra: por pedir."]], "Altamira": [["Presupuesto de Egresos 2026 · aprobado (nota oficial)", "mil 965 millones de pesos", "Nota oficial: «Autoriza Cabildo de Altamira el Presupuesto de Egresos 2026», Vigésima Sexta Sesión Ordinaria de Cabildo", "Nota 29-nov-2025 · Ejercicio 2026 · Investigación 2026-12-25", "Municipal", "https://altamira.gob.mx/2427/2025/11/29/autoriza-cabildo-de-altamira-el-presupuesto-de-egresos-2026/", "Así, sin centavos, en la nota oficial. Desglose por pedir: por verificar en el Presupuesto publicado. No se convierte a cifra exacta de documento presupuestal."], ["FAISMUN 2026 · asignado", "119,858,901 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial. Ejercido/pagado y obras por colonia: por pedir."], ["FORTAMUN 2026 · asignado", "281,893,023 pesos", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Asignado en distribución oficial. Ejercido/pagado y obras por colonia: por pedir."]], "Tamaulipas": [["Ley de Ingresos del Estado 2026 · total estimado (Decreto No. 66-908)", "81,015,864,938 pesos", "Ley de Ingresos del Estado de Tamaulipas 2026 (Transparencia Tamaulipas)", "Periódico Oficial Edición Vespertina No. 150, 16-dic-2025 · Ejercicio 2026 · Investigación 2026-12-25", "Estatal", "https://transparencia.tamaulipas.gob.mx/wp-content/uploads/2026/02/Ley-de-Ingresos-del-Estado-2026.pdf", "Estimado en Ley de Ingresos. En esa Ley: IMPUESTOS 7,210,085,498."], ["FAISMUN 2026 · total para los municipios del estado", "$1,398,530,327", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → estatal/municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Total estatal que se distribuye a los municipios con fórmula."], ["FORTAMUN 2026 · total que corresponde a Tamaulipas", "$3,685,992,520", "Periódico Oficial de Tamaulipas, Extraordinario Número 05 (distribución FAISMUN/FORTAMUN 2026)", "Acuerdo publicado 30-ene-2026 · Ejercicio 2026 · Investigación 2026-12-25", "Federal → estatal/municipal", "http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf", "Total estatal que se distribuye a los municipios."]]};
+const CHECKLIST20=["Monto que recibió el municipio, publicado para sus habitantes","Obra o acción a realizar, con su nombre claro","Costo de cada obra o acción","Ubicación: colonia, calle y tramo","Metas de la obra o acción","Beneficiarios, con cómo se contaron (sin metodología: «por verificar»)","Información del contrato de la obra financiada con FAISMUN","Avance trimestral y avance al término del ejercicio","Evidencia de conclusión de la obra"];
+const PORVERIFICAR20=[
+ "Tampico 2026: total inicial/modificado y cierre de Ley de Ingresos — «por verificar» hasta tener la Ley completa, el acta de modificación y el estado financiero oficial.",
+ "Altamira: desglose exacto del Presupuesto 2026 — «por verificar» en el Presupuesto publicado; la nota oficial solo dice «mil 965 millones de pesos».",
+ "Observaciones de auditoría (ASE/ASF) con montos vistos en prensa — «por verificar» en el informe individual oficial y su estado de solventación. Una observación no es daño comprobado.",
+ "Montos adjudicados de licitaciones donde solo se verificó convocatoria o bases — «por verificar» en fallo y contrato. Capital requerido no es monto del contrato.",
+ "Beneficiarios de obras sin metodología — «por verificar»: se citan como reportados por el Ayuntamiento y se pide cómo se contaron.",
+ "Participaciones federales por municipio mes a mes — «por verificar»: se piden ministraciones reales, no solo estimaciones.",
+ "Deuda de Tampico 2025 y ejercicio FAISMUN de Ciudad Madero 2025: documentos localizados, cifras «por verificar» en la tabla completa antes de publicarlas.",
+ "Ejercido/pagado de FAISMUN y FORTAMUN 2026 por municipio y por obra — por pedir con documento trimestral."];
+const SOLICITUDES20=[["Tampico — municipal", "Ley de Ingresos 2026 completa; Presupuesto de Egresos 2025 y 2026 aprobado y modificado; estados analíticos trimestrales", "«Solicito copia en formato abierto (Excel/CSV) y PDF de la Ley de Ingresos 2026 vigente con todas sus reformas, el Presupuesto de Egresos 2025 y 2026 aprobado y sus modificaciones aprobadas por Cabildo con actas, y los estados analíticos de ingresos y de ejercicio del presupuesto de egresos por trimestre 2025 y 2026, por rubro/capítulo, función y fuente de financiamiento.»"], ["Tampico — municipal", "Obras FAISMUN/FORTAMUN por colonia con contrato y avance", "«Solicito la relación completa de obras y acciones 2025 y 2026 financiadas con FAISMUN y FORTAMUN: colonia, calle y tramo, descripción, monto asignado, contratado y pagado, fuente, contratista, procedimiento de contratación, número de contrato, fechas de inicio/término, avance físico y financiero, metas y beneficiarios con metodología, y enlace a evidencia de conclusión.»"], ["Tampico — municipal", "Licitaciones, contratos y padrón", "«Solicito el programa anual de obra pública 2025 y 2026, padrón de contratistas y proveedores vigente, y la relación de procedimientos de contratación de obra, bienes y servicios 2025-2026 con convocatoria, fallo, contrato, monto, proveedor/contratista y convenios modificatorios, en formato abierto.»"], ["Ciudad Madero — municipal", "Modificaciones 2026 y ejercido por fuente", "«Solicito las modificaciones al Presupuesto de Egresos 2026 aprobadas por Cabildo con actas, y el estado analítico de ingresos y egresos trimestral 2026 por capítulo, función y fuente de financiamiento (ingresos propios, participaciones, FAISMUN, FORTAMUN y otros), en Excel/CSV y PDF.»"], ["Ciudad Madero — municipal", "Programa de Obra 2025 y 2026 obra por obra", "«Solicito el Programa de Obra Pública 2025 y 2026 en tabla abierta: colonia, calle/tramo, descripción, monto contratado y pagado, fuente de financiamiento, contratista, contrato, fechas, avance físico/financiero, metas, beneficiarios y acta de entrega-recepción de cada acción.»"], ["Ciudad Madero — municipal", "Reportes SRFT FAISMUN/FORTAMUN", "«Solicito los reportes trimestrales 2025 y 2026 enviados al Sistema de Recursos Federales Transferidos (ejercicio del gasto, destino del gasto/proyectos e indicadores) de FAISMUN y FORTAMUN, en formato abierto, así como ministraciones recibidas mes a mes por fondo.»"], ["Altamira — municipal", "Ley de Ingresos y Presupuesto completos 2025-2026 con desglose exacto", "«Solicito copia en formato abierto (Excel/CSV) y PDF de la Ley de Ingresos 2025 y 2026 vigente con reformas, el Presupuesto de Egresos 2025 y 2026 aprobado y modificado por capítulo, función, programa y fuente, con actas de Cabildo de aprobación y modificación.»"], ["Altamira — municipal", "Obras y licitaciones completas, incluidos fallos de ejemplos ya localizados", "«Solicito la relación completa de obras 2025 y 2026 por colonia con fuente de financiamiento, monto contratado y pagado, contratista, contrato, avance y entrega; incluyendo fallo, contrato y avance de las licitaciones LO-DOPALT-006-2025, LO-DOPALT-021-2025, LO-DOPALT-022-2025 y LO-DOPALT-004-2026.»"], ["Altamira — municipal", "Estados financieros trimestrales en tabla fuente", "«Solicito los estados analíticos de ingresos y de ejercicio del presupuesto de egresos, estado de actividades, situación financiera, deuda y pasivos contingentes, por trimestre 2025 y 2026, en Excel/CSV, además de los PDF publicados en el portal de transparencia.»"], ["Tamaulipas — estatal", "Inversión estatal por municipio y participaciones/aportaciones por municipio", "«Solicito el Presupuesto de Egresos 2026 en formato abierto por dependencia, programa y municipio; el anexo o relación de inversión pública estatal 2025 y 2026 ubicada en Tampico, Ciudad Madero y Altamira con obra, monto, contrato y avance; y las participaciones y aportaciones estimadas y ministradas mes a mes a esos tres municipios.»"], ["Tamaulipas — ASE", "Informes individuales oficiales y solventación", "«Solicito los Informes Individuales de Auditoría de la Cuenta Pública 2024 de Tampico, Ciudad Madero y Altamira, y de 2025 cuando estén disponibles, con dictamen, observaciones, acciones promovidas y estado de solventación a la fecha, en PDF y tabla abierta, así como el enlace oficial permanente para consultarlos.»"], ["Federal — SHCP / Bienestar", "Gasto federalizado por municipio y ministraciones", "«Solicito las bases en formato abierto del gasto federalizado 2025 y 2026 para Tampico, Ciudad Madero y Altamira (participaciones, FAISMUN y FORTAMUN): monto aprobado, modificado, ministrado mes a mes, ejercido y pagado, con diccionario de datos y reportes SRFT de ejercicio, destino/proyectos e indicadores.»"], ["Federal — ASF", "Informes municipales equivalentes y seguimiento", "«Solicito los informes individuales de fiscalización de la Cuenta Pública 2024 de Tampico y Ciudad Madero sobre gasto federalizado/participaciones/FAISMUN/FORTAMUN, y el estado de seguimiento/solventación de acciones del informe de Altamira 2024-D-28003-19-1883-2025, en formato abierto cuando exista.»"]];
+function tarjeta20(t){return `<div class="card" style="margin:10px 0"><span class="badge">${esc(t[4])}</span>
+ <h4 style="margin:.45em 0 .15em">${esc(t[0])}</h4>
+ <p style="font-size:1.85rem;font-weight:900;line-height:1.15;margin:.1em 0;word-break:break-word">${esc(t[1])}</p>
+ <p style="margin:.25em 0"><b>Fuente:</b> ${esc(t[2])}<br><b>Fecha:</b> ${esc(t[3])}<br><b>Nivel:</b> ${esc(t[4])}</p>
+ <p style="margin:.25em 0">${esc(t[6])}</p>
+ <a class="btn azul bloque" href="${esc(t[5])}" target="_blank" rel="noopener">🔗 Ver fuente oficial ↗</a></div>`}
+function datosReales20(m){return Object.keys(DATOS20).map(x=>`<details class="card" ${x===m||x==="Tamaulipas"?"open":""}>
+ <summary>${x==="Tamaulipas"?"🗺️":"🏙️"} ${esc(x)} — datos reales con fuente</summary>
+ ${DATOS20[x].map(tarjeta20).join("")}</details>`).join("")}
+function faltantes20(m){const propios=SOLICITUDES20.filter(s=>s[0].startsWith(m));
+ const otros=SOLICITUDES20.filter(s=>!s[0].startsWith(m));
+ return `<p><b>Faltantes de ${esc(m)} (por pedir, nada inventado):</b></p>${propios.map(s=>`<p>📌 ${esc(s[1])}</p>`).join("")}
+ <details><summary>📌 Faltantes de los demás municipios, Tamaulipas y nivel federal</summary>
+ ${otros.map(s=>`<p>📌 <b>${esc(s[0])}:</b> ${esc(s[1])}</p>`).join("")}</details>`}
+function solicitudes20(){return SOLICITUDES20.map(s=>`<details><summary>✉️ ${esc(s[0])} — ${esc(s[1])}</summary>
+ <label>Solicitud sugerida, lista para adaptar y presentar en la PNT</label>
+ <textarea rows="6" readonly>${esc(s[2].replace(/^«|»$/g,""))}</textarea>
+ <button class="btn" onclick="copiar(this.parentElement.querySelector('textarea').value)">📋 Copiar solicitud</button></details>`).join("")}
 const PILOTO19={
  "Tampico":{fuentes:[
-  ["Obras Públicas — Transparencia","https://tampico.gob.mx/transparencia/obras-publicas/","Menú oficial con Transparencia, Convocatorias, Licitaciones, Obras Públicas y Contabilidad Gubernamental. Enlaces directos a licitaciones vigentes: por verificar en vivo."],
-  ["Categoría Transparencia","https://tampico.gob.mx/blog/category/transparencia/","Avisos y documentos de transparencia del ayuntamiento."],
-  ["Nota Presupuesto 2026","https://tampico.gob.mx/blog/2025/11/28/tampico-fortalece-finanzas-municipales-con-nuevo-presupuesto-2026/","Nota de prensa: no sustituye el Presupuesto de Egresos aprobado; pide el documento."],
-  ["Informe trimestral FAIS jul–sep 2026 (PDF)","https://tampico.gob.mx/Descargar/185/tercer-trimestre/17073/3-trimestral-fais-julio-septiembre-2026.pdf","Obras FAIS con monto y avance, según el documento oficial."],
-  ["Informes programáticos y deuda, 4º trim. 2025 (PDF)","https://tampico.gob.mx/wp-content/uploads/wpfd/preview_files/INFORMES-PROGRAMATICOS_4TO-TRIM-25(0d2922ee422da439d1304f3288bbd25b).pdf","Gasto programático y deuda, según el documento oficial."]],
-  faltan:["Índice único y claro de contratos/licitaciones vigentes: por verificar; ruta segura, solicitud por PNT.","Presupuesto ciudadano enlazado y descargable: por verificar."]},
+  ["Ley de Ingresos Tampico 2025 (PDF oficial)","https://tampico.gob.mx/Descargar/143/primer-trimestre/9934/ley-de-ingresos-del-municipio-de-tampico-tamaulipas-para-el-ejercicio-fiscal-del-2025.pdf","Decreto No. 66-222 · Periódico Oficial 28-dic-2024 · Ejercicio 2025 · Nivel municipal."],
+  ["Distribución FAISMUN/FORTAMUN 2026 (Periódico Oficial)","http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf","Extraordinario Número 05, 30-ene-2026 · Nivel federal → municipal. Trae la obligación de publicar montos, obras, costo, ubicación, metas y beneficiarios."],
+  ["Primer Informe de Gobierno Tampico 2024–2027","https://tampico.gob.mx/1er-informe-de-gobierno/","Página oficial del informe: cifras redondeadas reportadas en su informe, no estado financiero auditado. Anexo de obras por colonia: por pedir."],
+  ["Estado de deuda y pasivos 2025 (PDF oficial)","https://tampico.gob.mx/wp-content/uploads/wpfd/preview_files/INFORMES-PROGRAMATICOS_4TO-TRIM-25(0d2922ee422da439d1304f3288bbd25b).pdf","1-ene-2025 a 31-dic-2025 · Nivel municipal. Cifras «por verificar» en la tabla completa antes de publicarlas."],
+  ["Reformas Ley de Ingresos Tampico 2026 (Congreso)","https://www.congresotamaulipas.gob.mx/Parlamentario/Archivos/DisposicionesFiscales/ref ley ing 2026_Miguel Aleman_Tampico_Llera_Mendez.pdf","Reformas a artículos sueltos; total 2026 «por verificar» hasta tener la Ley completa."]],
+  faltan:["Ley de Ingresos 2026 completa, Presupuesto de Egresos 2025 y 2026 y estados analíticos trimestrales: por pedir.","Obras FAISMUN/FORTAMUN por colonia con contrato y avance: por pedir.","Licitaciones, contratos y padrón en formato abierto: por pedir."]},
  "Ciudad Madero":{fuentes:[
-  ["Presupuesto de Egresos Aprobado 2018–2026","https://ciudadmadero.gob.mx/transparencia/art-81-ley-de-general-de-contabilidad-gubernamental/presupuesto-de-egresos-aprobado/","Presupuesto por clasificaciones, según el documento oficial."],
-  ["Presupuesto de Egresos 2026 (PDF)","https://ciudadmadero.gob.mx/uploads/2026/03/12/PRESUPUESTO-EGRESOS-CD-MADERO-2026_69b336bc2bf49.pdf","Documento oficial del ejercicio 2026."],
-  ["Licitaciones y adjudicaciones (Art. 67 XXVIII)","https://ciudadmadero.gob.mx/transparencia/art-67-xxviii-procedimientos-de-adjudicacion-directa-invitacion-restringida-y-licitaciones/","Convocatorias; pide también fallo, contrato, proveedor, monto y plazo."],
-  ["Presupuesto e informes trimestrales (Art. 67 XXI)","https://ciudadmadero.gob.mx/transparencia/art-67-xxi-presupuesto-e-informes-trimestrales/","Actualización real de esta página: por verificar."]],
-  faltan:["Padrón de obras por colonia con avance físico y financiero en un solo índice: por verificar.","Confirmar que informes trimestrales estén al día: por verificar."]},
+  ["Ley de Ingresos Ciudad Madero 2026 (PDF oficial)","https://ciudadmadero.gob.mx/wp-content/uploads/2026/05/35.-LEY-DE-INGRESOS-CD-MADERO-2026.pdf","Decreto No. 66-929 · Periódico Oficial 26-dic-2025 · Ejercicio 2026 · Nivel municipal."],
+  ["Presupuesto de Egresos Ciudad Madero 2026 (PDF oficial)","https://ciudadmadero.gob.mx/uploads/2026/03/12/PRESUPUESTO-EGRESOS-CD-MADERO-2026_69b336bc2bf49.pdf","Aprobado en Cabildo 28-nov-2025 · Periódico Oficial 29-dic-2025 · Nivel municipal."],
+  ["Difusión ciudadana 2026 (PDF oficial)","https://ciudadmadero.gob.mx/wp-content/uploads/2026/05/16.-DIFUSION-CIUDADANIA-EJERCICIO-2026.pdf","Inversión pública prevista 2026, según difusión ciudadana oficial · Nivel municipal."],
+  ["Obra pública 2025 (nota oficial)","https://ciudadmadero.gob.mx/madero-consolida-inversion-historica-en-obra-publica-del-2025-con-mas-de-217-millones-de-pesos/","Cierre del ejercicio 2025 · Nivel municipal. Tabla obra por obra: por pedir."],
+  ["Vialidades FAIS/FORTAMUN 2026 por colonia (nota oficial)","https://ciudadmadero.gob.mx/entrega-ayuntamiento-de-ciudad-madero-nuevas-vialidades-en-tres-colonias/","Ejemplos oficiales por colonia con monto y fuente; no sustituyen el listado completo. Contrato y beneficiarios: por pedir."],
+  ["Ejercicio del gasto FAISMUN-DF, 3er. trimestre 2025 (PDF)","https://ciudadmadero.gob.mx/wp-content/uploads/2025/11/3ER.-TRIM.-EJERCICIO-GASTO-FAISMUN-DF-2025.pdf","Documento trimestral localizado; totales «por verificar» en la tabla completa."]],
+  faltan:["Modificaciones 2026 y ejercido por fuente: por pedir.","Programa de Obra 2025 y 2026 obra por obra: por pedir.","Reportes SRFT FAISMUN/FORTAMUN en formato abierto: por pedir."]},
  "Altamira":{fuentes:[
-  ["Enlaces electrónicos, 3er trimestre 2026 (PDF)","https://altamira.gob.mx/2427/wp-content/uploads/2026/11/II.ENLACES-ELECTRONICOS-3er-TRIMESTRE.pdf","Índice a estados financieros, ingresos, egresos, deuda, ayudas y programas de inversión (Tesorería)."],
-  ["Ejemplo de convocatoria de obra DOPALT-011-2025","https://altamira.gob.mx/op/DOPALT-011-2025/","Convocatoria, obra, colonia y fechas, según la página oficial."],
-  ["Ejemplo de convocatoria de obra DOPALT-008-2025","https://altamira.gob.mx/op/DOPALT-008-2025/","Convocatoria, obra, colonia y fechas, según la página oficial."]],
-  faltan:["Portal general vigente de licitaciones y padrón completo de obras/contratos: por verificar; ruta segura, solicitud por PNT.","No usar como vigente la página de transparencia de la administración 2016–2018."]}};
+  ["Presupuesto de Egresos 2026 (nota oficial de Cabildo)","https://altamira.gob.mx/2427/2025/11/29/autoriza-cabildo-de-altamira-el-presupuesto-de-egresos-2026/","Nota 29-nov-2025 · Ejercicio 2026 · Nivel municipal. Desglose por pedir: «por verificar» en el Presupuesto publicado."],
+  ["Tesorería — transparencia municipal","https://altamira.gob.mx/2427/tesoreria/","Apartados trimestrales de información financiera · Nivel municipal. Enlaces directos estables: por pedir."],
+  ["Información financiera municipal","https://altamira.gob.mx/2427/informacion-financiera/","Obligaciones de publicar ingresos, presupuesto y calendarios · Nivel municipal."],
+  ["Licitación de obra FAIS LO-DOPALT-006-2025 (bases)","https://altamira.gob.mx/op/files/BASES-DE-LICITACION-006.pdf","Pavimentación en Col. Tampico Altamira Sector IV, oct-2025 a ene-2026. Monto contratado «por verificar» en fallo y contrato."],
+  ["Convocatoria de obras FORTAMUN DOPALT-016-2025","https://altamira.gob.mx/op/DOPALT-016-2025/","Licitaciones LO-DOPALT-021-2025 y LO-DOPALT-022-2025. Montos adjudicados «por verificar»."],
+  ["Licitación drenaje 2026 (Periódico Oficial)","http://po.tamaulipas.gob.mx/wp-content/uploads/2026/06/cli-71-160626.pdf","LO-DOPALT-004-2026 · Periódico Oficial 16-jun-2026. Monto «por verificar» en convocatoria completa y fallo."]],
+  faltan:["Ley de Ingresos y Presupuesto completos 2025-2026 con desglose exacto: por pedir.","Obras y licitaciones completas con fallos y contratos: por pedir.","Estados financieros trimestrales en tabla fuente: por pedir."]}};
 const FUENTES_NIVEL19=[
- ["Transparencia para el Pueblo de Tamaulipas","https://www.tamaulipas.gob.mx/transparenciaparaelpueblodetamaulipas/","Autoridad garante estatal actual (el ITAIT se extinguió; su sitio quedó como archivo hasta el 10-jul-2025). Atiende municipios: verificación, denuncias y recursos de revisión."],
- ["Plataforma Nacional de Transparencia (PNT)","http://www.plataformadetransparencia.org.mx","Ahí presentas la solicitud eligiendo el ayuntamiento. Enlace tal como aparece en avisos oficiales; entra solo a consultar y presentar tu solicitud."],
- ["Tamaulipas — Marco Programático Presupuestal","https://transparencia.tamaulipas.gob.mx/transparencia-fiscal/marco-programatico/","Presupuesto estatal, Ramo 28/33 y recursos a transferir a municipios."],
- ["Tamaulipas — Cuenta Pública estatal 2024","https://transparencia.tamaulipas.gob.mx/cuentapublica/2024/cuenta-publica-2024.html","Cuenta pública del estado, según el documento oficial."],
- ["Auditoría Superior del Estado — formatos","https://www.asetamaulipas.gob.mx/formatos-estatales/","Informes de ayuntamientos. Una observación no es daño comprobado: va «observado / en solventación / resuelto» solo con documento."],
- ["Transparencia Presupuestaria SHCP — PPEF 2026","https://www.transparenciapresupuestaria.gob.mx/es/PTP/Infografia_PPEF_2026","Participaciones y aportaciones federales en agregado; el detalle municipal se contrasta con acuerdos estatales y lo recibido por el ayuntamiento."],
- ["Compras MX","https://comprasmx.buengobierno.gob.mx/compras-mx","Contrataciones federales. No cubre por sí solo obra municipal con recurso propio o estatal."]];
+ ["Distribución FAISMUN/FORTAMUN 2026 a municipios (Periódico Oficial)","http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf","Extraordinario Número 05, 30-ene-2026 · Nivel federal → estatal → municipal."],
+ ["Ley de Ingresos del Estado de Tamaulipas 2026 (PDF)","https://transparencia.tamaulipas.gob.mx/wp-content/uploads/2026/02/Ley-de-Ingresos-del-Estado-2026.pdf","Decreto No. 66-908 · Periódico Oficial Edición Vespertina No. 150, 16-dic-2025 · Nivel estatal."],
+ ["Transparencia para el Pueblo de Tamaulipas","https://tamaulipas.gob.mx/transparenciaparaelpueblodetamaulipas/transparencia-para-el-pueblo-de-tamaulipas/estructura-organica/","Autoridad garante local: conoce asuntos de transparencia de municipios. Ahí va la queja si no responden o responden incompleto."],
+ ["Plataforma Nacional de Transparencia (PNT)","https://www.plataformadetransparencia.org.mx/","Consultar información pública, presentar solicitudes y quejas. Guarda tu folio y fecha."],
+ ["Transparencia Presupuestaria SHCP","https://www.gob.mx/shcp/articulos/portal-de-transparencia-presupuestaria","Información presupuestaria federal en lenguaje ciudadano y formatos abiertos · Nivel federal."],
+ ["Compras MX","https://comprasmx.buengobierno.gob.mx/compras-mx","Contrataciones federales. No cubre por sí solo la obra municipal con recurso propio o estatal."],
+ ["ASF — auditoría a Altamira, Cuenta Pública 2024 (PDF)","https://www.asf.gob.mx/Trans/Informes/IR2024c/Documentos/Auditorias/2024_1883_a.pdf","Auditoría 2024-D-28003-19-1883-2025 a gasto federalizado. Una observación no es daño comprobado: va con su estado de solventación."]];
 function pilotoMuni19(m){const d=datos19();d.piloto.municipio=m;accion();render()}
 function pilotoDoc19(m,id){const d=datos19();const k=m+":"+id;const orden=["Falta","Pedido","Descargado","Revisado"];const i=orden.indexOf(d.piloto.docs[k]||"Falta");d.piloto.docs[k]=orden[(i+1)%orden.length];accion();render()}
 function plantillaSolicitud19(m,doc){return "Asunto: Solicitud de acceso a la información pública\n\nA la Unidad de Transparencia del Ayuntamiento de "+m+", Tamaulipas:\n\nCon fundamento en la Ley General de Transparencia y Acceso a la Información Pública, solicito en formato electrónico y, si existe, en datos abiertos:\n\n"+doc+"\n\nDel ejercicio fiscal más reciente disponible y, si aplica, por colonia, fondo, contrato, monto contratado y pagado, fechas y avance.\n\nSi algún dato no existe o está reservado, solicito se me informe el fundamento y, en su caso, la versión pública.\n\nQuedo atento(a) al folio y a la respuesta por este medio. Gracias.\n\n[Tu nombre o seudónimo] · [fecha]"}
@@ -3730,14 +3771,30 @@ function pilotoBorrar19(id){const d=datos19();d.piloto.solicitudes=d.piloto.soli
 function vPiloto(){const d=datos19();const m=d.piloto.municipio in PILOTO19?d.piloto.municipio:"Tampico";const p=PILOTO19[m];
  const hechos=DOCS19.filter(([id])=>["Descargado","Revisado"].includes(d.piloto.docs[m+":"+id])).length;
  return `<div class="card"><h3>🧪 Piloto real: Tampico · Madero · Altamira</h3>
- <p>Fuentes oficiales <b>verificadas el 24-dic-2026</b>. Aquí <b>no hay cifras precargadas</b>: cada dato entra con su documento, fecha de corte y nivel, o va «por confirmar».</p>
+ <p><b>Datos reales verificados</b> en fuentes oficiales, investigación <b>2026-12-25</b>. Cada cifra trae <b>fuente, fecha y nivel</b> y botón a la fuente oficial. Lo no confirmado va <b>«por verificar»</b>. Sin colonia demostración y sin acusaciones sin prueba.</p>
+ <p>⚖️ No mezcles: <b>estimado</b> en Ley de Ingresos ≠ <b>asignado</b> FAISMUN/FORTAMUN 2026 (Periódico Oficial 30-ene-2026) ≠ <b>ejercido/pagado</b> (por pedir con documento trimestral).</p>
  <div class="rapidas">${Object.keys(PILOTO19).map(x=>`<button class="btn ${x===m?"amarillo":"gris"}" onclick="pilotoMuni19('${x}')">${x===m?"✅ ":""}${esc(x)}</button>`).join("")}</div>
  <p><b>Tablero de ${esc(m)}:</b> ${hechos} de ${DOCS19.length} documentos descargados o revisados.</p></div>
- <div class="card"><h3>🏛️ Fuentes oficiales de ${esc(m)}</h3>${p.fuentes.map(f=>enlace19(f[0],f[1],f[2])).join("")}
- <h4>🔎 Datos que faltan (honesto)</h4>${p.faltan.map(f=>`<p>📌 ${esc(f)}</p>`).join("")}</div>
- <div class="card"><h3>🗂️ Documentos exactos a pedir o descargar</h3>
+ <div class="card"><h3>💰 Datos reales por municipio y Tamaulipas</h3>
+ <p>Toca un municipio para abrir sus tarjetas. Cada tarjeta: cifra grande, fuente y fecha visibles, y botón al enlace oficial exacto.</p>
+ ${datosReales20(m)}
+ <p><small>Crédito: instituciones públicas citadas en cada tarjeta, con enlace a la fuente oficial. Investigación de fuentes 2026-12-25. © 2026 Héctor Valencia</small></p></div>
+ <div class="card"><h3>✅ Checklist ciudadano: publicación de obras</h3>
+ <p>El acuerdo FAISMUN/FORTAMUN 2026 publicado el 30-ene-2026 dice que cada municipio debe hacer del conocimiento de sus habitantes esto. Revisa obra por obra; si falta un campo, va «por confirmar», no se inventa:</p>
+ ${CHECKLIST20.map(c=>`<p>☐ ${esc(c)}</p>`).join("")}
+ <a class="btn azul bloque" href="http://po.tamaulipas.gob.mx/wp-content/uploads/2026/01/cli-Ext-No.05-300126.pdf" target="_blank" rel="noopener">🔗 Ver la obligación en la fuente oficial ↗</a></div>
+ <div class="card"><h3>🏛️ Enlaces oficiales de ${esc(m)}</h3>${p.fuentes.map(f=>enlace19(f[0],f[1],f[2])).join("")}</div>
+ <div class="card"><h3>📌 Tablero de faltantes</h3>
+ ${faltantes20(m)}
+ <h4>🗂️ Documentos exactos a pedir o descargar</h4>
  <p>Toca el estado para avanzar: Falta → Pedido → Descargado → Revisado.</p>
  ${DOCS19.map(([id,t])=>{const e=d.piloto.docs[m+":"+id]||"Falta";return `<p><button class="chip" onclick="pilotoDoc19('${m}','${id}')">${e==="Revisado"?"🟢":e==="Descargado"?"🔵":e==="Pedido"?"🟡":"⚪"} ${esc(e)}</button> ${esc(t)}</p>`}).join("")}</div>
+ <div class="card"><h3>✉️ Solicitudes sugeridas (Pide el dato)</h3>
+ <p>Textos listos para adaptar, en solicitudes separadas y cortas por la <b>Plataforma Nacional de Transparencia</b>, pidiendo formato abierto (Excel/CSV) además de PDF. Guarda folio y fecha; si responden incompleto, procede queja ante <b>Transparencia para el Pueblo de Tamaulipas</b>. La app no envía nada por ti.</p>
+ <a class="btn azul bloque" href="https://www.plataformadetransparencia.org.mx/" target="_blank" rel="noopener">🔗 Abrir la PNT oficial ↗</a>
+ ${solicitudes20()}</div>
+ <div class="card"><h3>🔎 Por verificar (honesto, todavía no es hecho)</h3>
+ ${PORVERIFICAR20.map(f=>`<p>📌 ${esc(f)}</p>`).join("")}</div>
  <div class="card"><h3>✉️ Arma tu solicitud con folio</h3>
  <label>Municipio</label><select id="pilMuni">${Object.keys(PILOTO19).map(x=>`<option ${x===m?"selected":""}>${esc(x)}</option>`).join("")}</select>
  <label>Documento que pides</label><select id="pilDoc">${DOCS19.map(([id,t])=>`<option>${esc(t)}</option>`).join("")}</select>
@@ -4133,7 +4190,1291 @@ ${GALERIA.map((g,i)=>`<div class="card">${figReal(i)}</div>`).join("")}
  "Si no quieres esperarlo, toca «Saltar ›» y entras de inmediato. Nunca bloquea la app.",
  "El sonido arranca con tu primer toque, como piden los celulares. El intro se acomoda solo en vertical u horizontal, según cómo tengas el teléfono.",
  "Todo lo demás sigue igual: botón «‹ Volver» e «🏠 Inicio» siempre visibles y tus datos a salvo en tu celular. © 2026 Héctor Valencia"]})}catch(e){}
- try{const h=document.querySelector("header .sub");if(h)h.textContent=h.textContent.replace("v1.9 ÉPICA","v1.9.3 ÉPICA")}catch(e){}
+ try{const h=document.querySelector("header .sub");if(h)h.textContent=h.textContent.replace("v1.9 ÉPICA","v2.0 MEGA")}catch(e){}
+})();
+
+/* ================= v2.0 MEGA =================
+   Portada de cine, asistente local paso a paso, capas en mapa/maqueta,
+   kit de comité para compartir, dueño visible y respaldo claro.
+   Todo en este archivo, sin librerías externas, sin servidor y sin
+   perder pantallas ni datos guardados (misma llave epdc_v1).
+   Cifras solo con fuente+fecha+nivel o «por confirmar». © 2026 Héctor Valencia */
+(function(){
+"use strict";
+const css=document.createElement("style");
+css.textContent=`
+/* --- Diseño premium v2.0 MEGA --- */
+header{background:linear-gradient(115deg,#04382a,#0a7a5c 45%,#0e9f6e 70%,#0b5fa5)}
+.hero-epica{background:radial-gradient(520px 240px at 88% -10%,rgba(255,198,26,.55),transparent 60%),radial-gradient(420px 220px at -10% 110%,rgba(56,189,248,.45),transparent 60%),linear-gradient(160deg,#04382a,#0a7a5c 48%,#0b5fa5);border:2px solid rgba(255,198,26,.55)}
+.hero-epica::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 38%);animation:megaBrillo 6s ease-in-out infinite alternate}
+@keyframes megaBrillo{from{opacity:.45}to{opacity:1}}
+.hero-epica h2{text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.badge{box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.card{border-top:4px solid var(--verde2)}
+.btn{background:linear-gradient(135deg,var(--verde2),var(--verde));box-shadow:0 5px 14px rgba(10,122,92,.30)}
+.btn.amarillo{background:linear-gradient(135deg,#ffd94d,var(--amarillo))}
+.btn.azul{background:linear-gradient(135deg,#1283d6,var(--azul))}
+.btn.gris{background:var(--fondo);color:var(--texto);box-shadow:none;border:2px solid var(--borde)}
+.btn.rojo{background:linear-gradient(135deg,#e05252,var(--rojo))}
+.cattile .ic,.menutile .ic,.tile .ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--fondo),var(--borde));margin-bottom:8px}
+.cattile:active,.menutile:active{transform:scale(.98)}
+.kpi{border-top:4px solid var(--amarillo)}
+.chip.act{box-shadow:0 4px 12px rgba(10,122,92,.35)}
+.burbuja.app ol{margin:.4em 0;padding-left:1.3em}
+.burbuja.app li{margin:.25em 0}
+.mega-dueno{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px;margin:9px 0 11px;position:relative;z-index:1}
+.mega-dueno button{min-height:52px;font-size:.92rem;line-height:1.15;padding:8px 4px;border-radius:14px;border:2px solid rgba(255,255,255,.65);background:rgba(4,56,42,.55);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.mega-dueno button.oro{background:linear-gradient(135deg,#ffd94d,var(--amarillo));color:#3a2c00;border-color:#fff3c4}
+.mega-capas{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mega-pin{position:absolute;transform:translate(-50%,-100%);z-index:5;background:rgba(255,255,255,.95);color:#123528;border:2px solid var(--verde);border-radius:12px;padding:3px 7px;font-size:.72rem;font-weight:900;max-width:38%;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.25);pointer-events:none}
+.mega-creditos{font-size:.86rem;color:var(--suave)}
+.mega-kit textarea{font-size:.95rem}
+body.oscuro .mega-pin{background:#0d2a20;color:#eef7f1}
+body.oscuro .cattile .ic,body.oscuro .menutile .ic,body.oscuro .tile .ic{background:linear-gradient(145deg,#1d4536,#123528)}
+header .sub{font-size:.74rem;line-height:1.25}
+body.grande{font-size:21px;line-height:1.55}
+body.grande .btn{min-height:58px}
+body.grande .mega-dueno button{min-height:58px;font-size:1.05rem}
+/* Inicio no crece: portada de cine compacta y tarjetas justas */
+body[data-pantalla="inicio"] main{padding-top:10px}
+body[data-pantalla="inicio"] .hero-epica{padding:14px 14px 0}
+body[data-pantalla="inicio"] .escena{width:calc(100% + 28px);margin:7px -14px 0;height:92px}
+body[data-pantalla="inicio"] .cattile .ic{width:44px;height:44px;margin-bottom:5px}
+body[data-pantalla="inicio"] .card{margin:9px 0;padding:12px}
+body[data-pantalla="inicio"] .cattile{min-height:104px;padding:10px 12px}
+body[data-pantalla="inicio"] .quehacer{margin:.5em 0 .2em}
+@media (prefers-reduced-motion:reduce){.hero-epica::before{animation:none}}
+body.sinmov .hero-epica::before{animation:none!important}
+@media print{.mega-dueno,.mega-capas{display:none!important}}
+`;
+document.head.appendChild(css);
+
+/* ---------- utilidades v2.0 ---------- */
+const hoy20=()=>new Date().toISOString().slice(0,10);
+function texto20(tipo){
+ const d=D();const lugar=(d.colonia||"mi colonia")+", "+(d.municipio||"mi municipio")+", "+(d.entidad||"México");
+ if(tipo==="solicitud")return "Solicitud de información pública\n\nDe manera respetuosa solicito, sobre [obra o programa] en "+lugar+":\n1. Cuánto se aprobó y cuánto se ha ejercido, con fecha de corte.\n2. La fuente o documento oficial (presupuesto, contrato o informe) y su enlace.\n3. El avance físico, el responsable por cargo y la fecha de entrega.\n4. Si algo es reservado, la razón legal y la versión pública.\n\nSin datos personales de nadie. Gracias.\nFecha: "+hoy20();
+ if(tipo==="acta"){const r=(d.reuniones||[])[0];
+  if(r&&typeof acta19==="function")return acta19(r);
+  return "ACTA DE REUNIÓN DE COMITÉ VECINAL\n"+(d.comite.nombre||"Comité de mi colonia")+" · "+lugar+" · "+hoy20()+"\n\nOrden del día:\n"+(d.comite.orden||"1. Prioridades de la colonia\n2. Obras y servicios\n3. Acuerdos")+"\n\nAcuerdos:\n"+((d.comite.acuerdos||[]).length?d.comite.acuerdos.map(a=>"- "+a.que+" · Responsable: "+(a.quien||"por asignar")+" · Fecha: "+(a.fecha||"por confirmar")).join("\n"):"- [acuerdo] · Responsable: [rol] · Fecha: [fecha]")+"\n\nSin datos sensibles. Cifras con fuente o «por confirmar»."}
+ if(tipo==="reporte")return "Reporte vecinal\n\nEn "+lugar+" se observa [problema: bache, luminaria, fuga…] desde [fecha], en [calle y referencia general].\nSolicito de manera respetuosa su atención y, si es posible, el folio de seguimiento.\nAdjunto foto solo si tengo permiso y sin rostros ni placas.\nFecha: "+hoy20();
+ return ""}
+function cajaTexto20(tipo){
+ const id="mega-"+tipo+"-"+Date.now();
+ return '<br><label>Texto editable, revísalo antes de compartir</label><textarea id="'+id+'" rows="8">'+esc(texto20(tipo))+'</textarea>'
+ +'<button class="btn" onclick="copiar(document.getElementById(\''+id+'\').value)">📋 Copiar</button> '
+ +'<button class="btn azul" onclick="compartir(document.getElementById(\''+id+'\').value)">Compartir</button>'}
+window.cartelComite20=function(){
+ const d=D();const orden=[...PRIORIDADES].sort((a,b)=>(d.votos[b]||0)-(d.votos[a]||0)).slice(0,3);
+ const r=(d.reuniones||[])[0];
+ const lineas=["🗳️ Prioridades: "+orden.map(p=>p+" ("+(d.votos[p]||0)+")").join(", "),
+  "🤝 Reunión: "+(r?r.titulo+" · "+(r.fecha||"por confirmar"):"por confirmar"),
+  "✅ Acuerdos: "+(r?r.acuerdos.length:(d.comite.acuerdos||[]).length)+" en seguimiento",
+  "🏗️ Obras que seguimos: "+d.obras.length+" · 📣 Reportes: "+d.reportes.length,
+  "Corte: "+hoy20()+" · sin datos sensibles",
+  "Cifras con fuente o «por confirmar»"];
+ descargarCanvas(lienzoCartel("Comité de mi colonia",(d.colonia||"Mi colonia")+" · "+(d.municipio||"mi municipio")+" · "+(d.entidad||"México"),lineas),"cartel-comite-colonia.png")};
+window.enlaceComite20=function(){
+ const d=D();const enlace=location.href.split("#")[0];
+ const txt="🏘️ Comité de "+(d.colonia||"mi colonia")+", "+(d.municipio||"mi municipio")+"\nSeguimos el dinero público con fuente o «por confirmar», sin acusar sin prueba.\nAbre la app aquí: "+enlace+"\n© 2026 Héctor Valencia";
+ copiar(txt);toast("📋 Enlace + texto copiados. Pégalos en tu grupo; la app no envía nada por ti.")};
+window.tema20=function(modo){
+ if(modo==="oscuro"){DB.ajustes.oscuro=true;DB.ajustes.oscuroAuto=false}
+ else if(modo==="claro"){DB.ajustes.oscuro=false;DB.ajustes.oscuroAuto=false}
+ else{DB.ajustes.oscuroAuto=true}
+ accion();render();toast(modo==="auto"?"🌗 Tema automático según tu celular":modo==="oscuro"?"🌙 Modo oscuro":"☀️ Modo claro")};
+
+/* ---------- capas mapa / maqueta ---------- */
+let capa20={obras:false,reportes:false,prioridades:false};
+window.toggleCapa20=function(k){capa20[k]=!capa20[k];render()};
+function itemsCapa20(){
+ const d=D();const out=[];
+ if(capa20.obras)d.obras.slice(0,8).forEach(o=>out.push("🏗️ "+o.nombre+" · "+o.avance+"%"));
+ if(capa20.reportes)d.reportes.slice(0,8).forEach(r=>out.push("📣 "+r.tipo+(r.donde?" · "+r.donde:"")));
+ if(capa20.prioridades)[...PRIORIDADES].sort((a,b)=>(d.votos[b]||0)-(d.votos[a]||0)).slice(0,3).forEach(p=>out.push("⭐ "+p+" ("+(d.votos[p]||0)+")"));
+ return out}
+function capasHTML20(){
+ const chip=(k,t)=>'<button class="chip '+(capa20[k]?"act":"")+'" onclick="toggleCapa20(\''+k+'\')" aria-pressed="'+!!capa20[k]+'">'+t+'</button>';
+ return '<div class="mega-capas" role="group" aria-label="Capas del mapa">'+chip("obras","🏗️ Obras")+chip("reportes","📣 Reportes")+chip("prioridades","⭐ Mis prioridades")+'</div>'
+ +'<p class="mega-creditos">Capas de <b>tus registros</b> sobre esquema original: la posición es ilustrativa, no ubicación exacta ni GPS. Google Maps solo como <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(((D().colonia||"")+" "+(D().municipio||"")+" "+(D().entidad||"México")).trim())+'" target="_blank" rel="noopener">enlace externo ↗</a>, sin copiar sus imágenes.</p>'}
+function pintarPines20(contenedor){
+ if(!contenedor)return;const items=itemsCapa20();if(!items.length)return;
+ contenedor.style.position="relative";
+ items.forEach((t,i)=>{
+  const s=document.createElement("span");s.className="mega-pin";s.textContent=t;
+  s.style.left=(14+(i*23)%72)+"%";s.style.top=(18+(i*29)%68)+"%";
+  contenedor.appendChild(s)})}
+
+/* ---------- asistente local paso a paso ---------- */
+const INT20=[
+ [/redacta.*solicitud|escribe.*solicitud|solicitud de (informacion|transparencia)/,"✉️ Solicitud lista, paso a paso",["Revisa el texto de abajo y cambia lo que va entre [corchetes].","No metas CURP, RFC, tarjeta ni teléfono.","Preséntala en el portal oficial o ventanilla y guarda el folio.","Anota el folio en Preguntas para darle seguimiento."],"pregunta","Guardar seguimiento","solicitud"],
+ [/redacta.*(acta|minuta)|escribe.*(acta|minuta)/,"🤝 Acta de comité lista",["Revisa el acta de abajo con tus acuerdos guardados.","Cada acuerdo lleva responsable por rol y fecha.","Cópiala o compártela con tu comité; sin datos sensibles."],"reunion","Abrir reunión de comité","acta"],
+ [/redacta.*reporte|escribe.*reporte/,"📣 Reporte vecinal listo",["Revisa el texto y completa calle, referencia y desde cuándo.","Foto solo con permiso, sin rostros ni placas.","Entrégalo por el canal oficial y guarda el folio en tu bitácora."],"reportes","Crear reporte completo","reporte"],
+ [/revisa.*(mensaje|whatsapp|esto)|es verdad|me llego un mensaje/,"📲 Revisa ese mensaje antes de compartir",["Pégalo completo en «Revisa un mensaje»: marca cifra sin fuente, fecha y nivel.","Si pide depósito a cuenta personal, es señal de coyote: no deposites.","Responde en el grupo con el texto seguro que te arma la app.","Sin fuente oficial, se comparte solo como «por verificar»."],"mensaje","Revisar el mensaje"],
+ [/bache|hoyo en la calle|calle (rota|danada|destrozada)/,"🕳️ Bache: así se reporta",["Foto segura desde la banqueta, sin rostros ni placas.","Anota calle, colonia, referencia general y desde cuándo.","Repórtalo al municipio (le toca a él) y pide folio.","Guarda folio y fecha en tu bitácora y revisa en una semana."],"reportes","Reportar el bache"],
+ [/obra.*(parada|detenida|abandonada)|no avanzan|dejaron la obra/,"🏗️ Obra parada: qué pedir",["Foto del letrero de obra y del avance, con fecha.","Pregunta por escrito: contrato, monto con fuente, avance y fecha de entrega.","Guarda la obra aquí y compara antes/después con satélite legal.","Sin documento, el monto va «por confirmar»: no acuses sin prueba."],"obras","Seguir la obra"],
+ [/luminaria|alumbrado|luz de la calle|poste.*luz|sin luz en la calle/,"💡 Luz de la calle: le toca al municipio",["Anota calle, colonia y desde cuándo está apagada.","Reporta a alumbrado municipal y pide folio.","Si es la luz de tu casa, eso es CFE (falla al 071), no el municipio.","Guarda el folio en tu bitácora de atención."],"servicios","Ver luz y alumbrado"],
+ [/sin agua|no hay agua|fuga|agua potable|corte de agua/,"💧 Agua: así se reporta",["Distingue: fuga en la calle o falta de agua en tu casa.","Reporta al organismo operador de tu municipio con calle y colonia.","Pide folio y hora estimada de atención; anótalo en tu bitácora.","Nunca pagues a un desconocido por «reconectar» el agua."],"servicios","Ver servicio de agua"],
+ [/predial/,"🏠 Predial sin coyotes",["Es municipal: se paga en tu ayuntamiento o su portal oficial.","El monto depende de tu predio: aquí va «por confirmar» en el sitio oficial.","Nunca deposites a cuenta personal de un gestor.","Guarda tu recibo; es tu prueba de pago."],"tramites","Ver ficha de predial"],
+ [/promet|promesa/,"🤝 Promesa en seguimiento",["Guarda qué se prometió, quién por cargo, fuente y fecha compromiso.","Sin fuente o fecha, va «por verificar».","Cuando venza, pregunta con folio qué pasó.","Comparte solo hechos con fuente, sin acusar sin prueba."],"denuncia","Seguir promesas"],
+ [/coyote|me cobran|gestor|deposito a|cuenta personal/,"🛡️ Alerta anti-coyote",["Ningún trámite o apoyo oficial se paga a cuenta personal.","No mandes CURP, RFC ni fotos de documentos por WhatsApp a desconocidos.","Entra tú al sitio oficial .gob.mx o a la ventanilla.","Si ya depositaste, guarda comprobantes y denuncia por canal oficial."],"tramites","Trámites sin coyotes"],
+ [/beca|bienestar|apoyo.*(estudi|escuela)/,"🎓 Beca sin coyotes",["Las becas se piden solo en sitios oficiales .gob.mx y son gratuitas.","Revisa la convocatoria vigente y sus fechas en la ficha.","Nadie puede cobrarte por registrarte ni «meter» tu beca.","Tu CURP solo va en el sitio oficial, nunca en chats."],"tramites","Ver becas y apoyos"],
+ [/acta de nacimiento|mi acta|acta.*registro civil/,"📜 Tu acta, por la vía oficial",["Se saca en el portal oficial del Registro Civil con tu Llave MX.","El costo lo fija el estado donde te registraron y se muestra antes de pagar.","Si una página te cobra «gestión» por fuera, es coyote.","No compartas tu acta completa en grupos."],"tramites","Ver ficha de acta"],
+ [/curp/,"🪪 Tu CURP gratis y oficial",["Se consulta e imprime gratis en gob.mx/curp.","Nunca pagues a un coyote por tu CURP.","No la pegues en chats ni en esta app: solo en el sitio oficial."],"tramites","Ver ficha de CURP"],
+ [/denunci|corrupt|abuso|mal trato/,"🛡️ Denuncia segura y privada",["Separa hechos, lo que viste, lo que te dijeron y tu opinión.","Junta evidencia con fecha; sin nombres sin prueba.","Preséntala por el canal oficial y guarda el folio.","Todo queda privado en tu celular hasta que tú decidas."],"denuncia","Denuncia guiada"],
+ [/reunion|junta de vecinos|comite|acuerdos/,"🤝 Reunión de vecinos que sí avanza",["Orden del día corto: 3 puntos máximo.","Asistencia solo en número y roles, sin teléfonos ni domicilios.","Cada acuerdo: qué, responsable por rol y fecha.","Cierra con acta lista para copiar y cartel para compartir."],"reunion","Abrir reunión de comité"],
+ [/habla|escucha|voz|dictar|microfono/,"🎤 Voz ida y vuelta, sin fingir",["Toca 🎤 Dictar pregunta: si tu navegador lo permite, hablas y se escribe.","Si no funciona en archivo local, la app te lo dice derecho y escribes con el teclado.","Cada respuesta trae 🔊 Escuchar respuesta con la voz de tu celular.","Nada de tu voz sale de tu teléfono en esta versión."],"colonia","Ir al asistente"]];
+const _preguntar20=preguntarColonia;
+preguntarColonia=function(){
+ const entrada=document.getElementById("asQ");
+ const q0=(entrada?entrada.value:"").trim();
+ if(q0.length<3)return _preguntar20();
+ const sensibles=typeof detectarDatosSensibles==="function"?detectarDatosSensibles(q0):[];
+ const q=sinAcentos(q0);
+ const hit=INT20.find(x=>x[0].test(q));
+ if(!hit&&!sensibles.length)return _preguntar20();
+ let html="";
+ if(sensibles.length){
+  html="🛡️ <b>Alto, por tu seguridad:</b> tu texto "+esc(sensibles.join(" y "))+". Lo oculté y no lo guardé. Esos datos solo van en el sitio oficial, nunca en chats ni con coyotes.<br>Quita ese dato y pregúntame de nuevo con tus palabras.";
+ }else{
+  const [,titulo,pasos,destino,btn,redacta]=hit;
+  html="<b>"+esc(titulo)+"</b><ol>"+pasos.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ol>"
+   +'<button class="btn amarillo" onclick="ir(\''+destino+'\')">'+esc(btn)+' →</button>';
+  if(redacta)html+=cajaTexto20(redacta);
+ }
+ const voz=(tituloVoz=>tituloVoz)(html.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,420));
+ window._voz20=voz;
+ html+='<br><button class="btn gris" onclick="hablar(window._voz20)">🔊 Escuchar respuesta</button>';
+ sesionChat.push({de:"yo",html:esc(typeof enmascararSensibles==="function"?enmascararSensibles(q0):q0)},{de:"app",html});
+ if(sesionChat.length>14)sesionChat=sesionChat.slice(-14);
+ const box=document.getElementById("asRes");
+ if(box){box.innerHTML=chatHTML();box.scrollIntoView({behavior:"smooth",block:"nearest"})}
+ if(entrada)entrada.value="";
+ accion()};
+const _dictar20=dictar;
+dictar=function(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("🎤 El dictado no está disponible en este navegador o archivo local. Escribe con el teclado: el asistente igual te entiende. Con link seguro (https) suele funcionar.");
+  const e=document.getElementById("asQ");if(e)e.focus();return}
+ _dictar20()};
+
+/* ---------- kit WhatsApp comité (solo copiar, nada se envía) ---------- */
+function kitComite20(){
+ const d=D();const r=(d.reuniones||[])[0];
+ const orden=[...PRIORIDADES].sort((a,b)=>(d.votos[b]||0)-(d.votos[a]||0)).slice(0,3);
+ const invitacion="🏘️ Vecinas y vecinos de "+(d.colonia||"mi colonia")+", "+(d.municipio||"mi municipio")+":\nNos reunimos el [fecha] a las [hora] en [lugar general] para revisar: "+orden.map(p=>p).join(", ")+".\nTrae tu reporte con foto segura y folio si ya reportaste. Sin datos personales en el grupo. ¡Te esperamos!";
+ const recordatorio=r?("🤝 Recordatorio de acuerdos — "+r.titulo+" ("+(r.fecha||"por confirmar")+"):\n"+(r.acuerdos.length?r.acuerdos.map(a=>"• "+a.que+" · "+a.responsable+" · "+(a.fecha||"por confirmar")+" · "+a.estado).join("\n"):"• Todavía sin acuerdos registrados.")+"\nCifras con fuente o «por confirmar».")
+  :"🤝 Recordatorio: crea tu primera reunión arriba y aquí saldrán tus acuerdos listos para copiar al grupo.";
+ const resumen="📰 Resumen de mi colonia ("+hoy20()+"):\n🗳️ Prioridades: "+orden.map(p=>p+" ("+(d.votos[p]||0)+")").join(", ")+"\n🏗️ Obras que seguimos: "+d.obras.length+" · 📣 Reportes: "+d.reportes.length+"\nSolo con nuestros registros y fuentes citadas. Lo demás va «por confirmar». © 2026 Héctor Valencia";
+ const caja=(titulo,txt)=>'<label>'+titulo+'</label><textarea rows="4" readonly>'+esc(txt)+'</textarea><button class="btn" onclick="copiar(this.previousElementSibling.value)">📋 Copiar</button> ';
+ return '<div class="card mega-kit"><h3>💬 Kit WhatsApp del comité</h3>'
+ +'<p>Textos listos para <b>copiar y pegar tú</b> en tu grupo. La app <b>no envía nada</b> ni conoce tus contactos.</p>'
+ +caja("Invitación a la reunión",invitacion)
+ +caja("Recordatorio de acuerdos",recordatorio)
+ +caja("Resumen para el grupo",resumen)
+ +'<h4>🖼️ Cartel y enlace para compartir</h4>'
+ +'<button class="btn amarillo" onclick="cartelComite20()">🖼️ Cartel PNG del comité</button> '
+ +'<button class="btn azul" onclick="enlaceComite20()">🔗 Copiar enlace + texto</button>'
+ +'<p class="mega-creditos">Honesto: un QR completo sin librería externa no cabe con seguridad en esta versión, así que no fingimos un QR que no escanee. El botón copia el enlace + texto listo para pegar; el cartel PNG lleva lo importante en grande.</p></div>'}
+
+/* ---------- dueño y respaldo claros ---------- */
+function respaldoHTML20(){
+ return '<div class="card"><h3>💾 Respaldo claro, sin perder nada</h3>'
+ +'<p><b>Exportar</b> descarga un archivo con tus perfiles y datos de este celular, <b>sin ningún PIN</b>. Guárdalo donde solo tú lo veas.</p>'
+ +'<p><b>Importar</b> lee ese archivo y restaura todo aquí; cada perfil crea su PIN de nuevo. Tus datos actuales se reemplazan: exporta antes si quieres conservarlos.</p>'
+ +'<button class="btn amarillo" onclick="exportarDatos()">⬇️ Exportar respaldo</button> '
+ +'<button class="btn gris" onclick="document.getElementById(\'fileRespaldo\').click()">⬆️ Importar respaldo</button> '
+ +'<button class="btn azul" onclick="ir(\'privacidad\')">🔒 Privacidad</button></div>'}
+
+/* ---------- post-render v2.0 (sin perder pantallas) ---------- */
+function insertarAntesPie20(html){
+ const app=document.getElementById("app");if(!app)return;
+ const pie=app.querySelector(".pie");
+ const div=document.createElement("div");div.innerHTML=html;
+ if(pie)app.insertBefore(div,pie);else app.appendChild(div)}
+function post20(){
+ document.body.dataset.pantalla=pantalla;
+ const app=document.getElementById("app");if(!app)return;
+ if(pantalla==="inicio"){
+  const hero=app.querySelector(".hero-epica");
+  if(hero&&!hero.querySelector(".mega-dueno")){
+   const row=document.createElement("div");row.className="mega-dueno";
+   row.innerHTML='<button type="button" class="oro" onclick="ir(\'dueno\')">👑 Panel de dueño</button>'
+    +'<button type="button" onclick="tema20(DB.ajustes.oscuro?\'claro\':\'oscuro\')">'+(DB.ajustes.oscuro?"☀️ Claro":"🌙 Oscuro")+'</button>'
+    +'<button type="button" onclick="toggleLetra()">🔠 Letra '+(DB.ajustes.grande?"normal":"gigante")+'</button>';
+   const escena=hero.querySelector(".escena");
+   if(escena){escena.setAttribute("preserveAspectRatio","xMidYMid slice");hero.insertBefore(row,escena)}else hero.appendChild(row)}}
+ if(pantalla==="entrada"){
+  const hero=app.querySelector(".hero-epica");
+  if(hero&&!hero.querySelector(".mega-dueno")){
+   const row=document.createElement("div");row.className="mega-dueno";
+   row.innerHTML='<button type="button" class="oro" onclick="ir(\'dueno\')">👑 Panel de dueño</button>'
+    +'<button type="button" onclick="tema20(DB.ajustes.oscuro?\'claro\':\'oscuro\')">'+(DB.ajustes.oscuro?"☀️ Claro":"🌙 Oscuro")+'</button>';
+   const escena=hero.querySelector(".escena");
+   if(escena)hero.insertBefore(row,escena);else hero.appendChild(row)}}
+ if(pantalla==="menuCat"&&typeof catActual!=="undefined"&&catActual==="cuenta"){
+  const cab=app.querySelector(".catcab");
+  if(cab&&!app.querySelector(".mega-cuenta")){
+   const div=document.createElement("div");div.className="mega-cuenta";
+   div.innerHTML='<div class="card"><h3>👑 Dueño y respaldo, a la mano</h3>'
+    +'<p>El panel de dueño, tus planes (gratis en prueba, precios solo del dueño) y tu respaldo, sin buscar.</p>'
+    +'<button class="btn amarillo bloque" onclick="ir(\'dueno\')">👑 Panel de dueño</button>'
+    +'<button class="btn bloque" onclick="exportarDatos()">⬇️ Exportar respaldo (sin PIN)</button>'
+    +'<button class="btn gris bloque" onclick="document.getElementById(\'fileRespaldo\').click()">⬆️ Importar respaldo</button>'
+    +'<button class="btn azul bloque" onclick="ir(\'privacidad\')">🔒 Privacidad y mis datos</button></div>';
+   cab.after(div)}}
+ if(pantalla==="dueno"&&!app.querySelector(".mega-respaldo")){
+  const div=document.createElement("div");div.className="mega-respaldo";div.innerHTML=respaldoHTML20();
+  const pie=app.querySelector(".pie");if(pie)app.insertBefore(div,pie);else app.appendChild(div)}
+ if(pantalla==="privacidad"&&!app.querySelector(".mega-respaldo")){
+  const div=document.createElement("div");div.className="mega-respaldo";div.innerHTML=respaldoHTML20();
+  const pie=app.querySelector(".pie");if(pie)app.insertBefore(div,pie);else app.appendChild(div)}
+ if(pantalla==="ajustes"&&!app.querySelector(".mega-tema")){
+  insertarAntesPie20('<div class="card mega-tema"><h3>🎨 Tema y letra, en un toque</h3>'
+   +'<button class="btn amarillo" onclick="tema20(\'claro\')">☀️ Claro</button> '
+   +'<button class="btn azul" onclick="tema20(\'oscuro\')">🌙 Oscuro</button> '
+   +'<button class="btn gris" onclick="tema20(\'auto\')">🌗 Automático</button> '
+   +'<button class="btn" onclick="toggleLetra();render()">🔠 Letra gigante '+(DB.ajustes.grande?"(activa)":"")+'</button>'
+   +'<p class="mega-creditos">El movimiento se reduce solo si tu celular lo pide o si activas «Reducir movimiento» arriba.</p></div>')}
+ if(pantalla==="colonia"){
+  const card=app.querySelector(".card");
+  if(card&&!card.querySelector(".mega-chips")){
+   const div=document.createElement("div");div.className="mega-chips";
+   const qs=["Hay un bache en mi calle","Se fue la luz de la calle","No hay agua","¿Dónde pago el predial?","La obra está parada","¿Qué prometieron?","Me quieren cobrar por la beca","Quiero denunciar","Redacta una solicitud","Organiza una reunión de vecinos"];
+   div.innerHTML='<h4>⚡ Preguntas de todos los días</h4>'
+    +qs.map(q=>'<button class="chip" onclick="preguntarTexto(\''+q.replace(/'/g,"")+'\')">'+esc(q)+'</button>').join(" ")
+    +'<p class="mega-creditos">🎤 Voz: dicta con el botón de arriba; si tu navegador no deja, te lo digo derecho y escribes. 🔊 Cada respuesta se puede escuchar. Todo piensa en tu celular, sin nube.</p>';
+   card.appendChild(div)}}
+ if(pantalla==="mapa"){
+  const box=document.getElementById("mapaBox");
+  if(box&&!app.querySelector(".mega-capas")){
+   const div=document.createElement("div");div.innerHTML=capasHTML20();
+   box.parentNode.insertBefore(div,box);
+   pintarPines20(box)}}
+ if(pantalla==="maqueta"){
+  const mq=app.querySelector(".maqueta");
+  if(mq&&!app.querySelector(".mega-capas")){
+   const div=document.createElement("div");div.innerHTML=capasHTML20();
+   mq.parentNode.insertBefore(div,mq);
+   pintarPines20(mq);
+   const ev=(typeof eventosHistoria==="function"?eventosHistoria():[]).slice(0,5);
+   insertarAntesPie20('<div class="card"><h3>🕐 Línea de historia de tu colonia</h3>'
+    +(ev.length?ev.map(e=>'<p>'+e.icono+' <b>'+esc(e.anio)+'</b> — '+esc(e.texto)+'<br><small>Fuente: '+(e.fuente?esc(e.fuente):"<b>por verificar</b>")+'</small></p>').join(""):'<p>Tu línea de historia se llenará con tus obras, promesas, fotos y satélite.</p>')
+    +'<button class="btn amarillo" onclick="ir(\'historia\')">📜 Ver historia completa</button> '
+    +'<button class="btn azul" onclick="ir(\'satelite\')">🛰️ Antes / después satelital</button>'
+    +'<p class="mega-creditos">Maqueta y esquema originales © 2026 Héctor Valencia. Satélite legal: Copernicus Sentinel-2, USGS Landsat, NASA e INEGI con su crédito y licencia; Google Maps solo enlace externo.</p></div>')}}
+ if(pantalla==="satelite"){
+  if(!app.querySelector(".mega-licencias")){
+   const primera=app.querySelector(".card");
+   if(primera){
+    const div=document.createElement("div");div.className="mega-licencias";
+    div.innerHTML='<div class="card"><h3>⚖️ Capas, créditos y licencias visibles</h3>'
+     +'<p>🇪🇺 <b>Copernicus Sentinel-2</b>: datos abiertos con crédito «Copernicus Sentinel data [año]».<br>'
+     +'🇺🇸 <b>USGS Landsat</b>: dominio público citando la fuente, historia desde 1972.<br>'
+     +'🌎 <b>NASA Worldview/GIBS</b>: libre y abierto, con reconocimiento a NASA.<br>'
+     +'🇲🇽 <b>INEGI</b>: libre uso citando «Fuente: INEGI».<br>'
+     +'🔵 <b>Google Maps</b>: no se copian ni se incrustan sus imágenes; solo <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(((D().colonia||"")+" "+(D().municipio||"")+" "+(D().entidad||"México")).trim())+'" target="_blank" rel="noopener">enlace externo ↗</a>.</p>'
+     +'<p class="mega-creditos">Cada antes/después lleva fecha, fuente y licencia, o va «por verificar». Con retraso protector: sirve para obras, no para seguir personas.</p></div>';
+    primera.after(div)}}
+  app.querySelectorAll(".comp").forEach(c=>{
+   if(c.dataset.mega)return;c.dataset.mega="1";
+   const id=c.id.replace("comp-","");
+   const row=document.createElement("div");row.className="mega-capas";
+   row.innerHTML='<button class="chip" onclick="moverComparador(\''+id+'\',0)">⬅️ Solo antes</button>'
+    +'<button class="chip" onclick="moverComparador(\''+id+'\',50)">↔️ Mitad y mitad</button>'
+    +'<button class="chip" onclick="moverComparador(\''+id+'\',100)">Solo después ➡️</button>';
+   c.after(row)})}
+ if(pantalla==="reunion"&&!app.querySelector(".mega-kit")){
+  const div=document.createElement("div");div.innerHTML=kitComite20();
+  const ref=app.querySelector(".indicepantalla")||app.querySelector(".migaja");
+  if(ref)ref.after(div);else app.prepend(div)}
+}
+const _render20=render;
+render=function(){_render20();try{post20()}catch(e){if(window.console)console.warn("v2.0",e)}};
+
+/* guía y buscador v2.0 */
+try{GUIA_COMPLETA.push({id:"v20",icono:"🚀",titulo:"Novedades v2.0 MEGA: portada de cine y asistente paso a paso",perfiles:["vecino","abuelo","comite","escuela","negocio"],ir:"inicio",
+ pasos:["Portada de cine con capas y brillo suave; si tu celular pide menos movimiento, se apaga solo. Tema claro, oscuro o automático y letra gigante en un toque desde Inicio y Ajustes.",
+ "👑 El panel de dueño se ve en Inicio y en Mi cuenta, con respaldo exportar/importar claro y sin PIN en el archivo.",
+ "🤖 Pregúntale a tu colonia entiende bache, luz, agua, predial, obra parada, promesa, coyote, beca, acta, CURP, denuncia y reunión: responde paso a paso, te lleva a la pantalla correcta y redacta reporte, acta o solicitud editable. Revisa mensajes pegados y bloquea CURP, RFC, tarjeta y teléfono.",
+ "🗺️ Mapa y maqueta con capas de tus obras, reportes y prioridades; satélite con créditos y licencias visibles y botones solo antes / mitad / solo después. Google Maps solo como enlace externo.",
+ "💬 Reunión de comité con kit WhatsApp para copiar, cartel PNG y enlace + texto. Nada se envía por ti y no se finge un QR que no escanee.",
+ "Todo sigue en tu celular, sin perder pantallas ni datos. Cifras con fuente, fecha y nivel, o «por confirmar». © 2026 Héctor Valencia"]})}catch(e){}
+try{Object.assign(SINONIMOS,{mega:["inicio","guia"],bache:["reportes","mapa"],coyote:["tramites","denuncia"],respaldo:["privacidad","dueno"],cartel:["reunion","muro"]})}catch(e){}
+
+/* distintivo v2.0 MEGA */
+try{document.title="El Presupuesto de tu Colonia v2.0 MEGA"}catch(e){}
+try{const h=document.querySelector("header .sub");if(h)h.textContent="Tu colonia, tu dinero, tu ojo ciudadano · v2.0 MEGA 🚀"}catch(e){}
+render();
+})();
+
+</script>
+<!-- ===== CLIENTE SERVIDOR v2.0 · El Presupuesto de tu Colonia © 2026 Héctor Valencia =====
+     REST directo (sin librería externa) contra el proyecto Supabase compartido.
+     Solo llave pública anon/publishable + RLS del SQL lanzamiento/servidor-v20.sql.
+     La llave secreta NUNCA va en la app. Denuncias privadas/anónimas y PIN local
+     NUNCA se sincronizan. Si las tablas presupuesto_* aún no existen (404), la app
+     lo dice claro («activación pendiente») y todo sigue funcionando local. -->
+<style>
+.srv-estado{font-weight:800}
+.srv-ok{color:#0a7a5c}.srv-pend{color:#9a6a00}.srv-off{color:#b42318}
+.srv-lista p{margin:.45em 0}
+.srv-mini{font-size:.92rem;color:var(--suave,#456)}
+.srv-fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+<script>
+/* ================= CLIENTE SERVIDOR v2.0 (presupuesto_*) ================= */
+(function(){
+"use strict";
+var SRV_URL="https://vweddychhwlahzvaeziw.supabase.co";
+var SRV_KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
+var SES_KEY="epdc_srv_sesion_v1", PREF_KEY="epdc_srv_prefs_v1", DUENO_OK_KEY="epdc_srv_dueno_ok";
+var S={fase:"revisando",http:0,config:{},ultimaRevision:0,colonias:[],coloniasEn:0,
+ muro:[],misMuro:[],agregado:[],misVotos:[],publicoObras:[],publicoPromesas:[],
+ perfil:null,rol:null,esDueno:null,esModerador:null,pinExiste:null,cola:[],colaEn:0,
+ cargando:{},syncResumen:""};
+var prefs={colonia_id:"",sync:false,ultimaSync:""};
+try{var _p=JSON.parse(localStorage.getItem(PREF_KEY)||"null");if(_p&&typeof _p==="object")prefs=Object.assign(prefs,_p)}catch(e){}
+function guardarPrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
+function sesion(){try{return JSON.parse(localStorage.getItem(SES_KEY)||"null")}catch(e){return null}}
+function guardarSesion(x){try{if(x)localStorage.setItem(SES_KEY,JSON.stringify(x));else localStorage.removeItem(SES_KEY)}catch(e){}}
+function srvUuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16)})}
+function hoyISO(){return new Date().toISOString().slice(0,10)}
+function periodoActual(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function fechaBonita(f){if(!f)return "";try{return new Date(f).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})}catch(e){return String(f).slice(0,10)}}
+
+/* ---------- bloqueo local de datos sensibles (refuerza el detector existente) ---------- */
+try{
+ var _detectarOrig=detectarDatosSensibles;
+ detectarDatosSensibles=function(t){
+  t=String(t||"");var h=_detectarOrig(t);
+  var add=function(x){if(h.indexOf(x)<0)h.push(x)};
+  if(/\b[A-Z]{3}[- ]?\d{3,4}[- ]?[A-Z]\b/i.test(t)||/\b[A-Z]{3}[- ]\d{3,4}\b/i.test(t))add("parece una placa");
+  if(/(calle|avenida|av\.|boulevard|blvd\.|privada|andador|callej[oó]n|prolongaci[oó]n)\s+[^,;]{2,45}?\b(no\.?|n[uú]mero|#)\s*\d+/i.test(t)
+     ||/\b\d{1,5}\s+(calle|avenida)\b/i.test(t)
+     ||/\b(calle|avenida|privada)\b[^,;]{0,45}\b(interior|depto\.?|departamento)\s+\d+/i.test(t))add("parece un domicilio exacto");
+  var digitos=t.replace(/\D/g,"");
+  if(/(?:\d[ -]?){12,18}\d/.test(t)&&digitos.length>=13)add("parece un número de tarjeta");
+  if(/\b\d{10}\b/.test(t)||/\+52[ -]?\d{2,3}[ -]?\d{3,4}[ -]?\d{4}/.test(t))add("parece un teléfono");
+  return h;
+ };
+}catch(e){}
+
+/* ---------- fetch REST con sesión, timeout y refresco ---------- */
+function srvHeaders(extra){
+ var ses=sesion();
+ var h={"apikey":SRV_KEY,"Authorization":"Bearer "+(ses&&ses.access_token?ses.access_token:SRV_KEY),"Content-Type":"application/json"};
+ if(extra)for(var k in extra)h[k]=extra[k];
+ return h;
+}
+async function srvRefrescar(){
+ var ses=sesion();if(!ses||!ses.refresh_token)return false;
+ try{
+  var r=await fetch(SRV_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",
+   headers:{"apikey":SRV_KEY,"Content-Type":"application/json"},
+   body:JSON.stringify({refresh_token:ses.refresh_token})});
+  var d=await r.json().catch(function(){return null});
+  if(r.ok&&d&&d.access_token){
+   guardarSesion({access_token:d.access_token,refresh_token:d.refresh_token||ses.refresh_token,
+    expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600),
+    user:{id:(d.user&&d.user.id)||ses.user.id,email:(d.user&&d.user.email)||ses.user.email}});
+   return true;
+  }
+ }catch(e){}
+ guardarSesion(null);try{sessionStorage.removeItem(DUENO_OK_KEY)}catch(e){}
+ return false;
+}
+async function srvFetch(path,opts){
+ opts=opts||{};
+ var ses=sesion();
+ if(ses&&ses.expires_at&&ses.expires_at<Math.floor(Date.now()/1000)+60&&ses.refresh_token&&path.indexOf("/auth/v1/token")!==0){
+  await srvRefrescar();ses=sesion();
+ }
+ var ctl=("AbortController" in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},12000):null;
+ try{
+  var r=await fetch(SRV_URL+path,{method:opts.method||"GET",headers:srvHeaders(opts.headers),
+   body:opts.body,signal:ctl?ctl.signal:undefined});
+  var txt=await r.text();var data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+  if(r.status===401&&ses&&ses.refresh_token&&!opts._reintento&&path.indexOf("/auth/v1/")!==0){
+   if(await srvRefrescar()){opts._reintento=true;return srvFetch(path,opts)}
+  }
+  return {ok:r.ok,status:r.status,data:data,red:false};
+ }catch(e){
+  return {ok:false,status:0,data:null,red:true,error:String(e&&e.message||e)};
+ }finally{if(timer)clearTimeout(timer)}
+}
+function srvRPC(fn,body){return srvFetch("/rest/v1/rpc/"+fn,{method:"POST",body:JSON.stringify(body||{})})}
+function esFaltaTabla(r){return r.status===404||(r.data&&r.data.code==="PGRST205")}
+function srvErrorTexto(r){
+ if(!r)return "No se pudo conectar.";
+ if(r.red)return "Sin conexión con el servidor. Tu app sigue local y nada se perdió.";
+ if(esFaltaTabla(r))return "Servidor: activación pendiente (todavía no existen las tablas presupuesto_*). Todo sigue local.";
+ if(r.status===409)return "Eso ya existe en el servidor (no se duplicó).";
+ if(r.status===401||r.status===403)return "El servidor no dejó hacerlo con tu sesión actual. Entra con tu cuenta y revisa tu rol.";
+ var m=r.data&&(r.data.message||r.data.error_description||r.data.msg||r.data.error);
+ return "El servidor respondió HTTP "+r.status+(m?": "+String(m).slice(0,220):".");
+}
+
+/* ---------- estado honesto según presupuesto_config ---------- */
+function srvEstadoTexto(){
+ if(S.fase==="conectado")return "🟢 Servidor: conectado";
+ if(S.fase==="pendiente")return "🟡 Servidor: activación pendiente";
+ if(S.fase==="sinconexion")return "🔴 Servidor: sin conexión";
+ if(S.fase==="error")return "🟠 Servidor: responde con error (HTTP "+S.http+")";
+ return "⚪ Servidor: revisando conexión…";
+}
+function srvEstadoDetalle(){
+ if(S.fase==="conectado")return "Lo público aprobado se puede leer sin cuenta, como invitado. Publicar, votar y sincronizar pide tu cuenta.";
+ if(S.fase==="pendiente")return "El proyecto responde, pero las tablas presupuesto_* todavía no están creadas. Nada se finge: tu muro, tus votos y tus datos siguen en este celular hasta que Héctor active el servidor.";
+ if(S.fase==="sinconexion")return "No hubo respuesta del servidor (internet o señal). Todo sigue funcionando local en este celular.";
+ if(S.fase==="error")return "El servidor respondió, pero no dejó leer la configuración pública. Todo sigue local; hay que revisar permisos en el panel.";
+ return "Preguntando al servidor por su configuración pública…";
+}
+async function srvRevisar(forzar){
+ if(!forzar&&Date.now()-S.ultimaRevision<20000)return S;
+ if(S.cargando.revisar)return S;
+ S.cargando.revisar=true;
+ var r=await srvFetch("/rest/v1/presupuesto_config?select=clave,valor,es_publica&es_publica=eq.true");
+ S.ultimaRevision=Date.now();S.http=r.status;
+ if(r.ok&&Array.isArray(r.data)){
+  S.fase="conectado";S.config={};
+  r.data.forEach(function(x){S.config[x.clave]=x.valor});
+ }else if(esFaltaTabla(r)){S.fase="pendiente";S.config={}}
+ else if(r.red){S.fase="sinconexion"}
+ else{S.fase="error"}
+ S.cargando.revisar=false;
+ srvActualizarTextos();
+ if(S.fase==="conectado"){
+  srvCargarColonias();
+  if(sesion())srvCargarPerfilYRol();
+  if(pantalla==="muro")srvCargarMuro();
+  if(pantalla==="voto")srvCargarAgregado();
+  if(pantalla==="menuCat")srvCargarPublico();
+  if(pantalla==="dueno")srvPintarDuenoEstado();
+ }
+ return S;
+}
+window.srvRevisarDeNuevo=function(){S.ultimaRevision=0;toast("🔎 Revisando el servidor…");srvRevisar(true).then(function(){toast(srvEstadoTexto());srvActualizarTextos()})};
+window.__epdcSrvEstado=function(){return {fase:S.fase,http:S.http,config:S.config,sesion:!!sesion(),colonia_id:prefs.colonia_id||null}};
+
+/* ---------- textos y listas en pantalla (sin borrar lo que escribes) ---------- */
+function srvActualizarTextos(){
+ document.querySelectorAll(".srv-estado-txt").forEach(function(el){
+  el.textContent=srvEstadoTexto();
+  el.className="srv-estado-txt srv-estado "+(S.fase==="conectado"?"srv-ok":S.fase==="pendiente"?"srv-pend":S.fase==="revisando"?"":"srv-off");
+ });
+ document.querySelectorAll(".srv-estado-detalle").forEach(function(el){el.textContent=srvEstadoDetalle()});
+ document.querySelectorAll(".srv-aviso-prueba").forEach(function(el){
+  el.textContent=(S.fase==="conectado"&&S.config.aviso_prueba)?String(S.config.aviso_prueba):"Todo gratis en prueba. Sin cobros.";
+ });
+ srvPintarColonias();srvPintarMuroLista();srvPintarMisMuro();srvPintarAgregado();srvPintarMisVotos();
+ srvPintarPublico();srvPintarDuenoEstado();srvPintarCola();
+ /* textos viejos que decían «solo local»: se corrigen solo si el servidor SÍ está activo */
+ if(S.fase==="conectado"){
+  document.querySelectorAll("#app .aviso").forEach(function(el){
+   if(el.textContent.indexOf("el muro vive en tu celular")>=0)
+    el.innerHTML="📌 <b>Muro entre vecinos activo:</b> arriba ves lo aprobado por moderación y puedes publicar (queda pendiente hasta aprobarse). Abajo sigue tu muro local de este celular. Cero datos personales.";
+  });
+ }
+}
+
+/* ---------- colonias verificadas ---------- */
+async function srvCargarColonias(forzar){
+ if(S.fase!=="conectado")return;
+ if(!forzar&&Date.now()-S.coloniasEn<30000)return;
+ var r=await srvFetch("/rest/v1/presupuesto_colonias?select=id,entidad,municipio,nombre,estado&estado=eq.verificada&order=entidad.asc,municipio.asc,nombre.asc&limit=200");
+ if(r.ok&&Array.isArray(r.data)){S.colonias=r.data;S.coloniasEn=Date.now();
+  if(prefs.colonia_id&&!S.colonias.some(function(c){return c.id===prefs.colonia_id})){prefs.colonia_id="";guardarPrefs()}
+  srvPintarColonias();
+  if(pantalla==="muro")srvCargarMuro();
+  if(pantalla==="voto")srvCargarAgregado();
+ }
+}
+function coloniaActual(){return S.colonias.find(function(c){return c.id===prefs.colonia_id})||null}
+function srvSelectorColoniaHTML(){
+ var d={};try{d=D()}catch(e){}
+ return '<label>Tu colonia verificada en el servidor</label>'
+ +'<select class="srv-colonia-sel" onchange="srvElegirColonia(this.value)"></select>'
+ +'<div class="srv-colonia-ayuda srv-mini"></div>'
+ +'<details><summary>➕ Proponer mi colonia (queda pendiente de verificación)</summary>'
+ +'<label>Entidad</label><input id="srvColEntidad" value="'+esc(d.entidad||"Tamaulipas")+'">'
+ +'<label>Municipio</label><input id="srvColMunicipio" value="'+esc(d.municipio||"")+'">'
+ +'<label>Nombre de la colonia</label><input id="srvColNombre" value="'+esc(d.colonia||"")+'" placeholder="Ej. Tampico Altamira">'
+ +'<button type="button" class="btn bloque" onclick="srvProponerColonia()">Proponer colonia</button>'
+ +'<p class="srv-mini">La propone un vecino con cuenta y la verifica moderación. Sin colonia verificada no se puede publicar en el muro ni votar entre vecinos; tus cosas locales no se pierden.</p></details>';
+}
+function srvPintarColonias(){
+ document.querySelectorAll(".srv-colonia-sel").forEach(function(sel){
+  var val=prefs.colonia_id||"";
+  var html='<option value="">— Elige tu colonia —</option>'+S.colonias.map(function(c){
+   return '<option value="'+esc(c.id)+'"'+(c.id===val?" selected":"")+'>'+esc(c.nombre)+" · "+esc(c.municipio)+", "+esc(c.entidad)+"</option>"}).join("");
+  if(sel.innerHTML!==html)sel.innerHTML=html;
+  sel.value=val;
+ });
+ document.querySelectorAll(".srv-colonia-ayuda").forEach(function(el){
+  if(S.fase!=="conectado")el.textContent="Cuando el servidor esté activo aquí eliges tu colonia verificada.";
+  else if(!S.colonias.length)el.textContent="Todavía no hay colonias verificadas. Propón la tuya y moderación la verifica.";
+  else if(coloniaActual())el.textContent="Colonia elegida: "+coloniaActual().nombre+", "+coloniaActual().municipio+".";
+  else el.textContent="Elige tu colonia para el muro, los votos y la sincronización de obras.";
+ });
+}
+window.srvElegirColonia=function(id){
+ prefs.colonia_id=id||"";guardarPrefs();srvPintarColonias();
+ if(pantalla==="muro")srvCargarMuro();
+ if(pantalla==="voto")srvCargarAgregado();
+ if(id&&coloniaActual())toast("🏘️ Colonia: "+coloniaActual().nombre);
+};
+window.srvProponerColonia=async function(){
+ if(S.fase!=="conectado")return toast(srvEstadoTexto()+". Tu propuesta se podrá mandar cuando se active; nada se fingió.");
+ var ses=sesion();if(!ses)return toast("Entra con tu cuenta del servidor para proponer tu colonia. Como invitado puedes leer lo público.");
+ var ent=($("#srvColEntidad")||{}).value||"",mun=($("#srvColMunicipio")||{}).value||"",nom=($("#srvColNombre")||{}).value||"";
+ ent=ent.trim();mun=mun.trim();nom=nom.trim();
+ if(ent.length<2||mun.length<2||nom.length<2)return toast("Escribe entidad, municipio y nombre de la colonia.");
+ var sen=detectarDatosSensibles(ent+" "+mun+" "+nom);
+ if(sen.length)return toast("🛡️ Alto: eso "+sen.join(" y ")+". Solo va el nombre de la colonia.");
+ var r=await srvFetch("/rest/v1/presupuesto_colonias",{method:"POST",headers:{"Prefer":"return=representation"},
+  body:JSON.stringify({entidad:ent,municipio:mun,nombre:nom,estado:"pendiente",creada_por:ses.user.id})});
+ if(r.ok)return toast("✅ Colonia propuesta. Queda pendiente hasta que moderación la verifique.");
+ if(r.status===409)return toast("Esa colonia ya existe o ya fue propuesta. Si ya está verificada, elígela arriba.");
+ toast(srvErrorTexto(r));
+};
+
+/* ---------- cuenta del servidor (Google / enlace mágico / correo) ---------- */
+function srvCuentaHTML(compacta){
+ var ses=sesion();
+ var h='<div class="card srv-cuenta"><h3>☁️ Cuenta del servidor</h3>'
+  +'<p class="srv-estado-txt srv-estado"></p><p class="srv-estado-detalle srv-mini"></p>'
+  +'<p class="srv-mini">📌 <span class="srv-aviso-prueba"></span> Como <b>invitado</b> siempre puedes leer lo público aprobado, sin cuenta.</p>';
+ if(ses&&ses.user){
+  h+='<p>Cuenta conectada: <b>'+esc(ses.user.email||"tu cuenta")+'</b></p>'
+   +'<label>Tu apodo público (solo si publicas en el muro)</label>'
+   +'<input id="srvApodo" maxlength="40" value="'+esc((S.perfil&&S.perfil.apodo)||"")+'" placeholder="Ej. Vecina del parque">'
+   +'<label class="check"><input type="checkbox" id="srvReglas" '+(S.perfil&&S.perfil.acepta_reglas?"checked":"")+'><span>Acepto las reglas del muro: zona general, sin datos personales, sin acusar sin prueba y moderación previa.</span></label>'
+   +'<div class="srv-fila"><button type="button" class="btn" onclick="srvGuardarPerfil()">Guardar apodo y reglas</button>'
+   +'<button type="button" class="btn gris" onclick="srvSalirCuenta()">Salir de la cuenta del servidor</button></div>'
+   +'<p class="srv-mini">Tu PIN local de este celular nunca sale de aquí y no es tu contraseña del servidor.</p>'
+   +srvSelectorColoniaHTML();
+ }else{
+  h+='<button type="button" class="btn bloque azul" onclick="srvEntrarGoogle()">G · Entrar con Google</button>'
+   +'<details '+(compacta?"":"open")+'><summary>✉️ Entrar con correo</summary>'
+   +'<label>Tu correo</label><input id="srvCorreo" type="email" autocomplete="email" placeholder="tu@correo.com">'
+   +'<label>Contraseña del servidor (solo si entras con contraseña)</label>'
+   +'<input id="srvClave" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">'
+   +'<div class="srv-fila"><button type="button" class="btn" onclick="srvEntrarCorreo(false)">Entrar</button>'
+   +'<button type="button" class="btn amarillo" onclick="srvEntrarCorreo(true)">Crear cuenta</button>'
+   +'<button type="button" class="btn gris" onclick="srvEnlaceMagico()">Mandarme enlace mágico</button></div>'
+   +'<p class="srv-mini">Tu contraseña va directo al servidor seguro y no se guarda en la app. Si Google marca error, puede faltar autorizar el link de la app en el panel: usa correo mientras tanto, sin fingir sesión.</p></details>';
+ }
+ return h+'</div>';
+}
+window.srvIrCuenta=function(){if(DB.actual)irCat("cuenta");else ir("entrada")};
+function srvRedirectURL(){return location.origin+location.pathname}
+window.srvEntrarGoogle=function(){
+ if(location.protocol==="file:")return toast("Entrar con Google funciona en el link publicado de la app. En archivo/APK usa tu correo del servidor.");
+ try{sessionStorage.setItem("epdc_srv_volver",pantalla)}catch(e){}
+ toast("Abriendo Google de forma segura…");
+ location.href=SRV_URL+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(srvRedirectURL());
+};
+window.srvEnlaceMagico=async function(){
+ var correo=(($("#srvCorreo")||{}).value||"").trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo))return toast("Escribe un correo válido.");
+ try{sessionStorage.setItem("epdc_srv_volver",pantalla)}catch(e){}
+ var r=await srvFetch("/auth/v1/otp",{method:"POST",body:JSON.stringify({email:correo,create_user:true,
+  options:{email_redirect_to:srvRedirectURL()}})});
+ if(r.ok)return toast("✉️ Te mandé un enlace a tu correo. Ábrelo en este celular para entrar.");
+ toast(srvErrorTexto(r));
+};
+window.srvEntrarCorreo=async function(crear){
+ var correo=(($("#srvCorreo")||{}).value||"").trim();
+ var clave=($("#srvClave")||{}).value||"";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo))return toast("Escribe un correo válido.");
+ if(clave.length<6)return toast("La contraseña del servidor debe tener mínimo 6 caracteres.");
+ var r=await srvFetch(crear?"/auth/v1/signup":"/auth/v1/token?grant_type=password",
+  {method:"POST",body:JSON.stringify({email:correo,password:clave})});
+ var campo=$("#srvClave");if(campo)campo.value="";
+ if(!r.ok)return toast((crear?"No se pudo crear la cuenta. ":"No se pudo entrar. Revisa correo y contraseña. ")+srvErrorTexto(r));
+ var d=r.data||{};
+ if(d.access_token&&d.user){
+  guardarSesion({access_token:d.access_token,refresh_token:d.refresh_token||"",
+   expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600),
+   user:{id:d.user.id,email:d.user.email||correo}});
+  await srvTrasEntrar("✅ Cuenta del servidor conectada: "+correo);
+ }else if(crear){
+  toast("✅ Cuenta creada. Si te llegó un correo de confirmación, confírmalo y luego toca «Entrar».");
+ }else toast("No se recibió sesión; inténtalo otra vez. Tu app sigue local.");
+};
+window.srvSalirCuenta=async function(){
+ try{await srvFetch("/auth/v1/logout",{method:"POST",body:"{}"})}catch(e){}
+ guardarSesion(null);S.perfil=null;S.rol=null;S.esDueno=null;S.esModerador=null;S.pinExiste=null;S.cola=[];
+ try{sessionStorage.removeItem(DUENO_OK_KEY)}catch(e){}
+ render();toast("Saliste de la cuenta del servidor. Tus datos locales siguen en este celular.");
+};
+async function srvTrasEntrar(mensaje){
+ await srvRevisar(true);
+ if(S.fase==="conectado")await srvCargarPerfilYRol(true);
+ render();srvActualizarTextos();
+ if(mensaje)toast(mensaje);
+}
+async function srvCargarPerfilYRol(forzar){
+ var ses=sesion();if(!ses||S.fase!=="conectado")return;
+ if(S.cargando.perfil&&!forzar)return;
+ S.cargando.perfil=true;
+ try{
+  var r=await srvFetch("/rest/v1/presupuesto_perfiles?select=id,apodo,tipo_cuenta,colonia_id,plan,acepta_reglas&id=eq."+encodeURIComponent(ses.user.id));
+  if(r.ok&&Array.isArray(r.data)&&r.data.length){S.perfil=r.data[0]}
+  else if(r.ok&&Array.isArray(r.data)&&!r.data.length){
+   var apodo="Vecino";try{apodo=String(yo().nombre||"Vecino").trim().slice(0,40)||"Vecino"}catch(e){}
+   if(apodo.length<2||detectarDatosSensibles(apodo).length)apodo="Vecino";
+   var c=await srvFetch("/rest/v1/presupuesto_perfiles",{method:"POST",headers:{"Prefer":"return=representation"},
+    body:JSON.stringify({id:ses.user.id,apodo:apodo,tipo_cuenta:"vecino",plan:"gratis",acepta_reglas:false})});
+   if(c.ok&&Array.isArray(c.data)&&c.data.length)S.perfil=c.data[0];
+  }
+  var rr=await srvFetch("/rest/v1/presupuesto_roles?select=rol,activo&usuario_id=eq."+encodeURIComponent(ses.user.id));
+  if(rr.ok&&Array.isArray(rr.data)&&rr.data.length&&rr.data[0].activo)S.rol=rr.data[0].rol;else if(rr.ok)S.rol=null;
+  var rd=await srvRPC("presupuesto_es_dueno",{});if(rd.ok)S.esDueno=rd.data===true;
+  var rm=await srvRPC("presupuesto_es_moderador",{});if(rm.ok)S.esModerador=rm.data===true;
+  if(S.esDueno){var rp=await srvRPC("presupuesto_pin_dueno_existe",{});if(rp.ok)S.pinExiste=rp.data===true}
+  else S.pinExiste=null;
+ }finally{S.cargando.perfil=false}
+ srvActualizarTextos();
+ var ap=$("#srvApodo");if(ap&&S.perfil&&document.activeElement!==ap)ap.value=S.perfil.apodo||"";
+ var rg=$("#srvReglas");if(rg&&S.perfil)rg.checked=!!S.perfil.acepta_reglas;
+}
+window.srvGuardarPerfil=async function(){
+ var ses=sesion();if(!ses)return toast("Entra primero con tu cuenta del servidor.");
+ if(S.fase!=="conectado")return toast(srvEstadoTexto()+". Tu apodo se guardará cuando se active.");
+ var apodo=(($("#srvApodo")||{}).value||"").trim().slice(0,40);
+ if(apodo.length<2)return toast("Tu apodo debe tener al menos 2 letras.");
+ var sen=detectarDatosSensibles(apodo);
+ if(sen.length)return toast("🛡️ Alto: tu apodo "+sen.join(" y ")+". Usa solo un apodo.");
+ var reglas=!!(($("#srvReglas")||{}).checked);
+ var r=await srvFetch("/rest/v1/presupuesto_perfiles?id=eq."+encodeURIComponent(ses.user.id),
+  {method:"PATCH",headers:{"Prefer":"return=representation"},
+   body:JSON.stringify({apodo:apodo,acepta_reglas:reglas,colonia_id:prefs.colonia_id||null})});
+ if(r.ok&&Array.isArray(r.data)&&r.data.length){S.perfil=r.data[0];toast("✅ Apodo y reglas guardados en el servidor.");srvActualizarTextos();return}
+ if(r.ok){await srvCargarPerfilYRol(true);toast("✅ Guardado.");return}
+ toast(srvErrorTexto(r));
+};
+
+/* ---------- muro entre vecinos ---------- */
+function srvMuroHTML(){
+ return '<div class="card srv-muro"><h3>🧱 Muro entre vecinos</h3>'
+ +'<p class="srv-estado-txt srv-estado"></p><p class="srv-estado-detalle srv-mini"></p>'
+ +srvSelectorColoniaHTML()
+ +'<h4>📣 Publicaciones aprobadas de tu colonia</h4><div id="srvMuroLista" class="srv-lista"><p class="srv-mini">Cargando…</p></div>'
+ +'<h4>✍️ Publicar entre vecinos</h4>'
+ +'<p class="srv-mini">Nace <b>pendiente de moderación</b>: no se ve hasta que se apruebe. Zona general, hechos con fecha, sin datos personales y sin acusar a nadie como hecho.</p>'
+ +'<label>Tu publicación (máximo 600 letras)</label>'
+ +'<textarea id="srvMuroTexto" rows="3" maxlength="600" placeholder="Ej. La luminaria del parque lleva dos noches apagada, zona general del parque."></textarea>'
+ +'<label class="check"><input type="checkbox" id="srvMuroReglas"><span>Acepto las reglas del muro y que se revise antes de mostrarse.</span></label>'
+ +'<button type="button" class="btn bloque amarillo" onclick="srvPublicarMuro()">🧱 Publicar (queda pendiente)</button>'
+ +'<div id="srvMisMuro" class="srv-lista"></div>'
+ +'<p class="srv-mini">Si el servidor no está activo, este muro entre vecinos todavía no publica y tu <b>muro local de abajo sigue funcionando</b> en tu celular. Se dice claro, sin fingir.</p></div>';
+}
+async function srvCargarMuro(){
+ var caja=$("#srvMuroLista");if(!caja)return;
+ if(S.fase!=="conectado"){S.muro=[];srvPintarMuroLista();return}
+ if(!prefs.colonia_id){S.muro=[];srvPintarMuroLista();return}
+ var r=await srvFetch("/rest/v1/presupuesto_muro?select=id,texto,estado,creado_en,colonia_id&estado=eq.aprobado&colonia_id=eq."
+  +encodeURIComponent(prefs.colonia_id)+"&order=creado_en.desc&limit=50");
+ if(r.ok&&Array.isArray(r.data))S.muro=r.data;
+ srvPintarMuroLista();
+ srvCargarMisMuro();
+}
+function srvPintarMuroLista(){
+ var caja=$("#srvMuroLista");if(!caja)return;
+ if(S.fase==="pendiente"){caja.innerHTML='<p>🟡 Activación pendiente: todavía no hay publicaciones entre vecinos. Tu muro local sigue abajo.</p>';return}
+ if(S.fase==="sinconexion"){caja.innerHTML='<p>🔴 Sin conexión: no se pudieron leer las publicaciones aprobadas. Tu muro local sigue abajo.</p>';return}
+ if(S.fase!=="conectado"){caja.innerHTML='<p class="srv-mini">Revisando el servidor…</p>';return}
+ if(S.config.muro_activo===false){caja.innerHTML='<p>El dueño apagó el muro entre vecinos por ahora.</p>';return}
+ if(!prefs.colonia_id){caja.innerHTML='<p>Elige tu colonia verificada para ver sus publicaciones aprobadas. Como invitado puedes leerlas sin cuenta.</p>';return}
+ if(!S.muro.length){caja.innerHTML='<p>Todavía no hay publicaciones aprobadas en esta colonia. La primera puede ser la tuya, con moderación previa.</p>';return}
+ caja.innerHTML=S.muro.map(function(m){
+  return '<div class="card"><p>'+esc(m.texto)+'</p><p class="srv-mini">Vecino/a · '+esc(fechaBonita(m.creado_en))+' · aprobado por moderación</p>'
+  +'<details><summary>🚩 Reportar esta publicación</summary>'
+  +'<label>Motivo</label><select id="srvMotivo-'+esc(m.id)+'">'
+  +'<option value="datos_personales">Trae datos personales</option>'
+  +'<option value="acusacion_sin_prueba">Acusa sin prueba</option>'
+  +'<option value="ofensa">Ofensa</option><option value="spam">Spam</option><option value="otro">Otro</option></select>'
+  +'<button type="button" class="btn rojo" onclick="srvReportarMuro(\''+esc(m.id)+'\')">Reportar a moderación</button></details></div>';
+ }).join("");
+}
+async function srvCargarMisMuro(){
+ var caja=$("#srvMisMuro");if(!caja)return;
+ var ses=sesion();
+ if(!ses||S.fase!=="conectado"){S.misMuro=[];srvPintarMisMuro();return}
+ var r=await srvFetch("/rest/v1/presupuesto_muro?select=id,texto,estado,motivo_revision,creado_en&autor_id=eq."
+  +encodeURIComponent(ses.user.id)+"&order=creado_en.desc&limit=20");
+ if(r.ok&&Array.isArray(r.data))S.misMuro=r.data;
+ srvPintarMisMuro();
+}
+function srvPintarMisMuro(){
+ var caja=$("#srvMisMuro");if(!caja)return;
+ if(!sesion()){caja.innerHTML='<p class="srv-mini">Sin cuenta eres invitado: puedes leer lo aprobado. Para publicar o reportar, entra con tu cuenta del servidor en Mi cuenta.</p>';return}
+ if(!S.misMuro.length){caja.innerHTML="";return}
+ var etiquetas={pendiente:"⏳ pendiente de moderación",aprobado:"✅ aprobada",rechazado:"🚫 rechazada",oculto:"🙈 oculta"};
+ caja.innerHTML='<h4>Mis publicaciones entre vecinos</h4>'+S.misMuro.map(function(m){
+  return '<p><b>'+esc(etiquetas[m.estado]||m.estado)+'</b> · '+esc(fechaBonita(m.creado_en))+'<br>'+esc(m.texto)
+  +(m.motivo_revision?'<br><small>Motivo: '+esc(m.motivo_revision)+'</small>':"")
+  +(m.estado==="pendiente"?' <button type="button" class="btn rojo" onclick="srvBorrarMiMuro(\''+esc(m.id)+'\')">Borrar</button>':"")+'</p>';
+ }).join("");
+}
+window.srvPublicarMuro=async function(){
+ var texto=(($("#srvMuroTexto")||{}).value||"").trim();
+ if(texto.length<3)return toast("Escribe tu publicación con hechos y zona general.");
+ if(texto.length>600)return toast("Tu publicación pasa de 600 letras. Hazla más corta.");
+ var sen=detectarDatosSensibles(texto);
+ if(sen.length)return toast("🛡️ Alto: tu texto "+sen.join(" y ")+". Quítalo antes de publicar: el muro entre vecinos no expone datos personales.");
+ if(S.fase!=="conectado")return toast(srvEstadoTexto()+". No se publicó entre vecinos; tu muro local de abajo sigue en tu celular.");
+ if(S.config.muro_activo===false)return toast("El dueño apagó el muro entre vecinos por ahora. Tu muro local sigue abajo.");
+ var ses=sesion();if(!ses)return toast("Entra con tu cuenta del servidor para publicar. Como invitado puedes leer lo aprobado.");
+ if(!prefs.colonia_id)return toast("Elige primero tu colonia verificada. Si no está, propónla arriba.");
+ await srvCargarPerfilYRol();
+ if(!(S.perfil&&S.perfil.acepta_reglas)){
+  if(!(($("#srvMuroReglas")||{}).checked))return toast("Marca que aceptas las reglas del muro para poder publicar.");
+  var rp=await srvFetch("/rest/v1/presupuesto_perfiles?id=eq."+encodeURIComponent(ses.user.id),
+   {method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({acepta_reglas:true,colonia_id:prefs.colonia_id})});
+  if(rp.ok&&Array.isArray(rp.data)&&rp.data.length)S.perfil=rp.data[0];
+  else return toast(srvErrorTexto(rp));
+ }
+ var r=await srvFetch("/rest/v1/presupuesto_muro",{method:"POST",headers:{"Prefer":"return=representation"},
+  body:JSON.stringify({colonia_id:prefs.colonia_id,autor_id:ses.user.id,texto:texto,estado:"pendiente",client_uuid:srvUuid()})});
+ if(r.ok){
+  var t=$("#srvMuroTexto");if(t)t.value="";
+  toast("✅ Publicación recibida: quedó pendiente de moderación y todavía no se ve entre vecinos.");
+  srvCargarMisMuro();return;
+ }
+ toast(srvErrorTexto(r));
+};
+window.srvReportarMuro=async function(id){
+ var ses=sesion();if(!ses)return toast("Entra con tu cuenta del servidor para reportar. Moderación revisa cada reporte.");
+ var motivo=(document.getElementById("srvMotivo-"+id)||{}).value||"otro";
+ var r=await srvFetch("/rest/v1/presupuesto_muro_reportes",{method:"POST",
+  body:JSON.stringify({publicacion_id:id,reportante_id:ses.user.id,motivo:motivo,estado:"pendiente"})});
+ if(r.ok)return toast("🚩 Reporte enviado a moderación. Gracias por cuidar el muro.");
+ if(r.status===409)return toast("Ya reportaste esta publicación; moderación ya lo tiene.");
+ toast(srvErrorTexto(r));
+};
+window.srvBorrarMiMuro=async function(id){
+ if(!confirm("¿Borrar tu publicación pendiente?"))return;
+ var r=await srvFetch("/rest/v1/presupuesto_muro?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+ if(r.ok){toast("Publicación borrada.");srvCargarMisMuro();return}
+ toast(srvErrorTexto(r));
+};
+
+/* ---------- votos de prioridades compartidos ---------- */
+var PRIORIDADES_SRV=[
+ {local:"🛣️ Calles",clave:"calles",etiqueta:"🛣️ Calles"},
+ {local:"💡 Luz",clave:"alumbrado",etiqueta:"💡 Alumbrado"},
+ {local:"💧 Agua",clave:"agua",etiqueta:"💧 Agua"},
+ {local:"🌳 Parques",clave:"parques",etiqueta:"🌳 Parques"},
+ {local:"🚸 Seguridad vial",clave:"seguridad_prevencion",etiqueta:"🚸 Seguridad y prevención"},
+ {local:"🧹 Limpieza",clave:"otro",etiqueta:"🧹 Limpieza (en el servidor va como «otro»)"},
+ {local:"🏥 Salud cercana",clave:"salud",etiqueta:"🏥 Salud"},
+ {local:"🎓 Escuelas",clave:"educacion",etiqueta:"🎓 Educación"}
+];
+function srvVotoHTML(){
+ return '<div class="card srv-voto"><h3>🗳️ Voto entre vecinos</h3>'
+ +'<p class="srv-estado-txt srv-estado"></p><p class="srv-estado-detalle srv-mini"></p>'
+ +srvSelectorColoniaHTML()
+ +'<p class="srv-mini">Un voto por prioridad, colonia y mes por persona. Al público solo salen <b>agregados con retraso de 24 horas y mínimo 5 votos</b>, sin nombres. Tu voto local de arriba sigue en tu celular.</p>'
+ +'<div>'+PRIORIDADES_SRV.map(function(p){
+   return '<button type="button" class="chip" onclick="srvVotar(\''+p.clave+'\')">'+esc(p.etiqueta)+'</button>'}).join(" ")+'</div>'
+ +'<div id="srvMisVotos" class="srv-lista"></div>'
+ +'<h4>🏆 Así va entre vecinos (agregado con retraso)</h4><div id="srvVotoAgregado" class="srv-lista"><p class="srv-mini">Cargando…</p></div></div>';
+}
+async function srvCargarAgregado(){
+ var caja=$("#srvVotoAgregado");if(!caja)return;
+ if(S.fase!=="conectado"){S.agregado=[];srvPintarAgregado();return}
+ var q="/rest/v1/presupuesto_agregado_prioridades?select=colonia_id,periodo,prioridad,votos&periodo=eq."+periodoActual();
+ if(prefs.colonia_id)q+="&colonia_id=eq."+encodeURIComponent(prefs.colonia_id);
+ var r=await srvFetch(q);
+ if(r.ok&&Array.isArray(r.data))S.agregado=r.data;
+ srvPintarAgregado();srvCargarMisVotos();
+}
+function srvPintarAgregado(){
+ var caja=$("#srvVotoAgregado");if(!caja)return;
+ if(S.fase==="pendiente"){caja.innerHTML='<p>🟡 Activación pendiente: todavía no hay agregado entre vecinos. Tu voto local sigue arriba.</p>';return}
+ if(S.fase==="sinconexion"){caja.innerHTML='<p>🔴 Sin conexión: no se pudo leer el agregado. Tu voto local sigue arriba.</p>';return}
+ if(S.fase!=="conectado"){caja.innerHTML='<p class="srv-mini">Revisando el servidor…</p>';return}
+ if(S.config.votos_activos===false){caja.innerHTML='<p>El dueño apagó los votos entre vecinos por ahora.</p>';return}
+ var suma={};
+ S.agregado.forEach(function(x){suma[x.prioridad]=(suma[x.prioridad]||0)+Number(x.votos||0)});
+ var filas=PRIORIDADES_SRV.map(function(p){return {etiqueta:p.etiqueta,votos:suma[p.clave]||0}})
+  .filter(function(f){return f.votos>0}).sort(function(a,b){return b.votos-a.votos});
+ if(!filas.length){caja.innerHTML='<p>Todavía no hay agregado público de este mes'+(prefs.colonia_id?" en tu colonia":"")+
+  ': se muestra con retraso de 24 horas y cuando una prioridad junta mínimo 5 votos. Así nadie identifica a una persona.</p>';return}
+ var max=Math.max.apply(null,filas.map(function(f){return f.votos}));
+ caja.innerHTML=filas.map(function(f){
+  return '<p style="margin:2px 0"><b>'+esc(f.etiqueta)+'</b>: '+f.votos+' voto(s)</p><div class="barra"><i style="width:'+(f.votos/max*100)+'%"></i></div>';
+ }).join("")+'<p class="srv-mini">Agregado de '+periodoActual()+(prefs.colonia_id?" en tu colonia":" en todas las colonias")+', con retraso protector.</p>';
+}
+async function srvCargarMisVotos(){
+ var caja=$("#srvMisVotos");if(!caja)return;
+ var ses=sesion();
+ if(!ses||S.fase!=="conectado"){S.misVotos=[];srvPintarMisVotos();return}
+ var r=await srvFetch("/rest/v1/presupuesto_votos_prioridades?select=id,prioridad,periodo,colonia_id&usuario_id=eq."
+  +encodeURIComponent(ses.user.id)+"&periodo=eq."+periodoActual());
+ if(r.ok&&Array.isArray(r.data))S.misVotos=r.data;
+ srvPintarMisVotos();
+}
+function srvPintarMisVotos(){
+ var caja=$("#srvMisVotos");if(!caja)return;
+ if(!sesion()){caja.innerHTML='<p class="srv-mini">Sin cuenta eres invitado: puedes ver el agregado público. Para votar entre vecinos, entra con tu cuenta en Mi cuenta.</p>';return}
+ if(!S.misVotos.length){caja.innerHTML="";return}
+ caja.innerHTML='<h4>Mis votos de este mes entre vecinos</h4>'+S.misVotos.map(function(v){
+  var p=PRIORIDADES_SRV.find(function(x){return x.clave===v.prioridad});
+  return '<p>✅ <b>'+esc(p?p.etiqueta:v.prioridad)+'</b> <button type="button" class="btn gris" onclick="srvQuitarVoto(\''+esc(v.id)+'\')">Quitar mi voto</button></p>';
+ }).join("");
+}
+window.srvVotar=async function(clave){
+ if(S.fase!=="conectado")return toast(srvEstadoTexto()+". Tu voto entre vecinos no se mandó; tu voto local sigue arriba.");
+ if(S.config.votos_activos===false)return toast("El dueño apagó los votos entre vecinos por ahora.");
+ var ses=sesion();if(!ses)return toast("Entra con tu cuenta del servidor para votar entre vecinos.");
+ if(!prefs.colonia_id)return toast("Elige primero tu colonia verificada.");
+ var r=await srvFetch("/rest/v1/presupuesto_votos_prioridades",{method:"POST",headers:{"Prefer":"return=representation"},
+  body:JSON.stringify({usuario_id:ses.user.id,colonia_id:prefs.colonia_id,prioridad:clave,periodo:periodoActual(),client_uuid:srvUuid()})});
+ if(r.ok){toast("🗳️ Voto entre vecinos guardado. El agregado público sale con retraso de 24 horas.");srvCargarMisVotos();return}
+ if(r.status===409)return toast("Ya votaste esa prioridad este mes en tu colonia. Puedes quitar tu voto y elegir otra.");
+ toast(srvErrorTexto(r));
+};
+window.srvQuitarVoto=async function(id){
+ var r=await srvFetch("/rest/v1/presupuesto_votos_prioridades?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+ if(r.ok){toast("Voto quitado.");srvCargarMisVotos();return}
+ toast(srvErrorTexto(r));
+};
+
+/* ---------- sincronización opt-in: solo obras/promesas públicas seguras ---------- */
+function srvExtraerFuente(texto){
+ texto=String(texto||"").trim();
+ var m=texto.match(/https:\/\/[^\s"'<>]+/);
+ var url=m?m[0].replace(/[.,;)\]]+$/,""):"";
+ var nombre=url?texto.replace(m[0],"").replace(/^[\s\-–—:·|]+|[\s\-–—:·|]+$/g,"").trim():texto;
+ if(url&&!nombre){try{nombre=new URL(url).hostname}catch(e){nombre="Fuente oficial"}}
+ return {url:url,nombre:nombre.slice(0,140)};
+}
+function srvElegibles(){
+ var d=D();var obras=[],promesas=[],fuera=[];
+ (d.obras||[]).forEach(function(o){
+  var f=srvExtraerFuente(o.fuente);var titulo=String(o.nombre||"").trim();
+  if(titulo.length<4||titulo.length>140)fuera.push("Obra «"+titulo.slice(0,40)+"»: título de 4 a 140 letras.");
+  else if(!f.url||!f.nombre)fuera.push("Obra «"+titulo.slice(0,40)+"»: falta fuente con enlace https y nombre de la fuente.");
+  else if(detectarDatosSensibles(titulo+" "+f.nombre).length)fuera.push("Obra «"+titulo.slice(0,40)+"»: parece traer datos personales.");
+  else obras.push({item:o,titulo:titulo,fuente:f});
+ });
+ (d.promesas||[]).forEach(function(p){
+  var f=srvExtraerFuente(p.fuente);var titulo=String(p.que||"").trim();
+  if(titulo.length<4||titulo.length>160)fuera.push("Promesa «"+titulo.slice(0,40)+"»: texto de 4 a 160 letras.");
+  else if(!f.url||!f.nombre)fuera.push("Promesa «"+titulo.slice(0,40)+"»: falta fuente con enlace https y nombre de la fuente.");
+  else if(!p.fecha)fuera.push("Promesa «"+titulo.slice(0,40)+"»: falta la fecha de la promesa.");
+  else if(detectarDatosSensibles(titulo+" "+(p.quien||"")+" "+f.nombre).length)fuera.push("Promesa «"+titulo.slice(0,40)+"»: parece traer datos personales.");
+  else promesas.push({item:p,titulo:titulo,fuente:f});
+ });
+ return {obras:obras,promesas:promesas,fuera:fuera};
+}
+function srvSyncHTML(){
+ var el={obras:[],promesas:[],fuera:[]};
+ try{el=srvElegibles()}catch(e){}
+ return '<div class="card srv-sync"><h3>🔄 Sincronización con el servidor</h3>'
+ +'<p class="srv-estado-txt srv-estado"></p><p class="srv-estado-detalle srv-mini"></p>'
+ +'<label class="check"><input type="checkbox" id="srvSyncOptIn" '+(prefs.sync?"checked":"")+' onchange="srvSyncPermiso(this.checked)">'
+ +'<span><b>Quiero sincronizar</b> solo mis obras y promesas públicas seguras, con fuente y fecha. Entiendo que quedan pendientes de moderación.</span></label>'
+ +'<p class="srv-mini">🛡️ <b>Nunca</b> se sincronizan denuncias privadas o anónimas, tu PIN local, fotos, folios ni datos personales. Sin tu permiso encendido no sale nada de este celular.</p>'
+ +'<p>Listas para sincronizar: <b>'+el.obras.length+' obra(s)</b> y <b>'+el.promesas.length+' promesa(s)</b> con fuente https y fecha.'
+ +(prefs.ultimaSync?'<br><small>Última sincronización: '+esc(fechaBonita(prefs.ultimaSync))+'</small>':"")+'</p>'
+ +(el.fuera.length?'<details><summary>Lo que NO se sincroniza y por qué ('+el.fuera.length+')</summary>'
+   +el.fuera.slice(0,12).map(function(x){return '<p class="srv-mini">• '+esc(x)+'</p>'}).join("")+'</details>':"")
+ +'<label>Fecha de corte: día en que revisaste tus fuentes</label>'
+ +'<input id="srvFechaCorte" type="date" value="'+hoyISO()+'">'
+ +'<button type="button" class="btn bloque amarillo" onclick="srvSincronizar()">🔄 Sincronizar ahora</button>'
+ +'<div id="srvSyncResumen" class="srv-lista">'+(S.syncResumen?'<p>'+esc(S.syncResumen)+'</p>':"")+'</div>'
+ +'<h4>🌐 Lo público aprobado en el servidor</h4><div id="srvPublico" class="srv-lista"><p class="srv-mini">Cargando…</p></div></div>';
+}
+window.srvSyncPermiso=function(on){
+ prefs.sync=!!on;guardarPrefs();
+ toast(on?"🔄 Permiso encendido. Toca «Sincronizar ahora» cuando quieras; no se manda nada solo."
+         :"🔒 Sincronización apagada. Todo sigue en este celular.");
+};
+async function srvSubirRegistro(tabla,datos,item){
+ if(!item.srvUuid){item.srvUuid=srvUuid();try{guardar()}catch(e){}}
+ datos.client_uuid=item.srvUuid;
+ var ses=sesion();
+ var q="/rest/v1/"+tabla+"?select=id,estado_revision&creada_por=eq."+encodeURIComponent(ses.user.id)
+  +"&client_uuid=eq."+encodeURIComponent(item.srvUuid);
+ var ex=await srvFetch(q);
+ if(ex.ok&&Array.isArray(ex.data)&&ex.data.length){
+  var previo=ex.data[0];
+  if(previo.estado_revision==="aprobada"||previo.estado_revision==="oculta")return "ya aprobada: no se tocó";
+  var pa=await srvFetch("/rest/v1/"+tabla+"?id=eq."+encodeURIComponent(previo.id),
+   {method:"PATCH",body:JSON.stringify(datos)});
+  return pa.ok?"actualizada, pendiente de moderación":"error: "+srvErrorTexto(pa);
+ }
+ var r=await srvFetch("/rest/v1/"+tabla,{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(datos)});
+ return r.ok?"enviada, pendiente de moderación":"error: "+srvErrorTexto(r);
+}
+window.srvSincronizar=async function(){
+ if(!prefs.sync)return toast("Enciende primero «Quiero sincronizar». Sin tu permiso no sale nada de este celular.");
+ if(S.fase!=="conectado")return toast(srvEstadoTexto()+". Nada se sincronizó; tu copia local está segura.");
+ var ses=sesion();if(!ses)return toast("Entra con tu cuenta del servidor para sincronizar.");
+ var fechaCorte=(($("#srvFechaCorte")||{}).value||hoyISO());
+ var el=srvElegibles();var resultados=[];
+ if(el.obras.length&&!prefs.colonia_id)
+  resultados.push("Obras: elige tu colonia verificada arriba para poder sincronizarlas.");
+ else for(var i=0;i<el.obras.length;i++){
+  var o=el.obras[i];
+  var r1=await srvSubirRegistro("presupuesto_obras",{
+   colonia_id:prefs.colonia_id,titulo:o.titulo,
+   descripcion:"Avance reportado por un vecino: "+(Number(o.item.avance)||0)+"%.",
+   nivel:"por_confirmar",monto_aprobado:Number(o.item.monto)>0?Number(o.item.monto):null,
+   avance_pct:Math.min(100,Math.max(0,Number(o.item.avance)||0)),estado_obra:"por_confirmar",
+   fuente_nombre:o.fuente.nombre,fuente_url:o.fuente.url,fecha_corte:fechaCorte,
+   estado_revision:"pendiente",creada_por:ses.user.id},o.item);
+  resultados.push("Obra «"+o.titulo.slice(0,50)+"»: "+r1);
+ }
+ for(var j=0;j<el.promesas.length;j++){
+  var p=el.promesas[j];
+  var estado=p.item.estado==="Cumplida"?"cumplida":p.item.estado==="En curso"?"en_curso":"por_verificar";
+  var r2=await srvSubirRegistro("presupuesto_promesas",{
+   colonia_id:prefs.colonia_id||null,titulo:p.titulo,
+   dependencia:String(p.item.quien||"").trim().slice(0,120)||null,nivel:"por_confirmar",
+   fecha_promesa:p.item.fecha||null,fecha_limite:p.item.fechaCompromiso||null,
+   estado_cumplimiento:estado,fuente_nombre:p.fuente.nombre,fuente_url:p.fuente.url,
+   fecha_corte:fechaCorte,estado_revision:"pendiente",creada_por:ses.user.id},p.item);
+  resultados.push("Promesa «"+p.titulo.slice(0,50)+"»: "+r2);
+ }
+ if(!resultados.length)resultados.push("No hay obras ni promesas con fuente https y fecha todavía. Agrega la fuente con su enlace y vuelve a intentar.");
+ prefs.ultimaSync=new Date().toISOString();guardarPrefs();
+ S.syncResumen=resultados.join(" · ");
+ var caja=$("#srvSyncResumen");if(caja)caja.innerHTML=resultados.map(function(x){return '<p>'+esc(x)+'</p>'}).join("");
+ toast("🔄 Sincronización terminada. Revisa el resumen; lo enviado queda pendiente de moderación.");
+ srvCargarPublico();
+};
+async function srvCargarPublico(){
+ var caja=$("#srvPublico");if(!caja)return;
+ if(S.fase!=="conectado"){srvPintarPublico();return}
+ var ro=await srvFetch("/rest/v1/presupuesto_obras?select=id,titulo,fuente_nombre,fuente_url,fecha_corte&estado_revision=eq.aprobada&order=creado_en.desc&limit=20");
+ var rp=await srvFetch("/rest/v1/presupuesto_promesas?select=id,titulo,fuente_nombre,fuente_url,fecha_corte&estado_revision=eq.aprobada&order=creado_en.desc&limit=20");
+ if(ro.ok&&Array.isArray(ro.data))S.publicoObras=ro.data;
+ if(rp.ok&&Array.isArray(rp.data))S.publicoPromesas=rp.data;
+ srvPintarPublico();
+}
+function srvPintarPublico(){
+ var caja=$("#srvPublico");if(!caja)return;
+ if(S.fase==="pendiente"){caja.innerHTML='<p>🟡 Activación pendiente: todavía no hay obras ni promesas públicas en el servidor.</p>';return}
+ if(S.fase==="sinconexion"){caja.innerHTML='<p>🔴 Sin conexión: no se pudo leer lo público aprobado.</p>';return}
+ if(S.fase!=="conectado"){caja.innerHTML='<p class="srv-mini">Revisando el servidor…</p>';return}
+ var fila=function(x,icono){
+  return '<p>'+icono+' <b>'+esc(x.titulo)+'</b><br><small>Fuente: '+esc(x.fuente_nombre||"por confirmar")
+  +' · corte '+esc(x.fecha_corte||"por confirmar")
+  +(x.fuente_url?' · <a href="'+esc(x.fuente_url)+'" target="_blank" rel="noopener">ver fuente ↗</a>':"")+'</small></p>'};
+ if(!S.publicoObras.length&&!S.publicoPromesas.length){
+  caja.innerHTML='<p>Todavía no hay obras ni promesas aprobadas en el servidor. Sin fuente y fecha no se aprueba nada.</p>';return}
+ caja.innerHTML=S.publicoObras.map(function(x){return fila(x,"🏗️")}).join("")
+  +S.publicoPromesas.map(function(x){return fila(x,"🤝")}).join("");
+}
+function srvSyncAvisoHTML(){
+ return '<div class="card srv-sync-aviso"><h3>🔄 Servidor y sincronización</h3>'
+ +'<p class="srv-estado-txt srv-estado"></p>'
+ +'<p class="srv-mini">Con tu permiso, solo obras y promesas con fuente y fecha se sincronizan y quedan pendientes de moderación. '
+ +'Denuncias privadas o anónimas, fotos y tu PIN local <b>nunca</b> salen de este celular.</p>'
+ +'<button type="button" class="btn bloque" onclick="srvIrCuenta()">Ir a Mi cuenta: cuenta y sincronización</button></div>';
+}
+
+/* ---------- panel de dueño 👑 en el servidor ---------- */
+function duenoPinOk(){try{return sessionStorage.getItem(DUENO_OK_KEY)==="1"}catch(e){return false}}
+function srvDuenoHTML(){
+ return '<div class="card srv-dueno"><h3>👑 Dueño en el servidor</h3>'
+ +'<p class="srv-estado-txt srv-estado"></p><p class="srv-estado-detalle srv-mini"></p>'
+ +'<p class="srv-mini">📌 <span class="srv-aviso-prueba"></span> Este es el servidor entre vecinos; tu panel local de arriba sigue igual en este celular.</p>'
+ +'<div id="srvDuenoEstado" class="srv-lista"><p class="srv-mini">Revisando tu sesión y tu rol…</p></div>'
+ +'<div id="srvDuenoAcciones"></div>'
+ +'<h4>🧹 Cola de moderación</h4><div id="srvCola" class="srv-lista"><p class="srv-mini">La cola solo se ve con sesión de dueño/moderador y, para el dueño, con su PIN del servidor.</p></div>'
+ +'<button type="button" class="btn gris" onclick="srvRevisarDeNuevo()">🔎 Revisar servidor de nuevo</button></div>';
+}
+function srvPintarDuenoEstado(){
+ var caja=$("#srvDuenoEstado");if(!caja)return;
+ var acciones=$("#srvDuenoAcciones");
+ var ses=sesion();
+ if(S.fase!=="conectado"){
+  caja.innerHTML='<p>'+esc(srvEstadoTexto())+'. La cola de moderación y el PIN del servidor se activan cuando existan las tablas presupuesto_*.</p>'
+   +'<p class="srv-mini">Orden de activación: 1) crear las tablas con el SQL, 2) Héctor entra una vez con su Google, 3) se marca su cuenta como dueño en el panel, 4) Héctor crea su PIN de dueño del servidor aquí dentro. Nadie se nombra dueño desde la app y el PIN nunca va por chat.</p>';
+  if(acciones)acciones.innerHTML=ses?"":'<button type="button" class="btn bloque azul" onclick="srvEntrarGoogle()">G · Entrar con Google</button>'
+   +'<p class="srv-mini">También puedes entrar con correo desde Mi cuenta.</p>';
+  return;
+ }
+ if(!ses){
+  caja.innerHTML='<p>Sin sesión del servidor. Entra con tu cuenta para ver tu rol; la cola no se muestra a invitados.</p>';
+  if(acciones)acciones.innerHTML='<button type="button" class="btn bloque azul" onclick="srvEntrarGoogle()">G · Entrar con Google</button>'
+   +'<button type="button" class="btn bloque" onclick="srvIrCuenta()">Entrar con correo en Mi cuenta</button>';
+  return;
+ }
+ var rolTxt=S.esDueno?"👑 dueño":S.esModerador?"🧹 moderador":S.rol?esc(S.rol):"sin rol de dueño/moderador";
+ var pinTxt=!S.esDueno?"solo el dueño lo crea":S.pinExiste===true?(duenoPinOk()?"creado y verificado en esta sesión":"creado; registro cerrado, entra con tu PIN")
+  :S.pinExiste===false?"todavía no creado: lo crea Héctor aquí, una sola vez":"revisando…";
+ caja.innerHTML='<p>Cuenta: <b>'+esc(ses.user.email||"tu cuenta")+'</b><br>Rol en el servidor: <b>'+rolTxt+'</b>'
+  +'<br>PIN de dueño del servidor: <b>'+esc(pinTxt)+'</b></p>';
+ if(!acciones)return;
+ if(S.esDueno===null||S.esModerador===null){acciones.innerHTML='<p class="srv-mini">Revisando tu rol en el servidor…</p>';return}
+ if(!S.esDueno&&!S.esModerador){
+  acciones.innerHTML='<div class="aviso">🔒 Registro de dueño cerrado desde la app: nadie puede nombrarse dueño aquí. '
+  +'Si eres Héctor, primero entra con tu Google y tu cuenta se marca como dueño en el panel del servidor (paso manual del SQL); después creas tu PIN aquí. Tu PIN nunca se manda por chat.</div>';
+  return;
+ }
+ if(S.esDueno&&S.pinExiste===false){
+  acciones.innerHTML='<h4>👑 Crea tu PIN de dueño del servidor</h4>'
+  +'<p class="srv-mini">Lo creas tú, Héctor, una sola vez. Al crearlo el registro queda cerrado: cambiarlo pedirá el PIN actual. No lo mandes por chat a nadie.</p>'
+  +'<label>Crea tu PIN (4 a 8 números)</label><input id="srvPinNuevo" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">'
+  +'<label>Repítelo</label><input id="srvPinRepite" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">'
+  +'<button type="button" class="btn bloque amarillo" onclick="srvCrearPinServidor()">👑 Crear mi PIN y cerrar registro</button>';
+  return;
+ }
+ if(S.esDueno&&S.pinExiste&&!duenoPinOk()){
+  acciones.innerHTML='<h4>👑 Entra con tu PIN de dueño del servidor</h4>'
+  +'<p class="srv-mini">Registro cerrado. Con 5 intentos fallidos se bloquea 15 minutos, según el servidor.</p>'
+  +'<label>PIN de dueño del servidor</label><input id="srvPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">'
+  +'<button type="button" class="btn bloque amarillo" onclick="srvVerificarPinServidor()">Entrar a moderar</button>';
+  return;
+ }
+ /* dueño con PIN verificado o moderador con sesión */
+ var h="";
+ if(S.esDueno){
+  h+='<h4>🎛️ Interruptores del servidor</h4>'
+  +'<p>Muro entre vecinos: <b>'+(S.config.muro_activo===false?"apagado":"encendido")+'</b> '
+  +'<button type="button" class="btn gris" onclick="srvInterruptor(\'muro_activo\','+(S.config.muro_activo===false?"true":"false")+')">'+(S.config.muro_activo===false?"Encender":"Apagar")+'</button></p>'
+  +'<p>Votos entre vecinos: <b>'+(S.config.votos_activos===false?"apagados":"encendidos")+'</b> '
+  +'<button type="button" class="btn gris" onclick="srvInterruptor(\'votos_activos\','+(S.config.votos_activos===false?"true":"false")+')">'+(S.config.votos_activos===false?"Encender":"Apagar")+'</button></p>'
+  +'<p class="srv-mini">Pagos: <b>apagados</b>. Todo gratis en prueba; no se encienden cobros desde aquí.</p>'
+  +'<button type="button" class="btn bloque" onclick="srvPublicarPrecios()">💚 Publicar mis precios locales en el servidor</button>'
+  +'<details><summary>🔑 Cambiar mi PIN de dueño del servidor</summary>'
+  +'<label>PIN actual</label><input id="srvPinActual" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">'
+  +'<label>PIN nuevo (4 a 8 números)</label><input id="srvPinCambio" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">'
+  +'<button type="button" class="btn" onclick="srvCambiarPinServidor()">Cambiar PIN</button></details>';
+ }else{
+  h+='<p class="srv-mini">Eres moderador: la cola se ve con tu sesión, según las reglas del servidor. El PIN y los precios son solo del dueño.</p>';
+ }
+ acciones.innerHTML=h;
+ srvCargarCola();
+}
+window.srvCrearPinServidor=async function(){
+ var a=(($("#srvPinNuevo")||{}).value||"").trim(),b=(($("#srvPinRepite")||{}).value||"").trim();
+ if(!/^\d{4,8}$/.test(a))return toast("El PIN debe ser de 4 a 8 números.");
+ if(a!==b)return toast("Los PIN no coinciden.");
+ var r=await srvRPC("presupuesto_establecer_pin_dueno",{p_pin_nuevo:a,p_pin_actual:null});
+ ["srvPinNuevo","srvPinRepite"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=""});
+ if(r.ok&&r.data===true){
+  S.pinExiste=true;try{sessionStorage.setItem(DUENO_OK_KEY,"1")}catch(e){}
+  toast("👑 PIN de dueño del servidor creado. Registro cerrado.");srvPintarDuenoEstado();srvCargarCola();return;
+ }
+ toast(srvErrorTexto(r));
+};
+window.srvVerificarPinServidor=async function(){
+ var pin=(($("#srvPin")||{}).value||"").trim();
+ if(!/^\d{4,8}$/.test(pin))return toast("Escribe tu PIN de 4 a 8 números.");
+ var r=await srvRPC("presupuesto_verificar_pin_dueno",{p_pin:pin});
+ var campo=$("#srvPin");if(campo)campo.value="";
+ if(r.ok&&r.data===true){
+  try{sessionStorage.setItem(DUENO_OK_KEY,"1")}catch(e){}
+  toast("👑 Bienvenido, dueño.");srvPintarDuenoEstado();srvCargarCola();return;
+ }
+ if(r.ok)return toast("❌ PIN incorrecto o bloqueo temporal de 15 minutos tras 5 intentos.");
+ toast(srvErrorTexto(r));
+};
+window.srvCambiarPinServidor=async function(){
+ var actual=(($("#srvPinActual")||{}).value||"").trim(),nuevo=(($("#srvPinCambio")||{}).value||"").trim();
+ if(!/^\d{4,8}$/.test(nuevo))return toast("El PIN nuevo debe ser de 4 a 8 números.");
+ var r=await srvRPC("presupuesto_establecer_pin_dueno",{p_pin_nuevo:nuevo,p_pin_actual:actual});
+ ["srvPinActual","srvPinCambio"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=""});
+ if(r.ok&&r.data===true)return toast("🔑 PIN de dueño del servidor cambiado.");
+ toast(srvErrorTexto(r));
+};
+window.srvInterruptor=async function(clave,valor){
+ var r=await srvFetch("/rest/v1/presupuesto_config?clave=eq."+encodeURIComponent(clave),
+  {method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({valor:valor})});
+ if(r.ok){S.config[clave]=valor;toast("🎛️ Guardado en el servidor.");srvPintarDuenoEstado();return}
+ toast(srvErrorTexto(r));
+};
+window.srvPublicarPrecios=async function(){
+ var precios=(DB.dueno&&DB.dueno.precios)||{};
+ var claves=[["gratis",0],["comite",precios.comite],["escuela",precios.escuela],["negocio",precios.negocio]];
+ for(var i=0;i<claves.length;i++){
+  var r=await srvFetch("/rest/v1/presupuesto_planes?clave=eq."+claves[i][0],
+   {method:"PATCH",body:JSON.stringify({precio_mxn:Number(claves[i][1])||0,en_prueba:true})});
+  if(!r.ok)return toast(srvErrorTexto(r));
+ }
+ toast("💚 Precios publicados en el servidor, gratis en prueba. Solo tú los cambias.");
+};
+async function srvCargarCola(){
+ var caja=$("#srvCola");if(!caja)return;
+ var puede=S.fase==="conectado"&&sesion()&&(S.esModerador&&(!S.esDueno||duenoPinOk()));
+ if(!puede){srvPintarCola();return}
+ if(Date.now()-S.colaEn<5000)return;S.colaEn=Date.now();
+ var r=await srvFetch("/rest/v1/presupuesto_moderacion_cola?select=tipo,id,colonia_id,autor,resumen,creado_en&order=creado_en.asc&limit=100");
+ if(r.ok&&Array.isArray(r.data)){S.cola=r.data;S.colaEn=Date.now()}
+ srvPintarCola();
+}
+function srvPintarCola(){
+ var caja=$("#srvCola");if(!caja)return;
+ var puede=S.fase==="conectado"&&sesion()&&(S.esModerador&&(!S.esDueno||duenoPinOk()));
+ if(!puede){
+  caja.innerHTML='<p class="srv-mini">La cola solo se ve con sesión de dueño/moderador y, para el dueño, con su PIN del servidor. '
+  +(S.fase!=="conectado"?"Hoy: "+esc(srvEstadoTexto())+".":"")+'</p>';
+  return;
+ }
+ if(!S.cola.length){caja.innerHTML='<p>✅ Cola vacía: nada pendiente de moderación.</p>'
+  +'<button type="button" class="btn gris" onclick="srvRecargarCola()">🔎 Revisar cola de nuevo</button>';return}
+ var nombres={muro:"🧱 Muro",obra:"🏗️ Obra",promesa:"🤝 Promesa",colonia:"🏘️ Colonia",reporte_muro:"🚩 Reporte del muro"};
+ caja.innerHTML=S.cola.map(function(x){
+  var botones="";
+  if(x.tipo==="muro")botones='<button type="button" class="btn" onclick="srvModerar(\'presupuesto_muro\',\''+esc(x.id)+'\',\'estado\',\'aprobado\')">Aprobar</button> '
+   +'<button type="button" class="btn rojo" onclick="srvModerar(\'presupuesto_muro\',\''+esc(x.id)+'\',\'estado\',\'rechazado\')">Rechazar</button> '
+   +'<button type="button" class="btn gris" onclick="srvModerar(\'presupuesto_muro\',\''+esc(x.id)+'\',\'estado\',\'oculto\')">Ocultar</button>';
+  else if(x.tipo==="obra"||x.tipo==="promesa"){
+   var tabla=x.tipo==="obra"?"presupuesto_obras":"presupuesto_promesas";
+   botones='<button type="button" class="btn" onclick="srvModerar(\''+tabla+'\',\''+esc(x.id)+'\',\'estado_revision\',\'aprobada\')">Aprobar (con fuente)</button> '
+   +'<button type="button" class="btn rojo" onclick="srvModerar(\''+tabla+'\',\''+esc(x.id)+'\',\'estado_revision\',\'rechazada\')">Rechazar</button> '
+   +'<button type="button" class="btn gris" onclick="srvModerar(\''+tabla+'\',\''+esc(x.id)+'\',\'estado_revision\',\'oculta\')">Ocultar</button>';
+  }
+  else if(x.tipo==="colonia")botones='<button type="button" class="btn" onclick="srvModerar(\'presupuesto_colonias\',\''+esc(x.id)+'\',\'estado\',\'verificada\')">Verificar colonia</button> '
+   +'<button type="button" class="btn rojo" onclick="srvModerar(\'presupuesto_colonias\',\''+esc(x.id)+'\',\'estado\',\'rechazada\')">Rechazar</button>';
+  else if(x.tipo==="reporte_muro")botones='<button type="button" class="btn" onclick="srvModerar(\'presupuesto_muro_reportes\',\''+esc(x.id)+'\',\'estado\',\'atendido\')">Marcar atendido</button> '
+   +'<button type="button" class="btn gris" onclick="srvModerar(\'presupuesto_muro_reportes\',\''+esc(x.id)+'\',\'estado\',\'descartado\')">Descartar</button>';
+  return '<div class="card"><p><b>'+esc(nombres[x.tipo]||x.tipo)+'</b> · '+esc(fechaBonita(x.creado_en))+'</p><p>'+esc(x.resumen||"")+'</p><div class="srv-fila">'+botones+'</div></div>';
+ }).join("")+'<button type="button" class="btn gris" onclick="srvRecargarCola()">🔎 Revisar cola de nuevo</button>';
+}
+window.srvRecargarCola=function(){S.colaEn=0;srvCargarCola()};
+window.srvModerar=async function(tabla,id,campo,valor){
+ var cuerpo={};cuerpo[campo]=valor;
+ if(tabla==="presupuesto_muro"||tabla==="presupuesto_obras"||tabla==="presupuesto_promesas"){
+  var ses=sesion();if(ses)cuerpo.revisada_por=ses.user.id;cuerpo.revisada_en=new Date().toISOString();
+ }
+ if(tabla==="presupuesto_colonias"){var ses2=sesion();if(ses2)cuerpo.revisada_por=ses2.user.id;cuerpo.revisada_en=new Date().toISOString()}
+ var r=await srvFetch("/rest/v1/"+tabla+"?id=eq."+encodeURIComponent(id),
+  {method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(cuerpo)});
+ if(r.ok&&Array.isArray(r.data)&&r.data.length){
+  toast("🧹 Moderación guardada: "+valor+".");S.colaEn=0;S.coloniasEn=0;
+  srvCargarCola();srvCargarColonias(true);return;
+ }
+ if(r.ok)return toast("No se pudo moderar: el servidor no devolvió el registro. Revisa tu rol.");
+ toast(srvErrorTexto(r)+" Sin fuente, fecha y nombre de fuente no se aprueba ninguna obra o promesa.");
+};
+
+/* ---------- inyección por pantalla (Inicio NO crece) ---------- */
+function srvInsertar(html,donde){
+ var app=document.getElementById("app");if(!app)return null;
+ var div=document.createElement("div");div.innerHTML=html;
+ if(donde==="arriba"){
+  var primera=app.querySelector(".card");
+  if(primera)app.insertBefore(div,primera);else app.appendChild(div);
+ }else if(donde==="trasPrimera"){
+  var p=app.querySelector(".card");
+  if(p&&p.nextSibling)app.insertBefore(div,p.nextSibling);
+  else if(p)app.appendChild(div);else app.appendChild(div);
+ }else{
+  var pie=app.querySelector(".pie");
+  if(pie)app.insertBefore(div,pie);else app.appendChild(div);
+ }
+ return div;
+}
+function srvPost(){
+ var app=document.getElementById("app");if(!app)return;
+ if(pantalla==="entrada"&&!app.querySelector(".srv-cuenta")){
+  srvInsertar(srvCuentaHTML(true),"pie");
+  app.querySelectorAll("button[disabled]").forEach(function(b){
+   if(b.textContent.indexOf("Google")>=0){
+    b.disabled=false;b.removeAttribute("title");
+    b.textContent="G · Google — cuenta del servidor";
+    b.onclick=function(){srvEntrarGoogle()};
+   }
+  });
+ }
+ if(pantalla==="menuCat"&&typeof catActual!=="undefined"&&catActual==="cuenta"&&!app.querySelector(".srv-cuenta")){
+  srvInsertar(srvCuentaHTML(false)+srvSyncHTML(),"pie");
+  srvCargarPublico();
+ }
+ if(pantalla==="muro"&&!app.querySelector(".srv-muro")){
+  srvInsertar(srvMuroHTML(),"arriba");
+  srvCargarMuro();
+ }
+ if(pantalla==="voto"&&!app.querySelector(".srv-voto")){
+  srvInsertar(srvVotoHTML(),"trasPrimera");
+  srvCargarAgregado();
+ }
+ if(pantalla==="dueno"&&!app.querySelector(".srv-dueno")){
+  srvInsertar(srvDuenoHTML(),"pie");
+  if(sesion()&&S.fase==="conectado")srvCargarPerfilYRol().then(function(){srvPintarDuenoEstado()});
+ }
+ if((pantalla==="obras"||pantalla==="denuncia")&&!app.querySelector(".srv-sync-aviso")){
+  srvInsertar(srvSyncAvisoHTML(),"pie");
+ }
+ srvActualizarTextos();
+ if(S.fase==="revisando"||Date.now()-S.ultimaRevision>60000)srvRevisar(false);
+}
+var _renderAntesSrv=render;
+render=function(){_renderAntesSrv();try{srvPost()}catch(e){if(window.console)console.warn("servidor v2.0",e)}};
+
+/* «Borrar todo de este celular» también quita la sesión del servidor */
+try{
+ var _borrarTodoAntes=borrarTodo;
+ borrarTodo=function(){
+  _borrarTodoAntes();
+  try{
+   if(!localStorage.getItem("epdc_v1")){
+    localStorage.removeItem(SES_KEY);localStorage.removeItem(PREF_KEY);
+    sessionStorage.removeItem(DUENO_OK_KEY);
+   }
+  }catch(e){}
+ };
+}catch(e){}
+
+/* guía y buscador */
+try{GUIA_COMPLETA.push({id:"srv20",icono:"☁️",titulo:"Servidor entre vecinos v2.0: muro, votos y sincronización segura",
+ perfiles:["vecino","abuelo","comite","escuela","negocio"],ir:"muro",
+ pasos:["El estado se dice honesto en Muro, Voto, Mi cuenta y Panel de dueño: conectado, activación pendiente o sin conexión, según responda el servidor de verdad.",
+ "Como invitado siempre lees lo público aprobado. Para publicar en el muro, votar entre vecinos o sincronizar, entras con Google o correo en Mi cuenta.",
+ "El muro entre vecinos nace pendiente de moderación y bloquea CURP, RFC, tarjeta, teléfono, correo, placa y domicilio exacto.",
+ "Los votos entre vecinos salen solo como agregado con retraso de 24 horas y mínimo 5 votos, sin nombres.",
+ "La sincronización es solo con tu permiso y solo obras y promesas con fuente y fecha. Denuncias privadas, fotos y tu PIN local nunca salen de tu celular.",
+ "© 2026 Héctor Valencia"]})}catch(e){}
+try{Object.assign(SINONIMOS,{servidor:["cuenta","muro","voto"],sincronizar:["cuenta","obras"],moderacion:["dueno","muro"]})}catch(e){}
+
+/* regreso de Google / enlace mágico (#access_token=…) */
+(function(){
+ var hash=location.hash||"";
+ if(hash.indexOf("access_token=")>=0||hash.indexOf("error=")>=0){
+  var q=new URLSearchParams(hash.replace(/^#/,""));
+  if(q.get("access_token")){
+   guardarSesion({access_token:q.get("access_token"),refresh_token:q.get("refresh_token")||"",
+    expires_at:Math.floor(Date.now()/1000)+(Number(q.get("expires_in"))||3600),user:{id:"",email:""}});
+   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   srvFetch("/auth/v1/user").then(function(r){
+    var ses=sesion();
+    if(r.ok&&r.data&&r.data.id&&ses){
+     ses.user={id:r.data.id,email:r.data.email||""};guardarSesion(ses);
+     var volver="inicio";try{volver=sessionStorage.getItem("epdc_srv_volver")||"inicio";sessionStorage.removeItem("epdc_srv_volver")}catch(e){}
+     if(!DB.actual){DB.actual="invitado";try{accion()}catch(e){}}
+     if(volver==="dueno"||volver==="muro"||volver==="voto")ir(volver);
+     else if(volver==="menuCat")irCat("cuenta");
+     else ir("inicio");
+     srvTrasEntrar("✅ Cuenta del servidor conectada"+(ses.user.email?": "+ses.user.email:"")+".");
+    }else{
+     guardarSesion(null);render();
+     toast("No se pudo confirmar tu sesión del servidor. Inténtalo otra vez o entra con correo.");
+    }
+   });
+   return;
+  }
+  if(q.get("error")){
+   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   setTimeout(function(){toast("Google no completó la entrada ("+(q.get("error_description")||q.get("error"))+"). Puedes entrar con correo en Mi cuenta; tu app sigue local.")},600);
+  }
+ }
+})();
+
+window.addEventListener("online",function(){S.ultimaRevision=0;srvRevisar(true)});
+srvRevisar(true);
+try{srvPost()}catch(e){}
 })();
 </script>
 <!-- INTRO OFICIAL HÉCTOR VALENCIA v22.4 © 2026 Héctor Valencia: un solo ovni, música «Brisa del Golfo», sin saludo, final suave, orientación automática vertical/horizontal, sonido al primer toque, botón Saltar, no bloquea la app. -->
@@ -5662,4 +7003,4 @@ if(cfg.auto!=="off"){
 
 
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('../sw.js').catch(function(){})}</script></body></html>
+</body></html>
