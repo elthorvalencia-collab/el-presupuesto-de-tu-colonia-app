@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Colonia">
-<title>El Presupuesto de tu Colonia v2.0 MEGA</title>
+<title>El Presupuesto de tu Colonia v2.1 MEGA</title>
 <meta name="description" content="El dinero público de tu municipio explicado fácil. Solo datos públicos con fuente; lo no confirmado va por confirmar. © 2026 Héctor Valencia">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -313,7 +313,7 @@ body.sinmov .picto{transition:none}
 </style></head><body>
 <header>
 <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#ffc61a"/><path d="M22 68 L38 42 L52 56 L70 30 L80 38 L56 72 L40 58 Z" fill="#075e46"/><circle cx="70" cy="30" r="7" fill="#0b5fa5"/><path d="M20 80 Q50 70 80 80" stroke="#075e46" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-<div><h1>El Presupuesto<br>de tu Colonia</h1><div class="sub">Tu colonia, tu dinero, tu ojo ciudadano · v2.0 MEGA 🚀</div></div>
+<div><h1>El Presupuesto<br>de tu Colonia</h1><div class="sub">Tu colonia, tu dinero, tu ojo ciudadano · v2.1 MEGA 🎁</div></div>
 <div class="herr">
 <button class="hbtn" onclick="leerPantalla()" aria-label="Escuchar esta pantalla">🔊</button>
 <button class="hbtn" onclick="dictar()" aria-label="Dictar por voz">🎤</button>
@@ -399,6 +399,8 @@ for(const id of Object.keys(j.perfiles)){const pf=j.perfiles[id];
  if(typeof pf.tipo!=="string")pf.tipo="pin";
  if(typeof pf.pin!=="string")pf.pin="";
  if(typeof pf.wa!=="string")pf.wa="";
+ if(!pf.planRegalo||typeof pf.planRegalo!=="object"||!["comite","escuela","negocio"].includes(pf.planRegalo.plan))pf.planRegalo=null;
+ else pf.planRegalo={plan:pf.planRegalo.plan,hasta:typeof pf.planRegalo.hasta==="string"?pf.planRegalo.hasta:"",canjeadoEn:typeof pf.planRegalo.canjeadoEn==="string"?pf.planRegalo.canjeadoEn:""};
  pf.datos=normalizarDatos(pf.datos)}
 if(!j.perfiles.invitado)j.perfiles.invitado={nombre:"Invitado",tipo:"invitado",pin:"",wa:"",datos:datosVacios()};
 if(typeof j.actual!=="string"||!j.perfiles[j.actual])j.actual="";
@@ -407,6 +409,8 @@ if(typeof j.dueno.pin!=="string")j.dueno.pin="";
 if(!j.dueno.precios||typeof j.dueno.precios!=="object")j.dueno.precios={};
 for(const [k,v] of Object.entries({gratis:0,comite:29,escuela:49,negocio:149})){const n=Number(j.dueno.precios[k]);j.dueno.precios[k]=isFinite(n)?Math.min(100000,Math.max(0,Math.round(n))):v}
 if(typeof j.dueno.anuncio!=="string")j.dueno.anuncio="";
+if(!Array.isArray(j.dueno.codigosLocales))j.dueno.codigosLocales=[];
+j.dueno.codigosLocales=j.dueno.codigosLocales.filter(x=>x&&typeof x==="object"&&typeof x.codigo==="string").slice(0,200).map(x=>({id:String(x.id||""),codigo:String(x.codigo).slice(0,20),plan:String(x.plan||""),duracion:x.duracion==null?null:Number(x.duracion)||null,usos:Number(x.usos)||1,nota:String(x.nota||"").slice(0,80),creado:String(x.creado||"")}));
 if(typeof j.dueno.pago!=="string"||(j.dueno.pago&&!/^https:\/\//.test(j.dueno.pago)))j.dueno.pago="";
 if(typeof j.dueno.transferencia!=="string"||!j.dueno.transferencia)j.dueno.transferencia="por confirmar";
 if(!j.dueno.verificacion||typeof j.dueno.verificacion!=="object"||Array.isArray(j.dueno.verificacion))j.dueno.verificacion={hechos:{},notas:{}};
@@ -442,14 +446,14 @@ $("#fileFoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f||!f
 function ir(s,sinHistorial){if(typeof cineDetener==="function")cineDetener();if(typeof _fundidoTimer!=="undefined"&&_fundidoTimer){clearInterval(_fundidoTimer);_fundidoTimer=null}pantalla=s;pinSel=null;try{if(DB.actual&&s!=="entrada"){const d=D();d.recientes=[s,...(d.recientes||[]).filter(x=>x!==s)].slice(0,8)}}catch(e){}if(!sinHistorial){try{history.pushState({s},"","#"+s)}catch(e){}}render();window.scrollTo(0,0)}
 window.addEventListener("popstate",e=>{const s=(e.state&&e.state.s)||(DB.actual?"inicio":"entrada");pantalla=s;render()});
 function render(){aplicarAjustes();$("#navinf").style.display=DB.actual?"flex":"none";document.querySelectorAll("#navinf button").forEach(b=>b.classList.toggle("act",b.dataset.s===pantalla||(pantalla!=="inicio"&&pantalla!=="mapa"&&pantalla!=="peso"&&pantalla!=="obras"&&b.dataset.s==="mas")));
-const v={entrada:vEntrada,inicio:vInicio,mapa:vMapa,peso:vPeso,datos:vDatos,obras:vObras,pregunta:vPregunta,voto:vVoto,verificar:vVerificar,escuela:vEscuela,reportes:vReportes,fuentes:vFuentes,planes:vPlanes,privacidad:vPrivacidad,dueno:vDueno,legal:vLegal,mas:vMas,ajustes:vAjustes,aprender:vAprender,denuncia:vDenuncia,seguridad:vSeguridad,colonia:vColonia,satelite:vSatelite,senales:vSenales,historia:vHistoria,tramites:vTramites,servicios:vServicios,servidores:vServidores,cine:vCine,maqueta:vMaqueta,guia:vGuia,contratos:vContratos,calendario:vCalendario,archivo:vArchivo,muro:vMuro,bienvenida:vBienvenida,centro:vCentro,presentacion:vPresentacion,galeria:vGaleria,alcalde:vAlcalde,claridad:vClaridad,radar:vRadar,lector:vLector,facil:vFacil,gemelo:vGemelo,comparador:vComparador,rutaobra:vRutaObra,retos:vRetos,lanzamiento:vLanzamiento,verificacion:vVerificacion,categoria:vCategoria,confianza:vConfianza};
+const v={entrada:vEntrada,inicio:vInicio,mapa:vMapa,peso:vPeso,datos:vDatos,obras:vObras,pregunta:vPregunta,voto:vVoto,verificar:vVerificar,escuela:vEscuela,reportes:vReportes,fuentes:vFuentes,planes:vPlanes,regalo:vRegalo,privacidad:vPrivacidad,dueno:vDueno,legal:vLegal,mas:vMas,ajustes:vAjustes,aprender:vAprender,denuncia:vDenuncia,seguridad:vSeguridad,colonia:vColonia,satelite:vSatelite,senales:vSenales,historia:vHistoria,tramites:vTramites,servicios:vServicios,servidores:vServidores,cine:vCine,maqueta:vMaqueta,guia:vGuia,contratos:vContratos,calendario:vCalendario,archivo:vArchivo,muro:vMuro,bienvenida:vBienvenida,centro:vCentro,presentacion:vPresentacion,galeria:vGaleria,alcalde:vAlcalde,claridad:vClaridad,radar:vRadar,lector:vLector,facil:vFacil,gemelo:vGemelo,comparador:vComparador,rutaobra:vRutaObra,retos:vRetos,lanzamiento:vLanzamiento,verificacion:vVerificacion,categoria:vCategoria,confianza:vConfianza};
 $("#app").innerHTML=(v[pantalla]||vInicio)()+pie();asociarEtiquetas();try{const _an=$("#anunciador");if(_an&&pantalla!=="entrada")_an.textContent="Pantalla: "+(typeof nombrePantalla==="function"?nombrePantalla(pantalla):pantalla)}catch(e){}const _app=$("#app");_app.classList.remove("entra");void _app.offsetWidth;_app.classList.add("entra");guardar()}
 function asociarEtiquetas(){document.querySelectorAll("#app label:not([for])").forEach((l,i)=>{const f=l.nextElementSibling;if(f&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)){if(!f.id)f.id="campo-"+pantalla+"-"+i;l.htmlFor=f.id}});document.querySelectorAll("#app button").forEach(b=>{if(!b.getAttribute("aria-label")&&b.innerText.trim().length<=2)b.setAttribute("aria-label","Escuchar en voz alta")})}
-function pie(){return '<div class="pie">El Presupuesto de tu Colonia v2.0 MEGA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
+function pie(){return '<div class="pie">El Presupuesto de tu Colonia v2.1 MEGA · © 2026 Héctor Valencia<br>Marca y diseño originales de Héctor Valencia. No es app oficial de ningún gobierno ni partido. Solo datos públicos con fuente; lo demás va «por confirmar».</div>'}
 function avisoDatos(){return '<div class="aviso">📌 <b>Honesto desde el inicio:</b> el Piloto trae datos reales verificados de Tampico, Ciudad Madero, Altamira y Tamaulipas con fuente y fecha; lo demás va <b>«por confirmar»</b> hasta tener documento oficial.</div>'}
 /* ---------- ENTRADA ---------- */
 function vEntrada(){const usuarios=Object.entries(DB.perfiles).filter(([id,p])=>p.tipo==="pin");
-return `<section class="hero-epica"><span class="badge">v2.0 MEGA 🚀</span><h2>¿En qué se gasta el dinero de tu colonia? 🏘️</h2>
+return `<section class="hero-epica"><span class="badge">v2.1 MEGA 🎁</span><h2>¿En qué se gasta el dinero de tu colonia? 🏘️</h2>
 <p>Para <b>todo México</b> 🇲🇽: cuánto hay, en qué se gasta, qué obra toca a tu colonia y qué falta, en nivel federal, estatal y municipal. Explicado fácil, sin partidismo y sin inventar cifras.</p>
 <p>🔒 Tus datos se quedan en este celular. Nada se vende ni se espía.</p>${escenaColonia()}</section>
 ${avisoDatos()}
@@ -529,7 +533,7 @@ return `<section class="mando" aria-label="Centro de mando de tu colonia"><h3>�
 <button type="button" class="kpi" onclick="ir('guia')"><b>🧭 Guía</b><small>paso a paso completo</small></button>
 <button type="button" class="kpi" onclick="ir('cine')"><b>🎬 Cine</b><small>cápsulas con voz</small></button>
 </div><small>Todo calculado solo de lo que tú guardas en este celular. Nada es cifra oficial sin fuente.</small></section>`}
-function heroEpica(d){return `<section class="hero-epica"><span class="badge">v2.0 MEGA 🚀</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
+function heroEpica(d){return `<section class="hero-epica"><span class="badge">v2.1 MEGA 🎁</span> <span class="badge verde">${saludoHora()}, ${esc(yo().nombre)}</span>
 <h2>${esc(d.colonia||"Tu colonia")} es la protagonista 🏘️</h2>
 <p>El dinero público de <b>${esc(d.municipio||"tu municipio")}, ${esc(d.entidad||"México")}</b> explicado fácil: federal, estatal y municipal, con fuente o «por confirmar».</p>
 ${escenaColonia()}</section>`}
@@ -907,10 +911,50 @@ const plan=(nombre,precio,desc)=>`<div class="card"><h3>${nombre}</h3><p style="
 return `<div class="card"><h3>💚 Planes accesibles</h3><p>Lo esencial es <b>gratis para vecinos</b>, en todo México. Los precios solo los cambia el dueño 👑 y hoy todo está <b>gratis en prueba</b>.</p>
 <p>Pagos: <b>por confirmar / en preparación</b>. ${DB.dueno.pago?'<a class="btn amarillo" href="'+esc(DB.dueno.pago)+'" target="_blank" rel="noopener">Enlace de pago del dueño ↗</a>':"Todavía no hay enlace de pago publicado."}</p>
 <p>Transferencia: <b>${esc(DB.dueno.transferencia||"por confirmar")}</b></p></div>
+${tarjetaRegaloHTML()}
 ${plan("🏘️ Gratis · Vecino",p.gratis,"Mapa, tu peso, obras, pregunta, voto, escuela, reportes y privacidad. Lo esencial, siempre.")}
 ${plan("👥 Comité",p.comite,"Votaciones de comité, seguimiento de obras del grupo y resúmenes para compartir.")}
 ${plan("🎓 Escuela",p.escuela,"Escuela ciudadana para salón, quiz e insignias y material para clase.")}
 ${plan("🏪 Negocio transparente",p.negocio,"Para negocios que quieren mostrar precios y datos claros a su colonia.")}`}
+
+/* ---------- CÓDIGOS DE REGALO v2.1 🎁 ---------- */
+const PLANES_REGALO={comite:"👥 Comité",escuela:"🎓 Escuela",negocio:"🏪 Negocio transparente"};
+function planRegaloActivo(){const pr=yo().planRegalo;if(!pr)return null;if(pr.hasta&&new Date(pr.hasta)<new Date())return null;return pr}
+function textoDuracionRegalo(d){return d==null?"sin vencimiento":d===30?"30 días":d===180?"6 meses":d===365?"1 año":d+" días"}
+function tarjetaRegaloHTML(){const pr=planRegaloActivo();const vencido=yo().planRegalo&&!pr;
+return `<div class="card"><h3>🎁 Tengo un código de regalo</h3>
+${pr?`<p class="ok">✅ Tu pase de regalo está activo: <b>${PLANES_REGALO[pr.plan]||pr.plan}</b> ${pr.hasta?"hasta el <b>"+esc(new Date(pr.hasta).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}))+"</b>":"<b>sin vencimiento</b>"}. No pagas nada. 💚</p>`:""}
+${vencido?`<p class="aviso">⏰ Tu pase de regalo anterior ya venció. Si Héctor te manda otro código, canjéalo aquí.</p>`:""}
+<p>¿Héctor te mandó un código por WhatsApp? Escríbelo aquí y tu plan se activa <b>gratis</b> por el tiempo del pase. Se valida en el servidor, sin guardar datos tuyos.</p>
+<button class="btn bloque amarillo" onclick="ir('regalo')">🎁 Canjear mi código de regalo</button></div>`}
+function vRegalo(){const pr=planRegaloActivo();
+return `<div class="card"><h3>🎁 Tengo un código de regalo</h3>
+${pr?`<p class="ok">✅ Ya tienes activo tu pase <b>${PLANES_REGALO[pr.plan]||pr.plan}</b> ${pr.hasta?"hasta el <b>"+esc(new Date(pr.hasta).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}))+"</b>":"<b>sin vencimiento</b>"}. Puedes canjear otro código si te mandan uno mejor.</p>`:""}
+<p>Escribe el código tal como te lo mandaron, por ejemplo <b>HV-ABCD-2345</b>. No importa si va con guiones o espacios.</p>
+<label>Tu código de regalo</label>
+<input id="codigoRegalo" placeholder="HV-____-____" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;font-size:1.2rem;letter-spacing:.08em">
+<button class="btn bloque amarillo" onclick="canjearCodigoRegalo()">🎁 Activar mi pase gratis</button>
+<div id="regaloResultado" aria-live="polite"></div>
+<p><small>El código se valida en el servidor de la app: cada código solo sirve las veces que Héctor puso, así nadie lo reusa de más. No se guarda tu nombre, teléfono ni ningún dato personal por canjear.</small></p>
+<button class="btn bloque gris" onclick="ir('planes')">💚 Ver los planes</button></div>`}
+async function canjearCodigoRegalo(){const campo=$("#codigoRegalo");const codigo=(campo.value||"").trim().toUpperCase();
+const caja=$("#regaloResultado");
+if(codigo.replace(/[^A-Z0-9]/g,"").length<6){caja.innerHTML='<p class="aviso">✍️ Escribe el código completo, por ejemplo HV-ABCD-2345.</p>';return}
+caja.innerHTML='<p>🔎 Validando tu código en el servidor…</p>';
+if(typeof window.srvCanjearRegalo!=="function"){caja.innerHTML='<p class="aviso">🟡 El servidor todavía no responde en esta copia. Revisa tu internet e inténtalo otra vez; tu código no se gastó.</p>';return}
+const r=await window.srvCanjearRegalo(codigo);
+if(r&&r.ok){yo().planRegalo={plan:r.plan,hasta:r.plan_hasta||"",canjeadoEn:new Date().toISOString()};accion();
+ caja.innerHTML=`<p class="ok">🎉 <b>¡Pase activado!</b> Plan <b>${PLANES_REGALO[r.plan]||r.plan}</b> gratis ${r.plan_hasta?"hasta el <b>"+esc(new Date(r.plan_hasta).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}))+"</b>":"<b>sin vencimiento</b>"}.${r.estado==="ya_canjeado"?" Este celular ya tenía este pase, no se gastó otro uso.":""} Bienvenido/a a la familia. 💚</p>`;
+ toast("🎁 ¡Pase de regalo activado!");return}
+const mensajes={invalido:"❌ Ese código no existe. Revisa que esté bien escrito, letra por letra.",
+ vencido:"⏰ Ese código ya venció. Pídele a Héctor uno nuevo.",
+ agotado:"🎟️ Ese código ya se usó todas las veces que traía. Pídele a Héctor uno nuevo.",
+ apagado:"🔌 Ese código está apagado por el dueño. Pregúntale a Héctor.",
+ demasiados_intentos:"🛡️ Demasiados intentos seguidos. Espera una hora e inténtalo con calma.",
+ sin_conexion:"📡 Sin conexión con el servidor. Revisa tu internet; tu código no se gastó.",
+ pendiente:"🟡 El servidor de códigos todavía se está activando. Inténtalo más tarde; tu código no se gastó."};
+caja.innerHTML='<p class="aviso">'+(mensajes[r&&r.estado]||"No se pudo validar el código. Inténtalo otra vez; no se gastó ningún uso.")+'</p>'}
+
 /* ---------- PRIVACIDAD ---------- */
 function vPrivacidad(){const a=DB.ajustes;
 return `<div class="card"><h3>🔒 Privacidad y mis datos</h3>
@@ -923,7 +967,7 @@ return `<div class="card"><h3>🔒 Privacidad y mis datos</h3>
 <p><small>Exportar incluye tus perfiles, ajustes, imágenes satelitales importadas, tu archivo histórico y tus enlaces oficiales guardados de este celular, <b>sin ningún PIN</b>: al importar, cada perfil crea su PIN nuevo y el dueño también. Trae tus datos y fotos, así que guárdalo en un lugar seguro y no lo compartas. «Borrar todo» también los borra de este celular.</small></p></div>
 <div class="card"><h3>🙋 Tus derechos aquí</h3><p>Tú mandas qué guardas, qué compartes y qué borras. Cada foto, punto, obra y reporte se puede borrar por separado, y «Borrar todo» limpia la app completa en este celular.</p>
 <button class="btn gris" onclick="ir('legal')">Ver privacidad y términos completos</button></div>`}
-function exportarDatos(){const copia=JSON.parse(JSON.stringify(DB));Object.values(copia.perfiles).forEach(p=>{p.pin="";delete p.waHash});copia.dueno.pin="";if(copia.dueno.verificacion)copia.dueno.verificacion.notas={};descargar("mis-datos-presupuesto-colonia.json",JSON.stringify(copia,null,2),"application/json");toast("⬇️ Respaldo descargado, sin PINs. Guárdalo en lugar seguro.")}
+function exportarDatos(){const copia=JSON.parse(JSON.stringify(DB));Object.values(copia.perfiles).forEach(p=>{p.pin="";delete p.waHash});copia.dueno.pin="";copia.dueno.codigosLocales=[];if(copia.dueno.verificacion)copia.dueno.verificacion.notas={};descargar("mis-datos-presupuesto-colonia.json",JSON.stringify(copia,null,2),"application/json");toast("⬇️ Respaldo descargado, sin PINs. Guárdalo en lugar seguro.")}
 $("#fileRespaldo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=="object"||!j.perfiles||typeof j.perfiles!=="object")throw 0;DB=normalizarDB(j);duenoDentro=false;guardar();aplicarAjustes();ir(DB.actual?"inicio":"entrada");toast("✅ Respaldo importado.")}catch(err){toast("Ese archivo no es un respaldo válido.")}};r.readAsText(f);e.target.value=""});
 function borrarTodo(){if(!confirm("¿Borrar TODO de esta app en este celular? Perfiles, fotos, obras, votos y ajustes."))return;if(!confirm("Última confirmación: no se puede deshacer. ¿Borrar todo?"))return;localStorage.removeItem("epdc_v1");location.reload()}
 /* ---------- DUEÑO ---------- */
@@ -997,7 +1041,7 @@ function vAjustes(){const a=DB.ajustes;return `<div class="card"><h3>⚙️ Ajus
 <button class="btn" onclick="leerPantalla()">🔊 Escuchar esta pantalla</button>
 <button class="btn azul" onclick="dictar()">🎤 Probar dictado por voz</button>
 <h4>🔄 Actualización de la app</h4>
-<p>Versión actual: <b>v2.0 MEGA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
+<p>Versión actual: <b>v2.1 MEGA</b>. En archivo local no se actualiza solo de verdad; al publicar con link, revisará si hay versión nueva y recargará <b>sin perder tus datos</b> de este celular.</p>
 <button class="btn amarillo" onclick="revisarActualizacion()">🔄 Revisar actualización</button>
 <label class="check"><input type="checkbox" ${a.facil?"checked":""} onchange="DB.ajustes.facil=this.checked;if(this.checked)DB.ajustes.grande=true;accion();aplicarAjustes();render()"><span>🧩 Lectura fácil (pictogramas, frases cortas y letra grande)</span></label>
 <button class="btn gris" onclick="ir('bienvenida')">🌟 Cómo se usa y te beneficia</button>
@@ -1015,7 +1059,7 @@ casas.forEach((cs,i)=>{const bx=cs[0],by=1010-(i%2)*36;x.fillStyle=cs[1];x.fillR
 x.fillStyle="#57b878";x.fillRect(0,1148,1080,52);x.fillStyle="#6b7280";x.fillRect(0,1200,1080,54);
 x.strokeStyle="#f5c542";x.lineWidth=8;x.setLineDash([42,30]);x.beginPath();x.moveTo(0,1227);x.lineTo(1080,1227);x.stroke();x.setLineDash([]);
 x.fillStyle="#fff";x.textAlign="center";x.font="bold 76px sans-serif";x.fillText("El Presupuesto",540,330);x.fillText("de tu Colonia",540,418);
-x.font="bold 40px sans-serif";x.fillStyle="#ffc61a";x.fillText("v2.0 MEGA 🚀 · "+nivelVecino(d)[0],540,482);
+x.font="bold 40px sans-serif";x.fillStyle="#ffc61a";x.fillText(v2.1 MEGA 🎁 · "+nivelVecino(d)[0],540,482);
 x.fillStyle="#fff";x.font="42px sans-serif";x.fillText((d.colonia||"Mi colonia")+" · "+(d.municipio||"mi municipio")+" · "+(d.entidad||"México"),540,548);
 x.font="bold 46px sans-serif";x.fillText("🗳️ Mis prioridades",540,632);x.font="44px sans-serif";
 orden.forEach((p,i)=>x.fillText(p+"  ·  "+(d.votos[p]||0)+" voto(s)",540,700+i*64));
@@ -1536,6 +1580,7 @@ if(sensible)q0seguro=q0.replace(/\b[A-ZÑ]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b/gi,"[
 const q=sinAcentos(q0seguro);
 const intenciones=[
 [/coyote|deposito a una cuenta|cuenta personal|me cobran por (meter|registrar)|gestor/,"🛡️ Alerta anti-coyote: ningún trámite o apoyo oficial se paga a cuenta personal ni por mensaje a un desconocido. No deposites ni mandes documentos: usa el detector de coyote y el enlace oficial verificado.","tramites","Abrir detector anti-coyote"],
+[/codigo de regalo|canjear|tengo un codigo|pase gratis|me mandaron un codigo/,"🎁 Si Héctor te mandó un código, canjéalo en «Tengo un código de regalo» y tu plan se activa gratis por el tiempo del pase. Se valida en el servidor, sin guardar datos tuyos.","regalo","🎁 Canjear mi código"],
 [/cuanto cuesta (la app|el plan)|precio de la app|planes de la app|plan comite|plan escuela|plan negocio/,"💚 Lo esencial es gratis para vecinos y hoy todo está gratis en prueba. Comité "+dinero(DB.dueno.precios.comite)+", Escuela "+dinero(DB.dueno.precios.escuela)+" y Negocio "+dinero(DB.dueno.precios.negocio)+" al mes, y solo el dueño cambia precios.","planes","Ver planes"],
 [/donde saco mi curp|mi curp|consultar curp|imprimir curp/,"🪪 Tu CURP se consulta e imprime gratis e inmediato en el sitio oficial gob.mx/curp, con tu clave o tus datos de nacimiento. Nunca pagues a un coyote y no me des tu CURP completa aquí.","tramites","Ver ficha CURP"],
 [/acta de nacimiento|mi acta/,"📜 Tu acta de nacimiento en línea se saca en el portal oficial del Registro Civil con tu Llave MX. El costo lo fija el estado donde te registraron y el portal te lo muestra antes de pagar.","tramites","Ver ficha acta"],
@@ -2928,7 +2973,7 @@ GUIA_COMPLETA.push({id:"muro",icono:"🧱",titulo:"Muro, denuncia anónima y con
 
 
 /* ---------- 🔄 Actualización: honesta en local, automática al publicar ---------- */
-const VERSION_APP="2.0";
+const VERSION_APP="2.1";
 function revisarActualizacion(){
   if(location.protocol==="file:"){
     toast("🔄 Estás en archivo local v"+VERSION_APP+": aquí no se actualiza solo de verdad. Al publicar con link, la app revisará si hay versión nueva y recargará sin perder tus datos.");
@@ -3516,7 +3561,8 @@ function vConfianza(){const d=D();return '<section class="hero-epica"><span clas
 +'<div class="card"><h3>👥 Empieza según quién eres</h3>'
 +'<button class="chip" onclick="ir(\'facil\')">👴 Abuelo: lectura fácil</button> <button class="chip" onclick="ir(\'escuela\')">🎒 Escuela</button> <button class="chip" onclick="ir(\'voto\')">🤝 Comité: prioridades</button> <button class="chip" onclick="ir(\'planes\')">🏪 Negocio transparente</button> <button class="chip" onclick="ir(\'bienvenida\')">🏘️ Vecino nuevo</button></div>'
 +'<div class="card"><h3>🕘 Historial de cambios</h3>'
-+'<p><b>v2.0 MEGA</b> — Portada de cine premium, asistente local paso a paso (bache, luz, agua, predial, obra parada, promesa, coyote, beca, acta, CURP, denuncia y reunión) con redacción editable y bloqueo de datos sensibles, capas en mapa y maqueta, satélite con licencias visibles, kit WhatsApp de comité con cartel PNG, dueño 👑 visible en Inicio y Mi cuenta y respaldo claro. Sin perder pantallas ni datos.</p>'
++'<p><b>v2.1 MEGA</b> — Códigos de regalo 🎁: el dueño genera pases en su panel 👑 (plan, duración, usos y nota) para mandar por WhatsApp y la familia canjea gratis en «Tengo un código de regalo», validado en el servidor para que no se reuse más de sus usos.</p>'
+  +'<p><b>v2.0 MEGA</b> — Portada de cine premium, asistente local paso a paso (bache, luz, agua, predial, obra parada, promesa, coyote, beca, acta, CURP, denuncia y reunión) con redacción editable y bloqueo de datos sensibles, capas en mapa y maqueta, satélite con licencias visibles, kit WhatsApp de comité con cartel PNG, dueño 👑 visible en Inicio y Mi cuenta y respaldo claro. Sin perder pantallas ni datos.</p>'
 +'<p><b>v1.9.3 ÉPICA</b> — Intro oficial Héctor Valencia v22.4 y navegación «‹ Volver» siempre visible.</p>'
 +'<p><b>v1.9 ÉPICA</b> — Piloto real Tampico/Madero/Altamira con fuentes verificadas, arranque en 60 segundos, reunión de comité, frescura de datos, evidencia antes/durante/después, anti-rumor de WhatsApp y mi semana. Todo dentro de las 7 categorías, sin complicar.</p>'
 +'<p><b>v1.8 ÉPICA</b> — Categorías claras y menos scroll: Inicio corto «¿Qué quieres hacer?», barra de categorías fija, menú grande por categoría, «Estás en…» con botón Volver e índice en pantallas largas. Ninguna pantalla se perdió.</p>'
@@ -3542,9 +3588,9 @@ const CATEGORIAS=[
  {id:"reportar",ic:"📣",corto:"Reportar",nombre:"Reportar y denunciar",color:"#d64545",frase:"Baches, fugas, muro vecinal y denuncia privada",pantallas:["reportes","muro","denuncia","seguridad","verificar"]},
  {id:"colonia",ic:"🛰️",corto:"Mi colonia",nombre:"Mi colonia y satélite",color:"#7c3aed",frase:"Mapa, satélite legal, historia y pregúntale",pantallas:["colonia","mapa","maqueta","gemelo","satelite","galeria","historia","senales","archivo"]},
  {id:"aprender",ic:"🎓",corto:"Aprender",nombre:"Aprender y jugar",color:"#db2777",frase:"Escuela ciudadana, guía, cine y retos",pantallas:["escuela","aprender","guia","bienvenida","cine","retos","facil","presentacion"]},
- {id:"cuenta",ic:"👑",corto:"Mi cuenta",nombre:"Mi cuenta y dueño",color:"#475569",frase:"Tu centro, planes, privacidad y panel de dueño",pantallas:["centro","mas","planes","privacidad","ajustes","legal","dueno","verificacion","lanzamiento","categoria"]}
+ {id:"cuenta",ic:"👑",corto:"Mi cuenta",nombre:"Mi cuenta y dueño",color:"#475569",frase:"Tu centro, planes, privacidad y panel de dueño",pantallas:["centro","mas","planes","regalo","privacidad","ajustes","legal","dueno","verificacion","lanzamiento","categoria"]}
 ];
-const INFO_EXTRA18={mas:["🧭","Todas las secciones","Elige una categoría y entra directo"],dueno:["👑","Panel de dueño","Solo con PIN del dueño"],legal:["⚖️","Legal","Privacidad, términos y autoría"],galeria:["📸","Imágenes reales y satélite","Dominio público verificado, con crédito"],inicio:["🏠","Inicio","¿Qué quieres hacer?"],entrada:["👋","Entrada","Invitado o usuario con PIN"]};
+const INFO_EXTRA18={regalo:["🎁","Tengo un código de regalo","Canjea tu pase gratis de Héctor"],mas:["🧭","Todas las secciones","Elige una categoría y entra directo"],dueno:["👑","Panel de dueño","Solo con PIN del dueño"],legal:["⚖️","Legal","Privacidad, términos y autoría"],galeria:["📸","Imágenes reales y satélite","Dominio público verificado, con crédito"],inicio:["🏠","Inicio","¿Qué quieres hacer?"],entrada:["👋","Entrada","Invitado o usuario con PIN"]};
 let catActual="dinero";
 function infoPantalla18(s){const a=catalogoPantallas().find(x=>x[0]===s);if(a)return[ a[1],a[2],a[3] ];return INFO_EXTRA18[s]||["📌",s,""]}
 function categoriaDe(s){return CATEGORIAS.find(c=>c.pantallas.includes(s))||null}
@@ -3640,7 +3686,7 @@ render=function(){
  }else{_render17();}
  migaja18();indicePantalla18();actualizarBarras18();
 };
-try{Object.assign(SINONIMOS,{dinero:["peso","presupuesto","datos"],categoria:["menu","secciones"],menu:["categoria"],secciones:["categoria"],cuenta:["centro","dueno","planes"],aprender18:["escuela","guia"]})}catch(e){}
+try{Object.assign(SINONIMOS,{codigo:["regalo","planes"],regalo:["regalo","planes"],pase:["regalo","planes"],gratis:["planes","regalo"],dinero:["peso","presupuesto","datos"],categoria:["menu","secciones"],menu:["categoria"],secciones:["categoria"],cuenta:["centro","dueno","planes"],aprender18:["escuela","guia"]})}catch(e){}
 try{GUIA_COMPLETA.push({id:"v18",icono:"🧭",titulo:"Novedades v1.8: categorías claras y menos scroll",perfiles:["vecino","abuelo","comite","escuela","negocio"],ir:"inicio",
 pasos:["Inicio corto: ¿Qué quieres hacer? Elige una de las 7 categorías grandes.","La barra de arriba cambia de categoría en 1 toque desde cualquier pantalla.","Cada categoría tiene su menú de botones grandes: todo se alcanza en máximo 3 toques.","Arriba de cada pantalla ves «Estás en…» y el botón «‹ Volver» para no perderte.","En pantallas largas, «En esta pantalla» te deja saltar directo a cada parte."]})}catch(e){}
 
@@ -4503,8 +4549,8 @@ try{GUIA_COMPLETA.push({id:"v20",icono:"🚀",titulo:"Novedades v2.0 MEGA: porta
 try{Object.assign(SINONIMOS,{mega:["inicio","guia"],bache:["reportes","mapa"],coyote:["tramites","denuncia"],respaldo:["privacidad","dueno"],cartel:["reunion","muro"]})}catch(e){}
 
 /* distintivo v2.0 MEGA */
-try{document.title="El Presupuesto de tu Colonia v2.0 MEGA"}catch(e){}
-try{const h=document.querySelector("header .sub");if(h)h.textContent="Tu colonia, tu dinero, tu ojo ciudadano · v2.0 MEGA 🚀"}catch(e){}
+try{document.title="El Presupuesto de tu Colonia v2.1 MEGA"}catch(e){}
+try{const h=document.querySelector("header .sub");if(h)h.textContent="Tu colonia, tu dinero, tu ojo ciudadano · v2.1 MEGA 🎁"}catch(e){}
 render();
 })();
 
@@ -5247,6 +5293,7 @@ function srvPintarDuenoEstado(){
   +'<button type="button" class="btn gris" onclick="srvInterruptor(\'votos_activos\','+(S.config.votos_activos===false?"true":"false")+')">'+(S.config.votos_activos===false?"Encender":"Apagar")+'</button></p>'
   +'<p class="srv-mini">Pagos: <b>apagados</b>. Todo gratis en prueba; no se encienden cobros desde aquí.</p>'
   +'<button type="button" class="btn bloque" onclick="srvPublicarPrecios()">💚 Publicar mis precios locales en el servidor</button>'
+  +srvCodigosHTML()
   +'<details><summary>🔑 Cambiar mi PIN de dueño del servidor</summary>'
   +'<label>PIN actual</label><input id="srvPinActual" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">'
   +'<label>PIN nuevo (4 a 8 números)</label><input id="srvPinCambio" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">'
@@ -5257,6 +5304,131 @@ function srvPintarDuenoEstado(){
  acciones.innerHTML=h;
  srvCargarCola();
 }
+
+/* ---------- códigos de regalo v2.1 🎁 (validación en servidor) ---------- */
+function srvDispositivoId(){
+ var k="epdc_dispositivo_v1",v=null;
+ try{v=localStorage.getItem(k)}catch(e){}
+ if(!v||v.length<16){v=srvUuid()+srvUuid().replace(/-/g,"");
+  try{localStorage.setItem(k,v)}catch(e){}}
+ return v;
+}
+window.srvCanjearRegalo=async function(codigo){
+ var r=await srvRPC("presupuesto_canjear_codigo_regalo",
+  {p_codigo:codigo,p_dispositivo:srvDispositivoId()});
+ if(r.ok&&r.data&&typeof r.data==="object")return r.data;
+ if(r.red)return {ok:false,estado:"sin_conexion"};
+ if(esFaltaTabla(r)||r.status===404)return {ok:false,estado:"pendiente"};
+ return {ok:false,estado:"error"};
+};
+function srvCodigosHTML(){
+ return '<h4>🎁 Códigos de regalo para tu familia</h4>'
+ +'<p class="srv-mini">Genera un pase gratis y mándalo por WhatsApp: tu familia no paga. '
+ +'El servidor cuenta los usos, así un código no se reusa más de lo que pongas. '
+ +'El código completo solo se ve aquí al generarlo (en el servidor queda guardado con candado, no en claro).</p>'
+ +'<label>Plan del pase</label><select id="srvCodPlan">'
+ +'<option value="comite">👥 Comité</option><option value="escuela">🎓 Escuela</option>'
+ +'<option value="negocio">🏪 Negocio transparente</option></select>'
+ +'<label>Duración del pase</label><select id="srvCodDuracion">'
+ +'<option value="30">30 días</option><option value="180">6 meses</option>'
+ +'<option value="365" selected>1 año</option><option value="">Sin vencimiento</option></select>'
+ +'<label>¿Cuántas veces se puede usar? (usos)</label>'
+ +'<input id="srvCodUsos" type="number" inputmode="numeric" min="1" max="500" value="1">'
+ +'<label>Nota: ¿para quién es? (solo tú la ves)</label>'
+ +'<input id="srvCodNota" maxlength="80" placeholder="Ej. Para mi hermana">'
+ +'<label>Tu PIN de dueño del servidor (para confirmar)</label>'
+ +'<input id="srvCodPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">'
+ +'<button type="button" class="btn bloque amarillo" onclick="srvGenerarCodigo()">🎁 Generar código de regalo</button>'
+ +'<div id="srvCodResultado" aria-live="polite"></div>'
+ +'<button type="button" class="btn bloque gris" onclick="srvListarCodigos()">📋 Ver mis códigos generados</button>'
+ +'<div id="srvCodLista" class="srv-lista"></div>';
+}
+window.srvMensajeCodigo=function(c){
+ var plan=(typeof PLANES_REGALO!=="undefined"&&PLANES_REGALO[c.plan])||c.plan;
+ var dur=(typeof textoDuracionRegalo==="function")?textoDuracionRegalo(c.duracion):"";
+ return "🎁 ¡Te regalo un pase de El Presupuesto de tu Colonia!\n"
+  +"Plan: "+plan+" gratis por "+dur+".\n"
+  +"Tu código: "+c.codigo+"\n"
+  +"Entra aquí: https://elthorvalencia-collab.github.io/el-presupuesto-de-tu-colonia-app/\n"
+  +"Ve a Planes → «🎁 Tengo un código de regalo», escribe el código y listo. No pagas nada. 💚\n"
+  +"— Héctor Valencia";
+};
+window.srvGenerarCodigo=async function(){
+ var plan=($("#srvCodPlan")||{}).value||"comite";
+ var durTxt=($("#srvCodDuracion")||{}).value;
+ var duracion=durTxt===""?null:Number(durTxt);
+ var usos=Math.max(1,Math.min(500,Number(($("#srvCodUsos")||{}).value)||1));
+ var nota=(($("#srvCodNota")||{}).value||"").trim().slice(0,80);
+ var pin=(($("#srvCodPin")||{}).value||"").trim();
+ var caja=$("#srvCodResultado");
+ if(!/^\d{4,8}$/.test(pin)){if(caja)caja.innerHTML='<p class="aviso">Escribe tu PIN de dueño del servidor para generar el código.</p>';return}
+ if(caja)caja.innerHTML='<p>🎁 Generando tu código en el servidor…</p>';
+ var r=await srvRPC("presupuesto_generar_codigo_regalo",
+  {p_plan:plan,p_duracion_dias:duracion,p_usos:usos,p_nota:nota,p_pin:pin});
+ var d=r.ok?r.data:null;
+ if(d&&d.ok&&d.codigo){
+  var c={id:d.id,codigo:d.codigo,plan:d.plan,duracion:d.duracion_dias,usos:d.usos_max,nota:d.nota||nota,creado:new Date().toISOString()};
+  try{DB.dueno.codigosLocales=[c].concat(DB.dueno.codigosLocales||[]).slice(0,200);guardar()}catch(e){}
+  var msg=srvMensajeCodigo(c);
+  if(caja)caja.innerHTML='<div class="ok"><p>🎉 <b>¡Código creado!</b></p>'
+   +'<p style="font-size:1.6rem;font-weight:900;letter-spacing:.06em">'+esc(c.codigo)+'</p>'
+   +'<p>'+esc((PLANES_REGALO[c.plan]||c.plan))+' · '+esc(textoDuracionRegalo(c.duracion))+' · '+c.usos+' uso(s)'+(c.nota?' · '+esc(c.nota):'')+'</p>'
+   +'<div class="srv-fila"><button type="button" class="btn amarillo" onclick="copiarCodigoRegalo(\''+esc(c.codigo)+'\')">📋 Copiar código</button>'
+   +'<button type="button" class="btn" onclick="compartirCodigoRegalo(\''+esc(c.id)+'\')">💬 Mandar por WhatsApp</button></div>'
+   +'<p class="srv-mini">Guárdalo: en el servidor queda con candado y aquí en tu lista de este celular.</p></div>';
+  toast("🎁 Código de regalo creado.");
+  srvListarCodigos(true);
+  return;
+ }
+ var estados={pin_incorrecto:"❌ PIN incorrecto o bloqueo temporal. Revisa tu PIN de dueño del servidor.",
+  no_dueno:"🔒 Esta cuenta no está marcada como dueño en el servidor todavía.",
+  plan_invalido:"Elige un plan válido.",duracion_invalida:"Elige una duración válida.",
+  usos_invalidos:"Los usos deben ser de 1 a 500."};
+ if(caja)caja.innerHTML='<p class="aviso">'+esc((d&&estados[d.estado])||srvErrorTexto(r))+'</p>';
+};
+window.copiarCodigoRegalo=function(codigo){copiar(codigo)};
+window.compartirCodigoRegalo=function(id){
+ var c=(DB.dueno.codigosLocales||[]).find(function(x){return x.id===id});
+ if(!c)return toast("Ese código ya no está en la lista de este celular.");
+ compartir(srvMensajeCodigo(c));
+};
+window.srvListarCodigos=async function(silencioso){
+ var pin=(($("#srvCodPin")||{}).value||"").trim();
+ var caja=$("#srvCodLista");if(!caja)return;
+ if(!/^\d{4,8}$/.test(pin)){if(!silencioso)caja.innerHTML='<p class="aviso">Escribe tu PIN de dueño del servidor y toca «Ver mis códigos».</p>';return}
+ caja.innerHTML='<p class="srv-mini">📋 Trayendo tus códigos del servidor…</p>';
+ var r=await srvRPC("presupuesto_listar_codigos_regalo",{p_pin:pin});
+ var d=r.ok?r.data:null;
+ if(!d||!d.ok){
+  caja.innerHTML='<p class="aviso">'+esc(d&&d.estado==="pin_incorrecto"?"❌ PIN incorrecto o bloqueo temporal.":srvErrorTexto(r))+'</p>';
+  return;
+ }
+ var locales={};(DB.dueno.codigosLocales||[]).forEach(function(x){locales[x.id]=x});
+ if(!d.codigos.length){caja.innerHTML='<p>Todavía no generas códigos. Genera el primero arriba. 🎁</p>';return}
+ caja.innerHTML=d.codigos.map(function(x){
+  var loc=locales[x.id];
+  var estado=!x.activo?"🔌 apagado":(x.usos_hechos>=x.usos_max?"🎟️ agotado":
+   (x.vence_en&&new Date(x.vence_en)<new Date()?"⏰ vencido":"✅ activo"));
+  return '<div class="card"><p><b>'+(loc?esc(loc.codigo):"🎁 Código (generado en otro celular)")+'</b> · '+estado+'</p>'
+   +'<p class="srv-mini">'+esc(PLANES_REGALO[x.plan]||x.plan)+' · '+esc(textoDuracionRegalo(x.duracion_dias))
+   +' · usados '+x.usos_hechos+' de '+x.usos_max+(x.nota?' · '+esc(x.nota):'')
+   +' · '+esc(fechaBonita(x.creado_en))+'</p>'
+   +'<div class="srv-fila">'
+   +(loc?'<button type="button" class="btn" onclick="compartirCodigoRegalo(\''+esc(x.id)+'\')">💬 WhatsApp</button>'
+        +'<button type="button" class="btn gris" onclick="copiarCodigoRegalo(\''+esc(loc.codigo)+'\')">📋 Copiar</button>':"")
+   +'<button type="button" class="btn '+(x.activo?"rojo":"amarillo")+'" onclick="srvApagarCodigo(\''+esc(x.id)+'\','+(x.activo?"false":"true")+')">'
+   +(x.activo?"🔌 Apagar":"✅ Encender")+'</button></div></div>';
+ }).join("");
+};
+window.srvApagarCodigo=async function(id,activo){
+ var pin=(($("#srvCodPin")||{}).value||"").trim();
+ if(!/^\d{4,8}$/.test(pin))return toast("Escribe tu PIN de dueño del servidor primero.");
+ var r=await srvRPC("presupuesto_apagar_codigo_regalo",{p_id:id,p_activo:activo,p_pin:pin});
+ var d=r.ok?r.data:null;
+ if(d&&d.ok){toast(activo?"✅ Código encendido.":"🔌 Código apagado. Ya no se puede canjear.");srvListarCodigos(true);return}
+ toast(d&&d.estado==="pin_incorrecto"?"❌ PIN incorrecto o bloqueo temporal.":srvErrorTexto(r));
+};
+
 window.srvCrearPinServidor=async function(){
  var a=(($("#srvPinNuevo")||{}).value||"").trim(),b=(($("#srvPinRepite")||{}).value||"").trim();
  if(!/^\d{4,8}$/.test(a))return toast("El PIN debe ser de 4 a 8 números.");
@@ -5437,6 +5609,7 @@ try{GUIA_COMPLETA.push({id:"srv20",icono:"☁️",titulo:"Servidor entre vecinos
  "Los votos entre vecinos salen solo como agregado con retraso de 24 horas y mínimo 5 votos, sin nombres.",
  "La sincronización es solo con tu permiso y solo obras y promesas con fuente y fecha. Denuncias privadas, fotos y tu PIN local nunca salen de tu celular.",
  "© 2026 Héctor Valencia"]})}catch(e){}
+try{GUIA_COMPLETA.push({id:"regalo21",icono:"🎁",titulo:"Códigos de regalo: pases gratis para la familia",perfiles:["vecino","comite","escuela","negocio"],ir:"regalo",pasos:["Héctor genera el pase en su panel de dueño 👑 eligiendo plan, duración, usos y nota, y lo manda por WhatsApp con mensaje listo.","La familia entra a Planes → «🎁 Tengo un código de regalo», escribe el código y el plan se activa gratis por la duración del pase.","El servidor valida cada código y cuenta los usos: no se reusa más veces de las que Héctor puso, y él puede apagarlo cuando quiera.","© 2026 Héctor Valencia"]})}catch(e){}
 try{Object.assign(SINONIMOS,{servidor:["cuenta","muro","voto"],sincronizar:["cuenta","obras"],moderacion:["dueno","muro"]})}catch(e){}
 
 /* regreso de Google / enlace mágico (#access_token=…) */
