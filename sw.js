@@ -1,5 +1,5 @@
-/* El Presupuesto de tu Colonia · service worker v2.0 · © 2026 Héctor Valencia */
-const CACHE = "presupuesto-colonia-v2.0";
+/* El Presupuesto de tu Colonia · service worker v2.1 · © 2026 Héctor Valencia */
+const CACHE = "presupuesto-colonia-v2.1";
 const ASSETS = ["./", "index.html", "app/", "app/index.html", "descarga.html",
   "privacidad.html", "terminos.html", "legal.html", "eliminacion-datos.html",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "version.json"];
